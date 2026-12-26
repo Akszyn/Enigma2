@@ -4,7 +4,6 @@ Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon S
 
 | Wtyczka | Co robi |
 |---|---|
-| [OpenWebif](wtyczki/openwebif.md) | Interfejs WWW dekodera: kanały, EPG, timery, nagrania, instalacja pakietów .ipk |
 | [EPGImport + epg.ovh EPG+](wtyczki/epgimport.md) | Import programu telewizyjnego XMLTV (polskie EPG+) |
 | [Tailscale](wtyczki/tailscale.md) | Zdalny dostęp do dekodera przez VPN tailnet |
 | [NighttimeDisplay](wtyczki/nighttime-display.md) | Gasi wyświetlacz i diodę LED w standby nocą (zachód–wschód słońca) |
