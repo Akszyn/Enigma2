@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<sources>
-  <sourcecat sourcecatname="epg.ovh">
-    <source type="gen_xmltv" channels="epgovh.channels.xml">
-      <description>EPG+ z epg.ovh</description>
-      <url>https://epg.ovh/pltv.gz</url>
-    </source>
-  </sourcecat>
-</sources>
