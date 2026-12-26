@@ -4,5 +4,5 @@ Pakiety `.ipk` instaluje się przez stronę dekodera w przeglądarce (OpenWebif,
 
 | Plik | Co instaluje |
 |---|---|
-| `enigma2-plugin-extensions-nighttimedisplay_1.2_all.ipk` | NighttimeDisplay — nocą wyłącza wyświetlacz i diodę dekodera w czuwaniu. Opis: [`plugins/nighttime-display.md`](../plugins/nighttime-display.md). |
+| `enigma2-plugin-extensions-darkstandby_1.2_all.ipk` | DarkStandby — nocą wyłącza wyświetlacz i diodę dekodera w czuwaniu. Opis: [`plugins/darkstandby.md`](../plugins/darkstandby.md). |
 | `dekoder-monitor_1.1_all.ipk` | dekoder-monitor — pokazuje obciążenie, temperaturę, pamięć i dysk dekodera w Home Assistant. Po instalacji trzeba jeszcze wpisać ustawienia w pliku `/etc/dekoder-monitor.conf` na dekoderze. Opis: [`plugins/dekoder-monitor.md`](../plugins/dekoder-monitor.md). |

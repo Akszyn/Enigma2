@@ -4,6 +4,6 @@ Pliki do ręcznej instalacji dodatków. Opis każdego dodatku prostym językiem 
 
 | Katalog | Co zawiera |
 |---|---|
-| [`nighttimedisplay/`](nighttimedisplay/) | Dodatek gaszący wyświetlacz i diodę dekodera nocą w czuwaniu |
+| [`darkstandby/`](darkstandby/) | Dodatek gaszący wyświetlacz i diodę dekodera nocą w czuwaniu |
 | [`dekoder-monitor/`](dekoder-monitor/) | Program wysyłający stan dekodera do Home Assistant |
 | [`epgimport-epg-ovh/`](epgimport-epg-ovh/) | Pliki źródła polskiego programu telewizyjnego EPG+ dla dodatku EPGImport |
