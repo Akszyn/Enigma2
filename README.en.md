@@ -5,7 +5,6 @@ Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV)
 | Add-on | What it does |
 |---|---|
 | [PolishDVBT2EPGPlus](plugins/polishdvbt2epgplus.md) | Polish DVB-T2 channel list for the EPG+ guide (epg.ovh), for the EPGImport plugin — not a plugin, just channel-list files |
-| [Tailscale](plugins/tailscale.md) | Secure access to the receiver from your phone outside home, without opening ports on the router |
 | [NightDarkStandby](plugins/nightdarkstandby.md) | Turns the front display and LED fully off at night in standby; normal brightness when the receiver is on. Based on the NighttimeDisplay plugin by Deseteral, rewritten and simplified. Prepared for Szczecin; for another city change `LAT, LON` at the top of `plugin.py` |
 | [DecoderMonitoring](plugins/decodemonitoring.md) | Sends receiver load, temperature, memory and disk usage to Home Assistant via MQTT. Written from scratch, inspired by the Home Assistant system monitor |
 
@@ -20,7 +19,6 @@ The included PolishDVBT2EPGPlus channel list covers **41 free-to-air Polish terr
 - Test a new add-on on a separate receiver system first if your receiver supports MultiBoot.
 - Flashing a whole new receiver image removes add-ons and their settings. A normal package update does not.
 - Never put passwords in files on the internet. A password belongs only on the receiver.
-- Update Tailscale only from the OpenATV add-on feed, not from the update button in the Tailscale panel.
 
 ## License
 

@@ -5,7 +5,6 @@ Każdy plik poniżej opisuje jedną wtyczkę do dekodera: co robi, jak ją wgra�
 | Wtyczka | Co robi | Jak wgrać w skrócie |
 |---|---|---|
 | [PolishDVBT2EPGPlus](polishdvbt2epgplus.md) | Lista polskich kanałów DVB-T2 dla programu EPG+ (epg.ovh); to nie wtyczka, tylko pliki dla wtyczki EPGImport | Zainstaluj z listy dodatków dekodera, wgraj pliki źródła z [`source/polishdvbt2epgplus/`](../source/polishdvbt2epgplus/) do `/etc/epgimport/`, uruchom dekoder ponownie i pobierz program |
-| [Tailscale](tailscale.md) | Dostęp do dekodera z telefonu poza domem | Zainstaluj pakiety `tailscale` i `tailscaled` z listy dodatków, potem połącz dekoder z kontem Tailscale trzema poleceniami przez SSH |
 | [NightDarkStandby](nightdarkstandby.md) | Nocą wyłącza wyświetlacz i diodę w czuwaniu | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera (OpenWebif → Packages) albo skopiuj `plugin.py` ze [`source/nightdarkstandby/`](../source/nightdarkstandby/) na dekoder; potem uruchom dekoder ponownie |
 | [DecoderMonitoring](decodemonitoring.md) | Stan dekodera w Home Assistant | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera, wpisz ustawienia w `/etc/decodemonitoring.conf` i sprawdź odczyty w Home Assistant |
 
