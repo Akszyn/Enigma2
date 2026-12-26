@@ -4,7 +4,7 @@ Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV)
 
 | Add-on | What it does |
 |---|---|
-| [EPGImport](plugins/epgimport.md) | Downloads the TV guide from the internet so the receiver shows what is on now and later (Polish EPG+ source included) |
+| [PolishDVBT2EPGPlus](plugins/polishdvbt2epgplus.md) | Polish DVB-T2 channel list for the EPG+ guide (epg.ovh), for the EPGImport plugin — not a plugin, just channel-list files |
 | [Tailscale](plugins/tailscale.md) | Secure access to the receiver from your phone outside home, without opening ports on the router |
 | [NightDarkStandby](plugins/nightdarkstandby.md) | Turns the front display and LED fully off at night in standby; normal brightness when the receiver is on. Based on the NighttimeDisplay plugin by Deseteral, rewritten and simplified. Prepared for Szczecin; for another city change `LAT, LON` at the top of `plugin.py` |
 | [DecoderMonitoring](plugins/decodemonitoring.md) | Sends receiver load, temperature, memory and disk usage to Home Assistant via MQTT. Written from scratch, inspired by the Home Assistant system monitor |
@@ -13,7 +13,7 @@ Files for manual installation are in [`source/`](source/), ready-to-install pack
 
 ## EPG channels covered
 
-The included EPGImport source covers **41 free-to-air Polish terrestrial (DVB-T2) channels**: general channels (TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, PULS 2, TV6, Super Polsat, TTV, Antena HD, Stopklatka TV, Fokus TV, TV Trwam, Alfa TVP, TVP Polonia, Belsat TV), TVP thematic channels (Kultura, Historia, Sport, Info, ABC, ABC 2, Kobieta, Dokument, Rozrywka, Nauka, World, Historia 2, Kultura 2), music channels (Eska TV, Polo TV), news channels (Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News Polityka — the free-to-air MUX-4 channel) and the regional TVP3 Szczecin (replace it with your own regional TVP3 elsewhere). The guide comes from epg.ovh EPG+ (`pltv.gz`). The list deliberately covers free-to-air channels only. The encrypted MUX-4 channels (Polsat Box "Sport i Informacje": Polsat Sport 1/2, Eurosport 1/2, Eleven Sports 1/2, TVN Turbo, TVN Style, Polsat News, TVN24) have EPG+ data but are not included, as they cannot be watched without a subscription. Test channels and HbbTV services have no EPG+ equivalent, so they are not on the list.
+The included PolishDVBT2EPGPlus channel list covers **41 free-to-air Polish terrestrial (DVB-T2) channels**: general channels (TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, PULS 2, TV6, Super Polsat, TTV, Antena HD, Stopklatka TV, Fokus TV, TV Trwam, Alfa TVP, TVP Polonia, Belsat TV), TVP thematic channels (Kultura, Historia, Sport, Info, ABC, ABC 2, Kobieta, Dokument, Rozrywka, Nauka, World, Historia 2, Kultura 2), music channels (Eska TV, Polo TV), news channels (Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News Polityka — the free-to-air MUX-4 channel) and the regional TVP3 Szczecin (replace it with your own regional TVP3 elsewhere). The guide comes from epg.ovh EPG+ (`pltv.gz`). The list deliberately covers free-to-air channels only. The encrypted MUX-4 channels (Polsat Box "Sport i Informacje": Polsat Sport 1/2, Eurosport 1/2, Eleven Sports 1/2, TVN Turbo, TVN Style, Polsat News, TVN24) have EPG+ data but are not included, as they cannot be watched without a subscription. Test channels and HbbTV services have no EPG+ equivalent, so they are not on the list.
 
 ## Good to know
 
