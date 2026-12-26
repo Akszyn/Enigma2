@@ -17,23 +17,26 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 - **1.2** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
 - **1.1-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.2 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
-## Jak wgrać i skonfigurować
+## Jak wgrać i skonfigurować przez komputer
+
+Wszystko robisz z komputera w sieci domowej — nie trzeba nic wpisywać pilotem. Dekoder ma być włączony i podłączony do tej samej sieci co komputer.
 
 ### Krok 1: sprawdź wersją testową (zalecane)
 
 Wersja testowa wymusza noc niezależnie od pory dnia, więc od razu widać, czy wyświetlacz i dioda gasną na Twoim dekoderze.
 
-1. Pobierz na telefon plik `nightdarkstandby-test.ipk` z katalogu [`packages/`](../packages/).
-2. Otwórz w telefonie stronę dekodera (OpenWebif) i zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
-3. Wybierz pobrany plik i zainstaluj go.
-4. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
-5. Przełącz dekoder w zwykłe czuwanie (nie głębokie) i poczekaj do minuty. Wyświetlacz i dioda powinny zgasnąć całkowicie. Po włączeniu dekodera jasność ma wrócić do normy.
+1. Pobierz z katalogu [`packages/`](../packages/) plik `nightdarkstandby-test.ipk` na komputer.
+2. W przeglądarce na komputerze otwórz stronę dekodera (OpenWebif) — adres IP dekodera w sieci domowej, np. `http://192.168.1.114`. Adres znajdziesz w menu dekodera w ustawieniach sieci albo na liście urządzeń routera.
+3. Wejdź w zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
+4. Wybierz pobrany plik z dysku komputera i zainstaluj go.
+5. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder — można to zrobić z pilota albo z OpenWebif.
+6. Przełącz dekoder w zwykłe czuwanie (nie głębokie) i poczekaj do minuty. Wyświetlacz i dioda powinny zgasnąć całkowicie. Po włączeniu dekodera jasność ma wrócić do normy.
 
 Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba ustalić przyczynę (np. inny model dekodera).
 
 ### Krok 2: wgraj wersję normalną
 
-1. Pobierz na telefon plik `nightdarkstandby_1.2_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `nightdarkstandby_1.2_all.ipk` z katalogu [`packages/`](../packages/).
 2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
 3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
 
@@ -43,17 +46,23 @@ Od teraz dekoder w czuwaniu gaśnie sam po zachodzie słońca (nie wcześniej ni
 
 Wtyczka przywraca rano taką jasność czuwania, jaką masz ustawioną w dekoderze. Jeśli wcześniej ustawiłeś jasność wyświetlacza w czuwaniu na 0, żeby nie świecił nocą, podnieś ją teraz do normalnej wartości w ustawieniach wyświetlacza dekodera — inaczej wyświetlacz będzie ciemny w czuwaniu także w dzień i będzie to wyglądało jak błąd wtyczki.
 
-### Konfiguracja: miasto i godziny
+### Konfiguracja: miasto i godziny (z komputera)
 
-Wtyczka jest przygotowana dla Szczecina (szczegóły niżej). Inne miasto albo inne ramy godzinowe ustawiasz w pliku `plugin.py` na dekoderze (`/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/plugin.py`), edytując go np. przez Sambę z komputera. Po każdej zmianie zrestartuj GUI.
+Wtyczka jest przygotowana dla Szczecina (szczegóły niżej). Inne miasto albo inne ramy godzinowe zmieniasz, edytując plik `plugin.py` na dekoderze prosto z komputera:
 
-### Instalacja ręczna (bez pakietu)
+1. W Eksploratorze plików (Windows) albo Finderze (Mac) otwórz dekoder w sieci domowej, np. `\\192.168.1.114` (adres IP Twojego dekodera). Dekoder udostępnia swoje foldery przez Sambę.
+2. Wejdź do folderu wtyczki: `Configuration` to `/etc`, a wtyczki leżą w `usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/` — dokładna ścieżka zależy od tego, co dekoder udostępnia; szukaj folderu `NightDarkStandby` z plikiem `plugin.py`.
+3. Otwórz `plugin.py` w edytorze tekstu i zmień linijki `LAT, LON` (miasto) albo `START_HOUR, END_HOUR` (ramy godzinowe). Zapisz plik.
+4. Zrestartuj GUI dekodera, żeby wczytał zmiany.
+
+### Instalacja ręczna przez komputer (bez pakietu)
 
 Pliki są w katalogu [`source/nightdarkstandby/`](../source/nightdarkstandby/).
 
-1. Skopiuj `plugin.py` i `__init__.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/` (z komputera przez sieć domową, Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobiera `plugin.py` z tego repozytorium GitHub.
-2. Zrestartuj GUI albo cały dekoder.
-3. Sprawdź wieczorem w czuwaniu, czy wyświetlacz i dioda zgasły (może potrwać do minuty).
+1. Pobierz `plugin.py` (albo `plugin-test.py` do testu, zapisany jako `plugin.py`) i `__init__.py` na komputer.
+2. Przez Sambę (jak wyżej) skopiuj je na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/`. Jeśli folderu nie ma, utwórz go.
+3. Zrestartuj GUI albo cały dekoder.
+4. Sprawdź w czuwaniu, czy wyświetlacz i dioda zgasły (może potrwać do minuty).
 
 Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 
