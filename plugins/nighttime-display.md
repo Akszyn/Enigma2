@@ -8,11 +8,16 @@ Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkad
 - Działa tylko w czuwaniu. Gdy oglądasz telewizję, wyświetlacz świeci normalnie, także w środku nocy.
 - Nie potrzebuje internetu — godziny wschodu i zachodu liczy sam.
 
+## Wersje
+
+- **1.2** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
+- **1.1** — wariant testowy z wymuszoną nocą (do sprawdzenia diody LED); nie jest dołączony do tego repo jako osobny pakiet.
+
 ## Jak włączyć
 
-Najprościej: pobierz gotowy pakiet z katalogu [`packages/`](../packages/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages). Pliki do ręcznej instalacji są w katalogu [`source/nighttimedisplay/`](../source/nighttimedisplay/).
+Najprościej: pobierz gotowy pakiet **1.2** z katalogu [`packages/`](../packages/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages). Pliki do ręcznej instalacji są w katalogu [`source/nighttimedisplay/`](../source/nighttimedisplay/).
 
-1. Skopiuj plik `plugin.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/`. Można to zrobić z komputera przez sieć domową (Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobierze plik sam.
+1. Skopiuj plik `plugin.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/`. Można to zrobić z komputera przez sieć domową (Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobiera `plugin.py` z tego repozytorium GitHub.
 2. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
 3. Wieczorem przełącz dekoder w czuwanie i sprawdź, czy wyświetlacz i dioda zgasły. Może to potrwać do minuty.
 

@@ -2,11 +2,11 @@
 
 ## Co to robi
 
-Tailscale łączy dekoder z Twoim telefonem i komputerem w jedną prywatną, bezpieczną sieć. Dzięki temu poza domem możesz otworzyć stronę dekodera, zmienić kanał albo oglądać telewizję z dekodera na telefonie — bez otwierania dekodera na cały internet.
+Tailscale łączy dekoder z Twoim telefonem i komputerem w jedną prywatną, bezpieczną sieć. Dzięki temu poza domem możesz otworzyć stronę dekodera, zmienić kanał albo oglądać telewizję z dekodera na telefonie — bez otwierania dekodera na cały internet i bez przekierowywania portów na routerze.
 
 ## Jak włączyć
 
-1. Zainstaluj z listy dodatków dekodera dwa pakiety: `tailscale` i `tailscaled`.
+1. Zainstaluj z listy dodatków dekodera (feed OpenATV) dwa pakiety: `tailscale` i `tailscaled`.
 2. Połącz się z dekoderem przez SSH (wiersz poleceń) i wpisz:
 
    ```
@@ -21,5 +21,6 @@ Tailscale łączy dekoder z Twoim telefonem i komputerem w jedną prywatną, bez
 ## Uwagi
 
 - Dekoder zostawiaj w zwykłym czuwaniu, nie w głębokim. W głębokim czuwaniu dekoder jest wyłączony i nie odpowie.
-- Tailscale aktualizuj tylko z listy dodatków dekodera, nie z panelu Tailscale.
-- Wgranie całego nowego systemu dekodera usuwa Tailscale — trzeba go wtedy włączyć od nowa.
+- **Aktualizuj tylko pakietami z listy dodatków OpenATV.** Nie używaj przycisku aktualizacji w panelu Tailscale — taka aktualizacja wcześniej psuła działanie na tym dekoderze.
+- Wgranie całego nowego systemu dekodera (Flash Online) usuwa Tailscale i autostart — trzeba je wtedy włączyć od nowa.
+- Nie otwieraj portów dekodera na routerze; dostęp zdalny ma iść wyłącznie przez Tailscale.
