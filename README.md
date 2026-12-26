@@ -11,10 +11,6 @@ Zbiór wtyczek do dekodera Adriana z opisem, statusem i uwagami. Stan na 2026-12
 | [Tailscale](wtyczki/tailscale.md) | działa na stabilnym Slot 2 |
 | [NighttimeDisplay (własna)](wtyczki/nighttime-display.md) | przygotowana, test na beta Slot 1, instalacja niepotwierdzona |
 | [dekoder-monitor (własna)](wtyczki/dekoder-monitor.md) | przygotowana 1.1, nieinstalowana |
-| [Pulse Dashboard](wtyczki/pulse-dashboard.md) | kandydat, nieinstalowana |
-| [Simple Swap Manager](wtyczki/simple-swap-manager.md) | kandydat, nieinstalowana |
-| [Enigma2 Connect (HA)](wtyczki/enigma2-connect.md) | kandydat częściowy |
-| [hass-enigma2-mqtt + enigma2-mqtt-bridge](wtyczki/hass-enigma2-mqtt.md) | kandydat |
 | [MyMetrixLite / motyw MetrixHD](wtyczki/mymetrixlite.md) | motyw, przeniesienie ustawień otwarte |
 | [AIO Panel](wtyczki/aio-panel.md) | usunięta 2026-12-23, nie przywracać bez decyzji |
 | [LCD4linux](wtyczki/lcd4linux.md) | rozważana i odrzucona |
