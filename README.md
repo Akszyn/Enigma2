@@ -4,13 +4,13 @@ Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV
 
 | Dodatek | Do czego służy |
 |---|---|
-| [EPGImport](wtyczki/epgimport.md) | Pobiera program telewizyjny z internetu, żeby dekoder pokazywał, co leci teraz i później |
-| [Tailscale](wtyczki/tailscale.md) | Pozwala połączyć się z dekoderem z telefonu także poza domem, w bezpieczny sposób |
-| [NighttimeDisplay](wtyczki/nighttime-display.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
-| [dekoder-monitor](wtyczki/dekoder-monitor.md) | Pokazuje w Home Assistant, jak obciążony i ciepły jest dekoder |
-| [MyMetrixLite](wtyczki/mymetrixlite.md) | Zmienia wygląd menu dekodera: kolory, napisy i układ ekranu |
+| [EPGImport](plugins/epgimport.md) | Pobiera program telewizyjny z internetu, żeby dekoder pokazywał, co leci teraz i później |
+| [Tailscale](plugins/tailscale.md) | Pozwala połączyć się z dekoderem z telefonu także poza domem, w bezpieczny sposób |
+| [NighttimeDisplay](plugins/nighttime-display.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
+| [dekoder-monitor](plugins/dekoder-monitor.md) | Pokazuje w Home Assistant, jak obciążony i ciepły jest dekoder |
+| [MyMetrixLite](plugins/mymetrixlite.md) | Zmienia wygląd menu dekodera: kolory, napisy i układ ekranu |
 
-Pliki potrzebne do samodzielnej instalacji są w katalogu `zrodla/`, a gotowe pakiety do wgrania na dekoder w katalogu `pakiety/`.
+Pliki potrzebne do samodzielnej instalacji są w katalogu `source/`, a gotowe pakiety do wgrania na dekoder w katalogu `packages/`.
 
 ## Warto wiedzieć
 
