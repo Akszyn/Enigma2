@@ -16,9 +16,9 @@ Encje w Home Assistant tworzą się same przez MQTT discovery (urządzenie „De
 
 ## Instalacja
 
-Pakiet: `pakiety/dekoder-monitor_1.1_all.ipk`
+Źródło: [`zrodla/dekoder-monitor/dekoder_monitor.py`](../zrodla/dekoder-monitor/dekoder_monitor.py)
 
-1. Wgraj `.ipk` przez OpenWebif (Packages).
+1. Wgraj `dekoder_monitor.py` na dekoder, np. jako `/usr/bin/dekoder-monitor`, i nadaj prawa wykonywania.
 2. Utwórz `/etc/dekoder-monitor.conf` z adresem brokera MQTT oraz osobnym loginem i hasłem dla dekodera; ustaw prawa pliku na 600.
 3. Sprawdź odczyt poleceniem `dekoder-monitor --dry-run`, potem `dekoder-monitor --once`.
 4. W Home Assistant sprawdź urządzenie „Dekoder Octagon"; jeśli używasz InfluxDB, dodaj encje do eksportu, żeby widziała je Grafana.

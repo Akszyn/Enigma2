@@ -10,7 +10,7 @@ Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon S
 | [dekoder-monitor](wtyczki/dekoder-monitor.md) | Wysyła CPU, temperaturę, RAM i dysk dekodera do Home Assistant przez MQTT |
 | [MyMetrixLite / MetrixHD](wtyczki/mymetrixlite.md) | Konfiguracja skina MetrixHD |
 
-Pakiety `.ipk` własnych wtyczek (NighttimeDisplay, dekoder-monitor) trafiają do katalogu `pakiety/`.
+Pliki źródłowe własnych wtyczek są w katalogu `zrodla/`.
 
 ## Uwagi ogólne
 

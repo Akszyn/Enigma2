@@ -10,11 +10,10 @@ Własna wtyczka Enigma2, która nocą całkowicie gasi wyświetlacz przedni i di
 
 ## Instalacja
 
-Pakiet: `pakiety/enigma2-plugin-extensions-nighttimedisplay_1.2_all.ipk`
+Źródło: [`zrodla/nighttimedisplay/plugin.py`](../zrodla/nighttimedisplay/plugin.py)
 
-1. Pobierz `.ipk` na telefon/komputer.
-2. W OpenWebif otwórz Packages i wgraj pakiet (wymaga „Allow IPK Upload").
-3. Zrestartuj GUI dekodera.
+1. Wgraj `plugin.py` do `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/` na dekoderze (np. przez Sambę) albo użyj dołączonego `install.sh`.
+2. Zrestartuj GUI dekodera.
 
 Testowane na Octagon SF8008 / OpenATV. Współrzędne do obliczeń słońca są ustawione dla Szczecina — dla innej lokalizacji trzeba je zmienić w kodzie wtyczki.
 

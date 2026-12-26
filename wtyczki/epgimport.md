@@ -10,7 +10,7 @@ Importuje program telewizyjny w formacie XMLTV do pamięci EPG dekodera Enigma2.
 ## Instalacja
 
 1. Feed OpenATV: pakiet `epgimport` (enigma2-plugin-extensions-epgimport).
-2. Własne źródło: wgraj pliki `*.sources.xml` i `*.channels.xml` do `/etc/epgimport/` (np. przez Sambę), zrestartuj GUI, wybierz źródło w EPGImport i uruchom import.
+2. Własne źródło epg.ovh EPG+: wgraj [`epgovh.sources.xml`](../zrodla/epgimport-epg-ovh/epgovh.sources.xml) i [`epgovh.channels.xml`](../zrodla/epgimport-epg-ovh/epgovh.channels.xml) do `/etc/epgimport/` (np. przez Sambę), zrestartuj GUI, wybierz źródło w EPGImport i uruchom import.
 
 ## Uwagi
 

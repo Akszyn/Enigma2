@@ -1,0 +1,8 @@
+# Skopiuj na dekoder jako /etc/dekoder-monitor.conf i ustaw prawa 600.
+# Broker: Mosquitto na wyse (produkcyjny HA). Login osobny dla dekodera.
+host=192.168.1.10
+port=1883
+username=dekoder
+password=TU_WPISZ_HASLO_BROKERA
+client_id=dekoder-monitor
+interval=60
