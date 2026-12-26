@@ -10,7 +10,7 @@ Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkad
 
 ## Jak włączyć
 
-Pliki są w katalogu [`zrodla/nighttimedisplay/`](../zrodla/nighttimedisplay/).
+Najprościej: pobierz gotowy pakiet z katalogu [`pakiety/`](../pakiety/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages). Pliki do ręcznej instalacji są w katalogu [`zrodla/nighttimedisplay/`](../zrodla/nighttimedisplay/).
 
 1. Skopiuj plik `plugin.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/`. Można to zrobić z komputera przez sieć domową (Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobierze plik sam.
 2. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.

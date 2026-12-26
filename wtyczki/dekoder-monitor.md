@@ -13,7 +13,7 @@ Dane odświeżają się co minutę, więc można z nich robić wykresy i powiado
 
 ## Jak włączyć
 
-Pliki są w katalogu [`zrodla/dekoder-monitor/`](../zrodla/dekoder-monitor/).
+Najprościej: pobierz gotowy pakiet z katalogu [`pakiety/`](../pakiety/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages), a potem wykonaj krok 2. Pliki do ręcznej instalacji są w katalogu [`zrodla/dekoder-monitor/`](../zrodla/dekoder-monitor/).
 
 1. Skopiuj plik `dekoder_monitor.py` na dekoder jako `/usr/bin/dekoder-monitor` i pozwól go uruchamiać.
 2. Utwórz na dekoderze plik `/etc/dekoder-monitor.conf` na wzór przykładowego. Wpisz adres swojego Home Assistant oraz login i hasło przygotowane tylko dla dekodera.

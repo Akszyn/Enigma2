@@ -10,7 +10,7 @@ Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV
 | [dekoder-monitor](wtyczki/dekoder-monitor.md) | Pokazuje w Home Assistant, jak obciążony i ciepły jest dekoder |
 | [MyMetrixLite](wtyczki/mymetrixlite.md) | Zmienia wygląd menu dekodera: kolory, napisy i układ ekranu |
 
-Pliki potrzebne do samodzielnej instalacji są w katalogu `zrodla/`.
+Pliki potrzebne do samodzielnej instalacji są w katalogu `zrodla/`, a gotowe pakiety do wgrania na dekoder w katalogu `pakiety/`.
 
 ## Warto wiedzieć
 
