@@ -12,6 +12,10 @@ Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV)
 
 Files for manual installation are in [`source/`](source/), ready-to-install packages in [`packages/`](packages/).
 
+## EPG channels covered
+
+The included EPGImport source covers **51 Polish terrestrial (DVB-T2) channels**: general channels (TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, PULS 2, TV6, Super Polsat, TTV, Antena HD, Stopklatka TV, Fokus TV, TV Trwam, Alfa TVP, TVP Polonia, Belsat TV), TVP thematic channels (Kultura, Historia, Sport, Info, ABC, ABC 2, Kobieta, Dokument, Rozrywka, Nauka, World, Historia 2, Kultura 2), music channels (Eska TV, Polo TV), news channels (Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News HD, Polsat News Polityka, TVN24 HD), sports and other pay channels (Polsat Sport 1/2, Eurosport 1/2, Eleven Sports 1/2, TVN Turbo HD, TVN Style) and the regional TVP3 Szczecin (replace it with your own regional TVP3 elsewhere). The guide comes from epg.ovh EPG+ (`pltv.gz`). Test channels, encrypted MUX-4 channels and HbbTV services have no EPG+ equivalent, so they are not on the list.
+
 ## Good to know
 
 - Test a new add-on on a separate receiver system first if your receiver supports MultiBoot.
