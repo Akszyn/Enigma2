@@ -6,7 +6,7 @@ Każdy plik poniżej opisuje jedną wtyczkę do dekodera: co robi, jak ją wgra�
 |---|---|---|
 | [EPGImport](epgimport.md) | Pobiera program telewizyjny z internetu | Zainstaluj z listy dodatków dekodera, wgraj pliki źródła z [`source/epgimport-epg-ovh/`](../source/epgimport-epg-ovh/) do `/etc/epgimport/`, uruchom dekoder ponownie i pobierz program |
 | [Tailscale](tailscale.md) | Dostęp do dekodera z telefonu poza domem | Zainstaluj pakiety `tailscale` i `tailscaled` z listy dodatków, potem połącz dekoder z kontem Tailscale trzema poleceniami przez SSH |
-| [DarkStandby](darkstandby.md) | Nocą wyłącza wyświetlacz i diodę w czuwaniu | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera (OpenWebif → Packages) albo skopiuj `plugin.py` ze [`source/darkstandby/`](../source/darkstandby/) na dekoder; potem uruchom dekoder ponownie |
+| [NightDarkStandby](nightdarkstandby.md) | Nocą wyłącza wyświetlacz i diodę w czuwaniu | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera (OpenWebif → Packages) albo skopiuj `plugin.py` ze [`source/nightdarkstandby/`](../source/nightdarkstandby/) na dekoder; potem uruchom dekoder ponownie |
 | [dekoder-monitor](dekoder-monitor.md) | Stan dekodera w Home Assistant | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera, wpisz ustawienia w `/etc/dekoder-monitor.conf` i sprawdź odczyty w Home Assistant |
 
 ## Sposoby wgrywania
