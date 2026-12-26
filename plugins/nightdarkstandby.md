@@ -15,7 +15,7 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 ## Wersje
 
 - **1.2** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
-- **1.1** — wariant testowy z wymuszoną nocą (do sprawdzenia diody LED); nie jest dołączony do tego repo jako osobny pakiet.
+- **1.1-test** (plik `nightdarkstandby_1.1-test_all.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.2 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
 ## Jak włączyć
 
