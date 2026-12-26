@@ -1,16 +1,30 @@
-# dekoder-monitor (własna)
+# dekoder-monitor
 
-- **Status u Adriana:** przygotowana 1.1, nieinstalowana
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Własny pakiet monitorujący stan dekodera Enigma2 i wysyłający go do Home Assistant przez MQTT — do wykresów w Grafanie i alertów.
 
-## Do czego służy
+## Co robi
 
-Monitor stanu do HA/Grafany: CPU, temperatura, RAM, load, dysk, wolne /media/hdd, uptime co 60 s przez MQTT do brokera na wyse; encje przez MQTT discovery, dalej HA -> InfluxDB -> Grafana.
+Co 60 sekund publikuje przez MQTT:
+
+- obciążenie CPU i load average,
+- temperaturę CPU,
+- zużycie RAM i dostępną pamięć,
+- zajętość dysku systemowego i wolne miejsce na nagraniach,
+- uptime.
+
+Encje w Home Assistant tworzą się same przez MQTT discovery (urządzenie „Dekoder Octagon"). Brak danych przez 3 minuty oznacza encje jako niedostępne, zamiast pokazywać stare wartości.
 
 ## Instalacja
 
-Pakiet dekoder-monitor_1.1_all.ipk z telefonu przez OpenWebif; konfiguracja /etc/dekoder-monitor.conf (prawa 600), osobny login MQTT.
+Pakiet: [`pakiety/dekoder-monitor_1.1_all.ipk`](../pakiety/dekoder-monitor_1.1_all.ipk)
+
+1. Wgraj `.ipk` przez OpenWebif (Packages).
+2. Utwórz `/etc/dekoder-monitor.conf` z adresem brokera MQTT oraz osobnym loginem i hasłem dla dekodera; ustaw prawa pliku na 600.
+3. Sprawdź odczyt poleceniem `dekoder-monitor --dry-run`, potem `dekoder-monitor --once`.
+4. W Home Assistant sprawdź urządzenie „Dekoder Octagon"; jeśli używasz InfluxDB, dodaj encje do eksportu, żeby widziała je Grafana.
 
 ## Uwagi
 
-Używać 1.1, nie 1.0 (1.0 pokazywała stare CPU/temperaturę bez końca po wyłączeniu). Test najpierw beta Slot 1. Hasło brokera tylko w pliku na dekoderze.
+- Używaj wersji 1.1 — wersja 1.0 po wyłączeniu dekodera pokazywała ostatnie CPU/temperaturę bez końca.
+- Hasło brokera MQTT trzymaj tylko w pliku konfiguracyjnym na dekoderze.
+- Skrypt tylko czyta `/proc` i `/sys`; nie zmienia ustawień dekodera. Bez dodatkowych zależności.

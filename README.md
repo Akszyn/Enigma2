@@ -1,23 +1,22 @@
-# Enigma2 — Octagon SF8008 Adriana
+# Wtyczki Enigma2 / OpenATV — katalog z opisami
 
-Katalog wtyczek do dekodera z opisami znajduje się w katalogu `wtyczki/`.
+Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon SF8008, OpenATV). Każdy plik w katalogu `wtyczki/` opisuje, co dana wtyczka robi, jak ją zainstalować i na co uważać — tak, aby inni mogli ją znaleźć i wgrać u siebie.
 
-Zbiór wtyczek do dekodera Adriana z opisem, statusem i uwagami. Stan na 2026-12-26. Stabilny Slot 2 jest systemem głównym, beta Slot 1 służy do testów — nowe wtyczki testować najpierw na becie.
-
-| Wtyczka | Status |
+| Wtyczka | Co robi |
 |---|---|
-| [OpenWebif](wtyczki/openwebif.md) | używana |
-| [EPGImport + epg.ovh EPG+](wtyczki/epgimport.md) | zainstalowana na stabilnym Slot 2, źródło czeka na wgranie |
-| [Tailscale](wtyczki/tailscale.md) | działa na stabilnym Slot 2 |
-| [NighttimeDisplay (własna)](wtyczki/nighttime-display.md) | przygotowana, test na beta Slot 1, instalacja niepotwierdzona |
-| [dekoder-monitor (własna)](wtyczki/dekoder-monitor.md) | przygotowana 1.1, nieinstalowana |
-| [MyMetrixLite / motyw MetrixHD](wtyczki/mymetrixlite.md) | motyw, przeniesienie ustawień otwarte |
-| [AIO Panel](wtyczki/aio-panel.md) | usunięta 2026-12-23, nie przywracać bez decyzji |
-| [LCD4linux](wtyczki/lcd4linux.md) | rozważana i odrzucona |
+| [OpenWebif](wtyczki/openwebif.md) | Interfejs WWW dekodera: kanały, EPG, timery, nagrania, instalacja pakietów .ipk |
+| [EPGImport + epg.ovh EPG+](wtyczki/epgimport.md) | Import programu telewizyjnego XMLTV (polskie EPG+) |
+| [Tailscale](wtyczki/tailscale.md) | Zdalny dostęp do dekodera przez VPN tailnet |
+| [NighttimeDisplay](wtyczki/nighttime-display.md) | Gasi wyświetlacz i diodę LED w standby nocą (zachód–wschód słońca) |
+| [dekoder-monitor](wtyczki/dekoder-monitor.md) | Wysyła CPU, temperaturę, RAM i dysk dekodera do Home Assistant przez MQTT |
+| [MyMetrixLite / MetrixHD](wtyczki/mymetrixlite.md) | Konfiguracja skina MetrixHD |
+| [AIO Panel](wtyczki/aio-panel.md) | Panel z gotowymi listami kanałów satelitarnych |
+| [LCD4linux](wtyczki/lcd4linux.md) | Rozbudowane ekrany LCD i nocna jasność |
 
-## Zasady ogólne
+Gotowe pakiety `.ipk` własnych wtyczek są w katalogu `pakiety/`.
 
-- Nie przywracać całego backupu ustawień jednego slotu do drugiego.
-- Flash Online kasuje Tailscale i własne pakiety — po nim instalować od nowa; zwykła aktualizacja pakietów to co innego.
-- Stream Relay nie włączać dla wolnych kanałów naziemnych: wpis w /etc/enigma2/whitelist_streamrelay spowodował czarny ekran TV4.
-- Sekrety (hasła MQTT/OpenWebif) tylko w plikach konfiguracyjnych na dekoderze, nigdy w tym repo.
+## Uwagi ogólne
+
+- Nowe wtyczki warto testować najpierw na osobnym slocie MultiBoot.
+- Flash Online kasuje dodatkowe pakiety i ich konfigurację — po nim instalacja od nowa; zwykła aktualizacja pakietów to co innego.
+- Hasła i sekrety trzymaj tylko w plikach konfiguracyjnych na dekoderze, nigdy w repozytorium.

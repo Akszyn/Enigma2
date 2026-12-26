@@ -1,16 +1,18 @@
 # EPGImport + epg.ovh EPG+
 
-- **Status u Adriana:** zainstalowana na stabilnym Slot 2, źródło czeka na wgranie
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Importuje program telewizyjny w formacie XMLTV do pamięci EPG dekodera Enigma2. Przydatne, gdy EPG z sygnału DVB jest ubogie albo go brakuje.
 
-## Do czego służy
+## Co robi
 
-Importuje XMLTV do cache EPG Enigma2. Adrian preferuje epg.ovh EPG+ (pltv) zamiast standardowego pl.xml.
+- Pobiera XMLTV z wybranych źródeł (m.in. Rytec) według harmonogramu.
+- Dla polskich kanałów można użyć źródła EPG+ z serwisu epg.ovh (plik pltv), bogatszego niż standardowy pl.xml.
 
 ## Instalacja
 
-Feed OpenATV: pakiet epgimport. Własne źródło: epgovh.sources.xml + epgovh.channels.xml do /etc/epgimport/ przez Sambę, restart GUI, wybór źródła, import ręczny.
+1. Feed OpenATV: pakiet `epgimport` (enigma2-plugin-extensions-epgimport).
+2. Własne źródło: wgraj pliki `*.sources.xml` i `*.channels.xml` do `/etc/epgimport/` (np. przez Sambę), zrestartuj GUI, wybierz źródło w EPGImport i uruchom import.
 
 ## Uwagi
 
-Wtyczka może być ukryta na liście wtyczek (Show EPGImport in plugins OFF) — zainstalowane pakiety z feedu zostają oznaczone zielonym ptaszkiem. Pakiet źródeł obejmuje 51 kanałów; pominięto m.in. kanały testowe/kodowane i HbbTV bez odpowiedników EPG+.
+- Wtyczka może być ukryta na liście wtyczek (opcja „Show EPGImport in plugins" wyłączona) — to nie znaczy, że nie jest zainstalowana.
+- Mapowanie kanałów (channels.xml) musi pasować do referencji usług w Twojej liście kanałów, inaczej EPG nie przypisze się do kanałów.

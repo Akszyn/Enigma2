@@ -1,16 +1,17 @@
 # AIO Panel
 
-- **Status u Adriana:** usunięta 2026-12-23, nie przywracać bez decyzji
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Panel spotykany na dekoderach Enigma2 sprzedawanych z gotową konfiguracją — daje dostęp do przygotowanych list kanałów satelitarnych i ustawień startowych.
 
-## Do czego służy
+## Co robi
 
-Panel sklepu multi-click z satelitarnymi kanałami/ustawieniami startowymi.
+- Wgrywanie gotowych bukietów kanałów satelitarnych bez ręcznego skanowania.
+- Ustawienia startowe przygotowane przez sprzedawcę dekodera.
 
 ## Instalacja
 
-Była preinstalowana przez sklep.
+Zwykle preinstalowany przez sklep; nie jest częścią standardowego feedu OpenATV.
 
 ## Uwagi
 
-Adrian usunął ją sam. Stary system sklepu miał TV4 w whitelist_streamrelay, przez co wolne TV4 szło przez Stream Relay i dawało czarny ekran.
+- Gotowe listy mogą zawierać wpisy powodujące problemy, np. usługę wpisaną do `/etc/enigma2/whitelist_streamrelay` — wolny kanał naziemny skierowany przez Stream Relay potrafi dawać czarny ekran mimo dobrego sygnału i EPG.
+- Jeśli nie korzystasz z kanałów satelitarnych, panel można usunąć i skonfigurować dekoder samodzielnie na czystym systemie.

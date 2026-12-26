@@ -1,16 +1,20 @@
 # OpenWebif
 
-- **Status u Adriana:** używana
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Interfejs WWW dekodera Enigma2 działający w przeglądarce.
 
-## Do czego służy
+## Co robi
 
-Interfejs WWW dekodera: lista kanałów, EPG, timery, nagrania, zrzut ekranu, terminal, instalacja pakietów .ipk z telefonu (Packages, wymaga Allow IPK Upload). Podstawa dla dreamDroid/Sonasat i zdalnego dostępu przez Tailscale.
+- Lista kanałów, EPG, przełączanie kanałów i streaming do komputera/telefonu.
+- Timery, nagrania, zrzut ekranu z dekodera, zdalny pilot.
+- Terminal, menedżer pakietów i instalacja pakietów `.ipk` z przeglądarki (Packages; wymaga włączonego „Allow IPK Upload" w ustawieniach wtyczki).
+- API używane przez aplikacje mobilne, np. dreamDroid i Sonasat.
 
 ## Instalacja
 
-Feed OpenATV (zwykle preinstalowana).
+Zwykle preinstalowana w OpenATV. Jeśli jej nie ma: feed OpenATV, pakiet `enigma2-plugin-extensions-openwebif`. Po instalacji restart GUI i wejście na adres IP dekodera w przeglądarce.
 
 ## Uwagi
 
-HTTPS + logowanie; w Tailscale można używać HTTP. Nie przekierowywać portów 80/443/8001 na routerze. Po Flash Online konfigurację trzeba odtworzyć.
+- Włącz logowanie i HTTPS, zwłaszcza przy dostępie spoza sieci domowej.
+- Nie przekierowuj portów 80/443/8001 na routerze; do zdalnego dostępu użyj VPN, np. Tailscale.
+- Niektóre aplikacje nie akceptują samopodpisanego certyfikatu HTTPS — w sieci VPN można wtedy użyć HTTP.

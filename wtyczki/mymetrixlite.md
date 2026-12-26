@@ -1,16 +1,17 @@
 # MyMetrixLite / motyw MetrixHD
 
-- **Status u Adriana:** motyw, przeniesienie ustawień otwarte
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Wtyczka konfiguracyjna skina MetrixHD, domyślnego motywu OpenATV: kolory, czcionki, układ infobara i list kanałów.
 
-## Do czego służy
+## Co robi
 
-Konfiguracja skina MetrixHD; ustawienia motywu przenosić osobno między slotami.
+- Zmiana wyglądu MetrixHD bez ręcznej edycji plików skina.
+- Zapis i odtwarzanie ustawień motywu (plik `MyMetrixLiteBackup.dat`).
 
 ## Instalacja
 
-Feed OpenATV; kopia tylko MyMetrixLiteBackup.dat przez wspólny USB/Sambę.
+Zwykle preinstalowana w OpenATV; w razie braku — feed OpenATV.
 
 ## Uwagi
 
-Nigdy nie przywracać całego backupu ustawień Slot 1 do Slot 2. Ustawień WQHD/GLES z bety nie przenosić na stabilny system.
+- Przy MultiBoot każdy slot ma osobne ustawienia skina. Ustawienia motywu przenoś między slotami tylko plikiem `MyMetrixLiteBackup.dat` (przez wspólny USB/Sambę), nigdy całym backupem ustawień systemu.
+- Ustawień graficznych z nowszej wersji systemu (np. WQHD/GLES z bety) nie przenoś na starszy stabilny system.

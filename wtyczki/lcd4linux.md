@@ -1,16 +1,17 @@
 # LCD4linux
 
-- **Status u Adriana:** rozważana i odrzucona
-- **Dekoder:** Octagon SF8008 V3 Supreme Combo, OpenATV (Slot 2 stabilny = główny, Slot 1 beta = testy)
+Rozbudowana wtyczka do graficznych wyświetlaczy LCD dekoderów Enigma2: własne ekrany z zegarem, EPG, pogodą, okładkami i wykresami, także nocna jasność wyświetlacza.
 
-## Do czego służy
+## Co robi
 
-Nocna jasność i rozbudowane ekrany LCD.
+- Projektowanie ekranów LCD z wielu elementów (tekst, grafika, paski postępu).
+- Osobna jasność dzienna i nocna dla wyświetlacza.
 
 ## Instalacja
 
-Feed OpenATV.
+Feed OpenATV: pakiet `enigma2-plugin-extensions-lcd4linux`.
 
 ## Uwagi
 
-Ciężka, głównie pod graficzne LCD; niepewna kontrola osobnej LED SF8008. Zastąpiona własną NighttimeDisplay.
+- To ciężka wtyczka nastawiona na graficzne LCD; na dekoderach z prostym wyświetlaczem segmentowym i osobną diodą LED (np. Octagon SF8008) może nie kontrolować LED.
+- Jeśli chodzi tylko o gaszenie wyświetlacza i LED nocą w standby, lżejszą alternatywą jest [NighttimeDisplay](nighttime-display.md).
