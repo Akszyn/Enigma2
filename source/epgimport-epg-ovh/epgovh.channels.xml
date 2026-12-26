@@ -40,15 +40,5 @@
   <channel id="TVP ABC 2">1:0:1F:5C:3:2268:EEEE0000:0:0:0:</channel> <!-- TVP ABC 2 -->
   <channel id="TVP Historia 2">1:0:1F:5D:3:2268:EEEE0000:0:0:0:</channel> <!-- TVP Historia 2 -->
   <channel id="TVP Kultura 2">1:0:1F:5E:3:2268:EEEE0000:0:0:0:</channel> <!-- TVP Kultura 2 -->
-  <channel id="Polsat Sport 1">1:0:1F:6E:F002:2268:EEEE0000:0:0:0:</channel> <!-- Polsat Sport 1 -->
-  <channel id="Polsat Sport 2">1:0:1F:6F:F002:2268:EEEE0000:0:0:0:</channel> <!-- Polsat Sport 2 -->
-  <channel id="Eurosport">1:0:1F:70:F002:2268:EEEE0000:0:0:0:</channel> <!-- Eurosport 1 -->
-  <channel id="Eurosport 2">1:0:1F:71:F002:2268:EEEE0000:0:0:0:</channel> <!-- Eurosport 2 -->
-  <channel id="Eleven Sports 1">1:0:1F:72:F002:2268:EEEE0000:0:0:0:</channel> <!-- Eleven Sports 1 -->
-  <channel id="Eleven Sports 2">1:0:1F:73:F002:2268:EEEE0000:0:0:0:</channel> <!-- Eleven Sports 2 -->
-  <channel id="TVN Turbo">1:0:1F:74:F002:2268:EEEE0000:0:0:0:</channel> <!-- TVN TURBO HD -->
-  <channel id="TVN Style">1:0:1F:75:F002:2268:EEEE0000:0:0:0:</channel> <!-- TVN Style -->
   <channel id="Polsat News Polityka">1:0:1F:76:F002:2268:EEEE0000:0:0:0:</channel> <!-- Polsat News Polityka -->
-  <channel id="Polsat News">1:0:1F:77:F002:2268:EEEE0000:0:0:0:</channel> <!-- Polsat News HD -->
-  <channel id="TVN 24">1:0:1F:78:F002:2268:EEEE0000:0:0:0:</channel> <!-- TVN 24 HD -->
 </channels>

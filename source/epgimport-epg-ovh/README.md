@@ -9,8 +9,8 @@ Pliki dla dodatku EPGImport, który pobiera polski program telewizyjny z interne
 
 Oba pliki kopiuje się na dekoder do folderu `/etc/epgimport/`.
 
-Lista obejmuje 51 kanałów polskiej telewizji naziemnej (DVB-T2): m.in. TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, TV6, Eska TV, Polo TV, TTV, kanały tematyczne TVP, informacyjne (m.in. Republika, wPolsce24, TVN24 HD) i sportowe (m.in. Polsat Sport, Eurosport, Eleven Sports). Wpis regionalny to TVP3 Szczecin — dla innego regionu trzeba go podmienić. Pełna lista kanałów jest w [`plugins/epgimport.md`](../../plugins/epgimport.md).
+Lista obejmuje 41 darmowych, niekodowanych kanałów polskiej telewizji naziemnej (DVB-T2): m.in. TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, TV6, Eska TV, Polo TV, TTV, kanały tematyczne TVP i informacyjne (m.in. Republika, wPolsce24, Polsat News Polityka). Kanałów kodowanych MUX-4 celowo nie ma. Wpis regionalny to TVP3 Szczecin — dla innego regionu trzeba go podmienić. Pełna lista kanałów jest w [`plugins/epgimport.md`](../../plugins/epgimport.md).
 
 ## Channels covered (English)
 
-51 Polish terrestrial (DVB-T2) channels, including TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, TV6, Eska TV, Polo TV, TTV, TVP thematic channels, news channels (e.g. Republika, wPolsce24, TVN24 HD) and sports channels (e.g. Polsat Sport, Eurosport, Eleven Sports). The regional entry is TVP3 Szczecin — replace it with your own regional TVP3 elsewhere. Full list: [`plugins/epgimport.md`](../../plugins/epgimport.md) (Polish) and [`README.en.md`](../../README.en.md) (English).
+41 free-to-air Polish terrestrial (DVB-T2) channels, including TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, TV6, Eska TV, Polo TV, TTV, TVP thematic channels and news channels (e.g. Republika, wPolsce24, Polsat News Polityka). Encrypted MUX-4 channels are deliberately not included. The regional entry is TVP3 Szczecin — replace it with your own regional TVP3 elsewhere. Full list: [`plugins/epgimport.md`](../../plugins/epgimport.md) (Polish) and [`README.en.md`](../../README.en.md) (English).
