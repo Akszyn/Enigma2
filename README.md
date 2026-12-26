@@ -10,8 +10,6 @@ Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon S
 | [NighttimeDisplay](wtyczki/nighttime-display.md) | Gasi wyświetlacz i diodę LED w standby nocą (zachód–wschód słońca) |
 | [dekoder-monitor](wtyczki/dekoder-monitor.md) | Wysyła CPU, temperaturę, RAM i dysk dekodera do Home Assistant przez MQTT |
 | [MyMetrixLite / MetrixHD](wtyczki/mymetrixlite.md) | Konfiguracja skina MetrixHD |
-| [AIO Panel](wtyczki/aio-panel.md) | Panel z gotowymi listami kanałów satelitarnych |
-| [LCD4linux](wtyczki/lcd4linux.md) | Rozbudowane ekrany LCD i nocna jasność |
 
 Pakiety `.ipk` własnych wtyczek (NighttimeDisplay, dekoder-monitor) trafiają do katalogu `pakiety/`.
 
