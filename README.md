@@ -1,19 +1,19 @@
-# Wtyczki Enigma2 / OpenATV — katalog z opisami
+# Wtyczki do dekodera Enigma2
 
-Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon SF8008, OpenATV). Każdy plik w katalogu `wtyczki/` opisuje, co dana wtyczka robi, jak ją zainstalować i na co uważać — tak, aby inni mogli ją znaleźć i wgrać u siebie.
+Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV). Każdy opis wyjaśnia zwykłymi słowami, co dany dodatek robi i jak go włączyć u siebie.
 
-| Wtyczka | Co robi |
+| Dodatek | Do czego służy |
 |---|---|
-| [EPGImport + epg.ovh EPG+](wtyczki/epgimport.md) | Import programu telewizyjnego XMLTV (polskie EPG+) |
-| [Tailscale](wtyczki/tailscale.md) | Zdalny dostęp do dekodera przez VPN tailnet |
-| [NighttimeDisplay](wtyczki/nighttime-display.md) | Gasi wyświetlacz i diodę LED w standby nocą (zachód–wschód słońca) |
-| [dekoder-monitor](wtyczki/dekoder-monitor.md) | Wysyła CPU, temperaturę, RAM i dysk dekodera do Home Assistant przez MQTT |
-| [MyMetrixLite / MetrixHD](wtyczki/mymetrixlite.md) | Konfiguracja skina MetrixHD |
+| [EPGImport](wtyczki/epgimport.md) | Pobiera program telewizyjny z internetu, żeby dekoder pokazywał, co leci teraz i później |
+| [Tailscale](wtyczki/tailscale.md) | Pozwala połączyć się z dekoderem z telefonu także poza domem, w bezpieczny sposób |
+| [NighttimeDisplay](wtyczki/nighttime-display.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
+| [dekoder-monitor](wtyczki/dekoder-monitor.md) | Pokazuje w Home Assistant, jak obciążony i ciepły jest dekoder |
+| [MyMetrixLite](wtyczki/mymetrixlite.md) | Zmienia wygląd menu dekodera: kolory, napisy i układ ekranu |
 
-Pliki źródłowe własnych wtyczek są w katalogu `zrodla/`.
+Pliki potrzebne do samodzielnej instalacji są w katalogu `zrodla/`.
 
-## Uwagi ogólne
+## Warto wiedzieć
 
-- Nowe wtyczki warto testować najpierw na osobnym slocie MultiBoot.
-- Flash Online kasuje dodatkowe pakiety i ich konfigurację — po nim instalacja od nowa; zwykła aktualizacja pakietów to co innego.
-- Hasła i sekrety trzymaj tylko w plikach konfiguracyjnych na dekoderze, nigdy w repozytorium.
+- Nowy dodatek najlepiej najpierw sprawdzić na osobnym systemie dekodera, jeśli dekoder ma taką możliwość (MultiBoot).
+- Wgranie całego nowego systemu dekodera kasuje dodatki i ich ustawienia. Zwykła aktualizacja dodatków tego nie robi.
+- Haseł nie wpisuj do plików w internecie. Hasło ma zostać tylko na dekoderze.

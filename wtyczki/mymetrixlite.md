@@ -1,17 +1,16 @@
-# MyMetrixLite / motyw MetrixHD
+# MyMetrixLite — wygląd menu dekodera
 
-Wtyczka konfiguracyjna skina MetrixHD, domyślnego motywu OpenATV: kolory, czcionki, układ infobara i list kanałów.
+## Co to robi
 
-## Co robi
+MyMetrixLite pozwala zmienić wygląd menu dekodera z systemem OpenATV: kolory, wielkość napisów i to, co widać na ekranie po zmianie kanału. Nie trzeba znać się na programowaniu — wszystko ustawia się w menu.
 
-- Zmiana wyglądu MetrixHD bez ręcznej edycji plików skina.
-- Zapis i odtwarzanie ustawień motywu (plik `MyMetrixLiteBackup.dat`).
+## Jak włączyć
 
-## Instalacja
+Dodatek jest zwykle już wgrany razem z systemem OpenATV. Znajdziesz go na liście wtyczek w menu dekodera. Jeśli go nie ma, doinstaluj go z listy dodatków.
 
-Zwykle preinstalowana w OpenATV; w razie braku — feed OpenATV.
+Po zmianie ustawień zapisz je w dodatku i uruchom ponownie wygląd dekodera, żeby zobaczyć efekt.
 
 ## Uwagi
 
-- Przy MultiBoot każdy slot ma osobne ustawienia skina. Ustawienia motywu przenoś między slotami tylko plikiem `MyMetrixLiteBackup.dat` (przez wspólny USB/Sambę), nigdy całym backupem ustawień systemu.
-- Ustawień graficznych z nowszej wersji systemu (np. WQHD/GLES z bety) nie przenoś na starszy stabilny system.
+- Jeśli dekoder ma kilka systemów do wyboru (MultiBoot), każdy ma własny wygląd. Ustawienia wyglądu można przenieść plikiem `MyMetrixLiteBackup.dat`, który dodatek zapisuje przy tworzeniu kopii.
+- Nie przenoś między systemami całej kopii ustawień dekodera — razem z wyglądem przeniosą się też kanały i inne ustawienia, co potrafi zepsuć drugi system.

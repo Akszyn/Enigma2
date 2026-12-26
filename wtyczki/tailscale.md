@@ -1,27 +1,25 @@
-# Tailscale
+# Tailscale — dostęp do dekodera poza domem
 
-Klient VPN Tailscale na dekoderze Enigma2 — bezpieczny zdalny dostęp do OpenWebif, SSH i streamingu z telefonu/komputera spoza domu, bez przekierowywania portów na routerze.
+## Co to robi
 
-## Instalacja
+Tailscale łączy dekoder z Twoim telefonem i komputerem w jedną prywatną, bezpieczną sieć. Dzięki temu poza domem możesz otworzyć stronę dekodera, zmienić kanał albo oglądać telewizję z dekodera na telefonie — bez otwierania dekodera na cały internet.
 
-1. Zainstaluj pakiety `tailscale` i `tailscaled` z feedu OpenATV.
-2. Włącz autostart i uruchom usługę:
+## Jak włączyć
+
+1. Zainstaluj z listy dodatków dekodera dwa pakiety: `tailscale` i `tailscaled`.
+2. Połącz się z dekoderem przez SSH (wiersz poleceń) i wpisz:
 
    ```
    update-rc.d tailscaled defaults
    /etc/init.d/tailscaled start
-   ```
-
-3. Dołącz dekoder do swojego tailnetu:
-
-   ```
    tailscale up --hostname=dekoder --accept-dns=false --accept-routes=false
    ```
 
-4. Potwierdź urządzenie w panelu Tailscale i wyłącz wygasanie klucza (key expiry), żeby dostęp nie przestał działać po czasie.
+3. Dekoder pokaże link — otwórz go i potwierdź dodanie dekodera do swojego konta Tailscale.
+4. W panelu Tailscale wyłącz wygasanie klucza dla dekodera, żeby połączenie nie przestało działać po kilku miesiącach.
 
 ## Uwagi
 
-- Dekoder musi zostawać w normalnym standby, nie deep standby — inaczej nie odpowie zdalnie.
-- Aktualizuj Tailscale tylko pakietami OpenATV, nie z panelu Tailscale.
-- Flash Online kasuje stan i autostart Tailscale — po nim instalacja i dołączanie od nowa.
+- Dekoder zostawiaj w zwykłym czuwaniu, nie w głębokim. W głębokim czuwaniu dekoder jest wyłączony i nie odpowie.
+- Tailscale aktualizuj tylko z listy dodatków dekodera, nie z panelu Tailscale.
+- Wgranie całego nowego systemu dekodera usuwa Tailscale — trzeba go wtedy włączyć od nowa.

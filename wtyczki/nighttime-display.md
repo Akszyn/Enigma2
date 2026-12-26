@@ -1,22 +1,23 @@
-# NighttimeDisplay
+# NighttimeDisplay — ciemny dekoder nocą
 
-Własna wtyczka Enigma2, która nocą całkowicie gasi wyświetlacz przedni i diodę LED dekodera w trybie standby — nic nie świeci w sypialni. Po włączeniu dekodera jasność jest normalna, a rano ustawienia wracają automatycznie.
+## Co to robi
 
-## Co robi
+Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkadza w sypialni. Ten dodatek nocą wyłącza i wyświetlacz, i diodę całkowicie. Rano wszystko wraca do normy samo.
 
-- Okno nocne liczy lokalnie z zachodu i wschodu słońca (bez internetu), przycięte do przedziału 17:00–7:00.
-- Działa tylko w normalnym standby; włączony dekoder zawsze ma normalną jasność.
-- Przywraca jasność i kolory LED z ustawień OpenATV po zakończeniu nocy albo po wybudzeniu.
+- Noc liczy z zachodu i wschodu słońca, ale nie wcześniej niż o 17:00 i nie później niż do 7:00.
+- Działa tylko w czuwaniu. Gdy oglądasz telewizję, wyświetlacz świeci normalnie, także w środku nocy.
+- Nie potrzebuje internetu — godziny wschodu i zachodu liczy sam.
 
-## Instalacja
+## Jak włączyć
 
-Źródło: [`zrodla/nighttimedisplay/plugin.py`](../zrodla/nighttimedisplay/plugin.py)
+Pliki są w katalogu [`zrodla/nighttimedisplay/`](../zrodla/nighttimedisplay/).
 
-1. Wgraj `plugin.py` do `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/` na dekoderze (np. przez Sambę) albo użyj dołączonego `install.sh`.
-2. Zrestartuj GUI dekodera.
+1. Skopiuj plik `plugin.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay/`. Można to zrobić z komputera przez sieć domową (Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobierze plik sam.
+2. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
+3. Wieczorem przełącz dekoder w czuwanie i sprawdź, czy wyświetlacz i dioda zgasły. Może to potrwać do minuty.
 
-Testowane na Octagon SF8008 / OpenATV. Współrzędne do obliczeń słońca są ustawione dla Szczecina — dla innej lokalizacji trzeba je zmienić w kodzie wtyczki.
+Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV. Miejsce do liczenia wschodu i zachodu słońca jest ustawione na Szczecin — mieszkając gdzie indziej, zmień współrzędne na początku pliku `plugin.py`.
 
-## Odinstalowanie
+## Jak usunąć
 
-Usuń katalog `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay` i zrestartuj GUI.
+Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NighttimeDisplay` i uruchom dekoder ponownie.

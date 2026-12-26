@@ -1,18 +1,19 @@
-# EPGImport + epg.ovh EPG+
+# EPGImport — program telewizyjny z internetu
 
-Importuje program telewizyjny w formacie XMLTV do pamięci EPG dekodera Enigma2. Przydatne, gdy EPG z sygnału DVB jest ubogie albo go brakuje.
+## Co to robi
 
-## Co robi
+Dekoder pokazuje program telewizyjny: co leci teraz, co będzie później i opis audycji. Czasem ten program wysyłany razem z kanałami jest pusty albo bardzo krótki. EPGImport pobiera pełniejszy program z internetu i wpisuje go do dekodera.
 
-- Pobiera XMLTV z wybranych źródeł (m.in. Rytec) według harmonogramu.
-- Dla polskich kanałów można użyć źródła EPG+ z serwisu epg.ovh (plik pltv), bogatszego niż standardowy pl.xml.
+Dla polskich kanałów dobrze sprawdza się program EPG+ ze strony epg.ovh.
 
-## Instalacja
+## Jak włączyć
 
-1. Feed OpenATV: pakiet `epgimport` (enigma2-plugin-extensions-epgimport).
-2. Własne źródło epg.ovh EPG+: wgraj [`epgovh.sources.xml`](../zrodla/epgimport-epg-ovh/epgovh.sources.xml) i [`epgovh.channels.xml`](../zrodla/epgimport-epg-ovh/epgovh.channels.xml) do `/etc/epgimport/` (np. przez Sambę), zrestartuj GUI, wybierz źródło w EPGImport i uruchom import.
+1. Zainstaluj dodatek EPGImport z listy dodatków w menu dekodera.
+2. Wgraj dwa pliki z katalogu [`zrodla/epgimport-epg-ovh/`](../zrodla/epgimport-epg-ovh/) do folderu `/etc/epgimport/` na dekoderze. Można to zrobić z komputera przez sieć domową (Samba), tak jak kopiuje się pliki na dysk sieciowy.
+3. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
+4. Otwórz EPGImport, zaznacz źródło epg.ovh EPG+ i wybierz pobranie programu.
 
 ## Uwagi
 
-- Wtyczka może być ukryta na liście wtyczek (opcja „Show EPGImport in plugins" wyłączona) — to nie znaczy, że nie jest zainstalowana.
-- Mapowanie kanałów (channels.xml) musi pasować do referencji usług w Twojej liście kanałów, inaczej EPG nie przypisze się do kanałów.
+- Dodatek może nie pokazywać się na liście wtyczek, jeśli w jego ustawieniach wyłączono pokazywanie. To nie znaczy, że go nie ma.
+- Program przypisze się tylko do kanałów, które są wpisane w pliku z listą kanałów. Jeśli jakiegoś kanału brakuje, trzeba dopisać go do tego pliku.

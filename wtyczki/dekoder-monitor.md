@@ -1,30 +1,27 @@
-# dekoder-monitor
+# dekoder-monitor — stan dekodera w Home Assistant
 
-Własny pakiet monitorujący stan dekodera Enigma2 i wysyłający go do Home Assistant przez MQTT — do wykresów w Grafanie i alertów.
+## Co to robi
 
-## Co robi
+Jeśli masz w domu Home Assistant, ten dodatek pokazuje w nim, jak pracuje dekoder:
 
-Co 60 sekund publikuje przez MQTT:
+- jak mocno jest obciążony,
+- jak ciepły jest w środku,
+- ile pamięci i miejsca na dysku mu zostało,
+- jak długo działa bez wyłączania.
 
-- obciążenie CPU i load average,
-- temperaturę CPU,
-- zużycie RAM i dostępną pamięć,
-- zajętość dysku systemowego i wolne miejsce na nagraniach,
-- uptime.
+Dane odświeżają się co minutę, więc można z nich robić wykresy i powiadomienia, np. gdy dekoder robi się za ciepły.
 
-Encje w Home Assistant tworzą się same przez MQTT discovery (urządzenie „Dekoder Octagon"). Brak danych przez 3 minuty oznacza encje jako niedostępne, zamiast pokazywać stare wartości.
+## Jak włączyć
 
-## Instalacja
+Pliki są w katalogu [`zrodla/dekoder-monitor/`](../zrodla/dekoder-monitor/).
 
-Źródło: [`zrodla/dekoder-monitor/dekoder_monitor.py`](../zrodla/dekoder-monitor/dekoder_monitor.py)
-
-1. Wgraj `dekoder_monitor.py` na dekoder, np. jako `/usr/bin/dekoder-monitor`, i nadaj prawa wykonywania.
-2. Utwórz `/etc/dekoder-monitor.conf` z adresem brokera MQTT oraz osobnym loginem i hasłem dla dekodera; ustaw prawa pliku na 600.
-3. Sprawdź odczyt poleceniem `dekoder-monitor --dry-run`, potem `dekoder-monitor --once`.
-4. W Home Assistant sprawdź urządzenie „Dekoder Octagon"; jeśli używasz InfluxDB, dodaj encje do eksportu, żeby widziała je Grafana.
+1. Skopiuj plik `dekoder_monitor.py` na dekoder jako `/usr/bin/dekoder-monitor` i pozwól go uruchamiać.
+2. Utwórz na dekoderze plik `/etc/dekoder-monitor.conf` na wzór przykładowego. Wpisz adres swojego Home Assistant oraz login i hasło przygotowane tylko dla dekodera.
+3. Sprawdź, czy działa: wpisz na dekoderze `dekoder-monitor --dry-run`, a potem `dekoder-monitor --once`.
+4. W Home Assistant pojawi się urządzenie „Dekoder Octagon" z odczytami.
 
 ## Uwagi
 
-- Używaj wersji 1.1 — wersja 1.0 po wyłączeniu dekodera pokazywała ostatnie CPU/temperaturę bez końca.
-- Hasło brokera MQTT trzymaj tylko w pliku konfiguracyjnym na dekoderze.
-- Skrypt tylko czyta `/proc` i `/sys`; nie zmienia ustawień dekodera. Bez dodatkowych zależności.
+- Hasło wpisuj tylko w pliku na dekoderze. Nie wysyłaj go nikomu i nie wpisuj do plików w internecie.
+- Gdy dekoder jest wyłączony, po trzech minutach odczyty w Home Assistant pokażą się jako niedostępne, zamiast udawać, że wszystko działa.
+- Dodatek tylko odczytuje stan dekodera. Niczego w nim nie zmienia.
