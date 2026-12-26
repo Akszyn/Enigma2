@@ -17,13 +17,43 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 - **1.2** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
 - **1.1-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.2 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
-## Jak włączyć
+## Jak wgrać i skonfigurować
 
-Najprościej: pobierz gotowy pakiet **1.2** z katalogu [`packages/`](../packages/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages). Pliki do ręcznej instalacji są w katalogu [`source/nightdarkstandby/`](../source/nightdarkstandby/).
+### Krok 1: sprawdź wersją testową (zalecane)
 
-1. Skopiuj plik `plugin.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/`. Można to zrobić z komputera przez sieć domową (Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobiera `plugin.py` z tego repozytorium GitHub.
-2. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
-3. Wieczorem przełącz dekoder w czuwanie i sprawdź, czy wyświetlacz i dioda zgasły. Może to potrwać do minuty.
+Wersja testowa wymusza noc niezależnie od pory dnia, więc od razu widać, czy wyświetlacz i dioda gasną na Twoim dekoderze.
+
+1. Pobierz na telefon plik `nightdarkstandby-test.ipk` z katalogu [`packages/`](../packages/).
+2. Otwórz w telefonie stronę dekodera (OpenWebif) i zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
+3. Wybierz pobrany plik i zainstaluj go.
+4. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
+5. Przełącz dekoder w zwykłe czuwanie (nie głębokie) i poczekaj do minuty. Wyświetlacz i dioda powinny zgasnąć całkowicie. Po włączeniu dekodera jasność ma wrócić do normy.
+
+Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba ustalić przyczynę (np. inny model dekodera).
+
+### Krok 2: wgraj wersję normalną
+
+1. Pobierz na telefon plik `nightdarkstandby_1.2_all.ipk` z katalogu [`packages/`](../packages/).
+2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
+3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
+
+Od teraz dekoder w czuwaniu gaśnie sam po zachodzie słońca (nie wcześniej niż o 17:00) i wraca do normalnej jasności po wschodzie słońca (nie później niż o 7:00). Gdy oglądasz telewizję, wyświetlacz świeci normalnie także w środku nocy.
+
+### Krok 3: ustaw jasność na dzień
+
+Wtyczka przywraca rano taką jasność czuwania, jaką masz ustawioną w dekoderze. Jeśli wcześniej ustawiłeś jasność wyświetlacza w czuwaniu na 0, żeby nie świecił nocą, podnieś ją teraz do normalnej wartości w ustawieniach wyświetlacza dekodera — inaczej wyświetlacz będzie ciemny w czuwaniu także w dzień i będzie to wyglądało jak błąd wtyczki.
+
+### Konfiguracja: miasto i godziny
+
+Wtyczka jest przygotowana dla Szczecina (szczegóły niżej). Inne miasto albo inne ramy godzinowe ustawiasz w pliku `plugin.py` na dekoderze (`/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/plugin.py`), edytując go np. przez Sambę z komputera. Po każdej zmianie zrestartuj GUI.
+
+### Instalacja ręczna (bez pakietu)
+
+Pliki są w katalogu [`source/nightdarkstandby/`](../source/nightdarkstandby/).
+
+1. Skopiuj `plugin.py` i `__init__.py` na dekoder do folderu `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/` (z komputera przez sieć domową, Samba). Zamiast kopiowania ręcznie można uruchomić na dekoderze skrypt `install.sh`, który pobiera `plugin.py` z tego repozytorium GitHub.
+2. Zrestartuj GUI albo cały dekoder.
+3. Sprawdź wieczorem w czuwaniu, czy wyświetlacz i dioda zgasły (może potrwać do minuty).
 
 Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 
