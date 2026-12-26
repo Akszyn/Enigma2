@@ -8,7 +8,6 @@ Każdy plik poniżej opisuje jedną wtyczkę do dekodera: co robi, jak ją wgra�
 | [Tailscale](tailscale.md) | Dostęp do dekodera z telefonu poza domem | Zainstaluj pakiety `tailscale` i `tailscaled` z listy dodatków, potem połącz dekoder z kontem Tailscale trzema poleceniami przez SSH |
 | [NighttimeDisplay](nighttime-display.md) | Nocą wyłącza wyświetlacz i diodę w czuwaniu | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera (OpenWebif → Packages) albo skopiuj `plugin.py` ze [`source/nighttimedisplay/`](../source/nighttimedisplay/) na dekoder; potem uruchom dekoder ponownie |
 | [dekoder-monitor](dekoder-monitor.md) | Stan dekodera w Home Assistant | Wgraj gotowy pakiet z [`packages/`](../packages/) przez stronę dekodera, wpisz ustawienia w `/etc/dekoder-monitor.conf` i sprawdź odczyty w Home Assistant |
-| [MyMetrixLite](mymetrixlite.md) | Wygląd menu dekodera | Zwykle już jest w dekoderze z systemem OpenATV; znajdź go na liście wtyczek i ustaw wygląd w menu |
 
 ## Sposoby wgrywania
 

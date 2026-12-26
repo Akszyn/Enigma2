@@ -8,7 +8,6 @@ Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV)
 | [Tailscale](plugins/tailscale.md) | Secure access to the receiver from your phone outside home, without opening ports on the router |
 | [NighttimeDisplay](plugins/nighttime-display.md) | Turns the front display and LED fully off at night in standby; normal brightness when the receiver is on |
 | [dekoder-monitor](plugins/dekoder-monitor.md) | Sends receiver load, temperature, memory and disk usage to Home Assistant via MQTT |
-| [MyMetrixLite](plugins/mymetrixlite.md) | Changes the look of the receiver menu: colours, text size and on-screen layout |
 
 Files for manual installation are in [`source/`](source/), ready-to-install packages in [`packages/`](packages/).
 

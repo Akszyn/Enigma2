@@ -10,7 +10,6 @@ Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV
 | [Tailscale](plugins/tailscale.md) | Pozwala połączyć się z dekoderem z telefonu także poza domem, w bezpieczny sposób |
 | [NighttimeDisplay](plugins/nighttime-display.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
 | [dekoder-monitor](plugins/dekoder-monitor.md) | Pokazuje w Home Assistant (przez MQTT), jak obciążony i ciepły jest dekoder |
-| [MyMetrixLite](plugins/mymetrixlite.md) | Zmienia wygląd menu dekodera: kolory, napisy i układ ekranu |
 
 Pliki potrzebne do samodzielnej instalacji są w katalogu `source/`, a gotowe pakiety do wgrania na dekoder w katalogu `packages/`.
 
