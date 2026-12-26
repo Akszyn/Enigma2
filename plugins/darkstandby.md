@@ -8,6 +8,10 @@ Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkad
 - Działa tylko w czuwaniu. Gdy oglądasz telewizję, wyświetlacz świeci normalnie, także w środku nocy.
 - Nie potrzebuje internetu — godziny wschodu i zachodu liczy sam.
 
+## Na czym bazuje
+
+Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod został napisany od nowa i uproszczony: oryginalna wtyczka miała sztywne godziny, błędną obsługę przejścia przez północ i nie była sprawdzona na OpenATV 8 ani Octagonie SF8008. DarkStandby liczy noc z zachodu i wschodu słońca (z ograniczeniem 17:00–7:00), działa tylko w czuwaniu i gasi zarówno wyświetlacz, jak i diodę LED.
+
 ## Wersje
 
 - **1.2** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
