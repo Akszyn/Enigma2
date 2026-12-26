@@ -7,7 +7,7 @@ Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV)
 | [EPGImport](plugins/epgimport.md) | Downloads the TV guide from the internet so the receiver shows what is on now and later (Polish EPG+ source included) |
 | [Tailscale](plugins/tailscale.md) | Secure access to the receiver from your phone outside home, without opening ports on the router |
 | [NightDarkStandby](plugins/nightdarkstandby.md) | Turns the front display and LED fully off at night in standby; normal brightness when the receiver is on. Based on the NighttimeDisplay plugin by Deseteral, rewritten and simplified. Prepared for Szczecin; for another city change `LAT, LON` at the top of `plugin.py` |
-| [dekoder-monitor](plugins/dekoder-monitor.md) | Sends receiver load, temperature, memory and disk usage to Home Assistant via MQTT |
+| [DecoderMonitor](plugins/decodemonitor.md) | Sends receiver load, temperature, memory and disk usage to Home Assistant via MQTT |
 
 Files for manual installation are in [`source/`](source/), ready-to-install packages in [`packages/`](packages/).
 

@@ -9,7 +9,7 @@ Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV
 | [EPGImport](plugins/epgimport.md) | Pobiera program telewizyjny z internetu, żeby dekoder pokazywał, co leci teraz i później |
 | [Tailscale](plugins/tailscale.md) | Pozwala połączyć się z dekoderem z telefonu także poza domem, w bezpieczny sposób |
 | [NightDarkStandby](plugins/nightdarkstandby.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
-| [dekoder-monitor](plugins/dekoder-monitor.md) | Pokazuje w Home Assistant (przez MQTT), jak obciążony i ciepły jest dekoder |
+| [DecoderMonitor](plugins/decodemonitor.md) | Pokazuje w Home Assistant (przez MQTT), jak obciążony i ciepły jest dekoder |
 
 Pliki potrzebne do samodzielnej instalacji są w katalogu `source/`, a gotowe pakiety do wgrania na dekoder w katalogu `packages/`.
 
