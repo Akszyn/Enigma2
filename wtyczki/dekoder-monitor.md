@@ -16,7 +16,7 @@ Encje w Home Assistant tworzą się same przez MQTT discovery (urządzenie „De
 
 ## Instalacja
 
-Pakiet: [`pakiety/dekoder-monitor_1.1_all.ipk`](../pakiety/dekoder-monitor_1.1_all.ipk)
+Pakiet: `pakiety/dekoder-monitor_1.1_all.ipk`
 
 1. Wgraj `.ipk` przez OpenWebif (Packages).
 2. Utwórz `/etc/dekoder-monitor.conf` z adresem brokera MQTT oraz osobnym loginem i hasłem dla dekodera; ustaw prawa pliku na 600.

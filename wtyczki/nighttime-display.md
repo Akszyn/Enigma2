@@ -10,7 +10,7 @@ Własna wtyczka Enigma2, która nocą całkowicie gasi wyświetlacz przedni i di
 
 ## Instalacja
 
-Pakiet: [`pakiety/enigma2-plugin-extensions-nighttimedisplay_1.2_all.ipk`](../pakiety/enigma2-plugin-extensions-nighttimedisplay_1.2_all.ipk)
+Pakiet: `pakiety/enigma2-plugin-extensions-nighttimedisplay_1.2_all.ipk`
 
 1. Pobierz `.ipk` na telefon/komputer.
 2. W OpenWebif otwórz Packages i wgraj pakiet (wymaga „Allow IPK Upload").

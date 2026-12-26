@@ -13,7 +13,7 @@ Zbiór opisów wtyczek i narzędzi do dekoderów Enigma2 (testowane na Octagon S
 | [AIO Panel](wtyczki/aio-panel.md) | Panel z gotowymi listami kanałów satelitarnych |
 | [LCD4linux](wtyczki/lcd4linux.md) | Rozbudowane ekrany LCD i nocna jasność |
 
-Gotowe pakiety `.ipk` własnych wtyczek są w katalogu `pakiety/`.
+Pakiety `.ipk` własnych wtyczek (NighttimeDisplay, dekoder-monitor) trafiają do katalogu `pakiety/`.
 
 ## Uwagi ogólne
 
