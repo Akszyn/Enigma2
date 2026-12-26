@@ -17,7 +17,13 @@ Dołączona lista obejmuje **51 kanałów** z polskiej telewizji naziemnej (DVB-
 - **Informacyjne:** Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News HD, Polsat News Polityka, TVN24 HD
 - **Sportowe i inne płatne:** Polsat Sport 1, Polsat Sport 2, Eurosport 1, Eurosport 2, Eleven Sports 1, Eleven Sports 2, TVN Turbo HD, TVN Style
 
-Program pobierany jest z serwisu epg.ovh w wersji EPG+ (plik `pltv.gz`), bogatszej niż standardowy polski program XMLTV. Kanały testowe, kodowane kanały MUX-4 i usługi HbbTV nie mają odpowiedników w EPG+, więc nie ma ich na liście.
+Program pobierany jest z serwisu epg.ovh w wersji EPG+ (plik `pltv.gz`), bogatszej niż standardowy polski program XMLTV.
+
+### Kanały MUX-4
+
+Na MUX-4 jest niekodowany Polsat News Polityka oraz 10 kodowanych kanałów pakietu Polsat Box „Sport i Informacje": Polsat Sport 1 i 2, Eurosport 1 i 2, Eleven Sports 1 i 2, TVN Turbo, TVN Style, Polsat News i TVN24. Wszystkie mają dane w EPG+ i wszystkie są na powyższej liście. Łączniki wskazują jednak satelitarne odpowiedniki tych kanałów, a nie ich naziemne pozycje z MUX-4. Żeby program przypisał się do kanałów z anteny, trzeba dopisać ich naziemne referencje usług — zdobywa się je skanowaniem z włączonymi kanałami kodowanymi. Bez abonamentu Polsat Box tych kanałów i tak nie da się oglądać, więc to głównie kosmetyka listy.
+
+Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep Kapitan.pl) nie mają odpowiedników w EPG+, więc nie ma ich na liście.
 
 ## Jak włączyć
 
