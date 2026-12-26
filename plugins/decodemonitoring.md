@@ -11,6 +11,10 @@ Jeśli masz w domu Home Assistant, ten dodatek pokazuje w nim, jak pracuje dekod
 
 Dane idą przez **MQTT** (np. Mosquitto w Home Assistant), odświeżają się co minutę, więc można z nich robić wykresy i powiadomienia, np. gdy dekoder robi się za ciepły.
 
+## Na czym bazuje
+
+Nie bazuje na żadnej innej wtyczce — została napisana od zera, bo gotowe rozwiązania nie pokazywały w Home Assistant obciążenia procesora ani temperatury dekodera. Inspiracją był system monitor z Home Assistant, który pokazuje takie dane dla innych urządzeń. Program jest prosty i nie potrzebuje dodatkowych bibliotek: sam odczytuje stan dekodera i wysyła go przez MQTT.
+
 ## Jak włączyć
 
 Najprościej: pobierz gotowy pakiet z katalogu [`packages/`](../packages/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages), a potem wykonaj krok 2. Pliki do ręcznej instalacji są w katalogu [`source/decodemonitoring/`](../source/decodemonitoring/).
