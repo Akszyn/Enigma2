@@ -66,7 +66,7 @@ Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/b
 - Pakiet `decodermonitoring-plugin_1.2_all.ipk` waży około 4,1 KB, bez zależności poza Pythonem 3 z obrazu.
 - Łączy się z brokerem MQTT raz na minutę, wysyła odczyty i się rozłącza; nie utrzymuje stałego połączenia i nie przyjmuje poleceń.
 - Wysyła między innymi temperaturę i obciążenie CPU, pamięć RAM, dysk i czas pracy dekodera.
-- Przetestowana na Octagon SF8008 z OpenATV 8.0.1.
+- Przygotowana dla Octagona SF8008 z OpenATV 8.0.1.
 
 ## Słowa kluczowe / Keywords
 

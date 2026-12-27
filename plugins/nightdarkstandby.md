@@ -103,7 +103,7 @@ Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkSta
 - Budzi się raz na minutę i sprawdza godzinę oraz stan czuwania; poza tym nie obciąża dekodera.
 - Harmonogram: zachód–wschód słońca dla Szczecina, z ograniczeniem 17:00–7:00, tylko w czuwaniu.
 - Gasi wyświetlacz i diodę LED; po obudzeniu przywraca normalną jasność.
-- Przetestowana na Octagon SF8008 z OpenATV 8.0.1 (Python 3).
+- Przygotowana dla Octagona SF8008 z OpenATV 8.0.1 (Python 3).
 
 ## Słowa kluczowe / Keywords
 
