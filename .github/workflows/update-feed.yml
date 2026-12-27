@@ -1,0 +1,30 @@
+name: Update opkg feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**.ipk"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate feed from packages
+        run: python3 .github/scripts/update-feed.py
+      - name: Commit feed if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed
+          if git diff --cached --quiet; then
+            echo "Feed already up to date"
+          else
+            git commit -m "Feed: automatyczne odswiezenie z packages/"
+            git push
+          fi
