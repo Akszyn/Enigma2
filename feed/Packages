@@ -32,3 +32,15 @@ Filename: polishdvbt2epgplus_1.2_all.ipk
 Size: 1264086
 MD5Sum: 433ab31f013b849e5792fff5d7f6903c
 SHA256sum: ab5d754a7ec991845f5cc76d27371b27a2dad1ffd3ef262603f46e1fab87e2c8
+
+Package: polishdvbt2epgplus
+Version: 1.3
+Architecture: all
+Maintainer: Akszyn
+Description: PolishDVBT2EPGPlus - lista 41 polskich kanalow DVB-T2 dla EPG+ z epg.ovh wraz z piconami w pamieci dekodera. Wlacza automatyczny import codziennie o 3:30 i czyszczenie starego EPG przed importem oraz pokazuje EPGImport we wtyczkach. Wymaga wtyczki EPGImport, ktora pobiera program z internetu.
+Recommends: enigma2-plugin-extensions-epgimport
+Depends: python3
+Filename: polishdvbt2epgplus_1.3_all.ipk
+Size: 1264098
+MD5Sum: 55ba18a8592778454f5eee36f895a20e
+SHA256sum: e0dbe76b3b48b0062aa07e8dfac24cc0184a58205a21d6bb9ea5f66de20d6a90
