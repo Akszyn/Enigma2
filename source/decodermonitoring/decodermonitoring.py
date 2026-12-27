@@ -8,32 +8,33 @@ import json, os, re, socket, struct, sys, time, urllib.request
 CONF = os.environ.get("DEKODER_MONITOR_CONF", "/etc/decodermonitoring.conf")
 STATE_TOPIC = "dekoder/system/state"
 
-# klucz, nazwa PL, jednostka, device_class, ikona, typ encji HA
+# klucz, nazwa PL, jednostka, device_class, ikona, typ encji HA, kategoria HA
+# kategoria None = sekcja Sensory, "diagnostic" = sekcja Diagnostyka
 SENSORS = [
-    ("cpu_percent", "Dekoder CPU", "%", None, "mdi:cpu-64-bit", "sensor"),
-    ("cpu_temp_c", "Dekoder temperatura CPU", "°C", "temperature", "mdi:thermometer", "sensor"),
-    ("cpu_freq_mhz", "Dekoder częstotliwość CPU", "MHz", "frequency", "mdi:speedometer", "sensor"),
-    ("ram_used_percent", "Dekoder RAM", "%", None, "mdi:memory", "sensor"),
-    ("ram_available_mb", "Dekoder RAM wolny", "MB", "data_size", "mdi:memory", "sensor"),
-    ("swap_used_percent", "Dekoder swap", "%", None, "mdi:swap-horizontal", "sensor"),
-    ("swap_used_mb", "Dekoder swap użyty", "MB", "data_size", "mdi:swap-horizontal", "sensor"),
-    ("swap_total_mb", "Dekoder swap rozmiar", "MB", "data_size", "mdi:swap-horizontal", "sensor"),
-    ("load1", "Dekoder load 1m", None, None, "mdi:gauge", "sensor"),
-    ("load5", "Dekoder load 5m", None, None, "mdi:gauge", "sensor"),
-    ("load15", "Dekoder load 15m", None, None, "mdi:gauge", "sensor"),
-    ("disk_root_used_percent", "Dekoder dysk root", "%", None, "mdi:harddisk", "sensor"),
-    ("disk_hdd_free_gb", "Dekoder wolne /media/hdd", "GB", "data_size", "mdi:harddisk", "sensor"),
-    ("usb_used_percent", "Dekoder pendrive /media/usb", "%", None, "mdi:usb-flash-drive", "sensor"),
-    ("usb_total_gb", "Dekoder pendrive rozmiar", "GB", "data_size", "mdi:usb-flash-drive", "sensor"),
-    ("usb_free_gb", "Dekoder pendrive wolne", "GB", "data_size", "mdi:usb-flash-drive", "sensor"),
-    ("tuner_snr_percent", "Dekoder tuner SNR", "%", None, "mdi:signal", "sensor"),
-    ("tuner_snr_db", "Dekoder tuner SNR dB", "dB", "signal_strength", "mdi:signal", "sensor"),
-    ("tuner_agc_percent", "Dekoder tuner AGC", "%", None, "mdi:signal-variant", "sensor"),
-    ("tuner_ber", "Dekoder tuner BER", None, None, "mdi:signal-off", "sensor"),
-    ("tuner_lock", "Dekoder tuner lock", None, "connectivity", "mdi:lock-check", "binary_sensor"),
-    ("openatv_version", "Dekoder wersja OpenATV", None, None, "mdi:information-outline", "sensor"),
-    ("image_slot", "Dekoder slot obrazu", None, None, "mdi:layers-outline", "sensor"),
-    ("uptime_h", "Dekoder uptime", "h", "duration", "mdi:timer-outline", "sensor"),
+    ("cpu_percent", "Dekoder CPU", "%", None, "mdi:cpu-64-bit", "sensor", None),
+    ("cpu_temp_c", "Dekoder temperatura CPU", "°C", "temperature", "mdi:thermometer", "sensor", None),
+    ("cpu_freq_mhz", "Dekoder częstotliwość CPU", "MHz", "frequency", "mdi:speedometer", "sensor", "diagnostic"),
+    ("ram_used_percent", "Dekoder RAM", "%", None, "mdi:memory", "sensor", None),
+    ("ram_available_mb", "Dekoder RAM wolny", "MB", "data_size", "mdi:memory", "sensor", "diagnostic"),
+    ("swap_used_percent", "Dekoder swap", "%", None, "mdi:swap-horizontal", "sensor", "diagnostic"),
+    ("swap_used_mb", "Dekoder swap użyty", "MB", "data_size", "mdi:swap-horizontal", "sensor", "diagnostic"),
+    ("swap_total_mb", "Dekoder swap rozmiar", "MB", "data_size", "mdi:swap-horizontal", "sensor", "diagnostic"),
+    ("load1", "Dekoder load 1m", None, None, "mdi:gauge", "sensor", "diagnostic"),
+    ("load5", "Dekoder load 5m", None, None, "mdi:gauge", "sensor", "diagnostic"),
+    ("load15", "Dekoder load 15m", None, None, "mdi:gauge", "sensor", "diagnostic"),
+    ("disk_root_used_percent", "Dekoder dysk root", "%", None, "mdi:harddisk", "sensor", None),
+    ("disk_hdd_free_gb", "Dekoder wolne /media/hdd", "GB", "data_size", "mdi:harddisk", "sensor", "diagnostic"),
+    ("usb_used_percent", "Dekoder pendrive /media/usb", "%", None, "mdi:usb-flash-drive", "sensor", None),
+    ("usb_total_gb", "Dekoder pendrive rozmiar", "GB", "data_size", "mdi:usb-flash-drive", "sensor", "diagnostic"),
+    ("usb_free_gb", "Dekoder pendrive wolne", "GB", "data_size", "mdi:usb-flash-drive", "sensor", "diagnostic"),
+    ("tuner_snr_percent", "Dekoder tuner SNR", "%", None, "mdi:signal", "sensor", "diagnostic"),
+    ("tuner_snr_db", "Dekoder tuner SNR dB", "dB", "signal_strength", "mdi:signal", "sensor", None),
+    ("tuner_agc_percent", "Dekoder tuner AGC", "%", None, "mdi:signal-variant", "sensor", "diagnostic"),
+    ("tuner_ber", "Dekoder tuner BER", None, None, "mdi:signal-off", "sensor", "diagnostic"),
+    ("tuner_lock", "Dekoder tuner lock", None, "connectivity", "mdi:lock-check", "binary_sensor", None),
+    ("openatv_version", "Dekoder wersja OpenATV", None, None, "mdi:information-outline", "sensor", "diagnostic"),
+    ("image_slot", "Dekoder slot obrazu", None, None, "mdi:layers-outline", "sensor", "diagnostic"),
+    ("uptime_h", "Dekoder uptime", "h", "duration", "mdi:timer-outline", "sensor", "diagnostic"),
 ]
 TEXT_KEYS = {"openatv_version"}
 
@@ -258,7 +259,7 @@ def discovery_payloads():
     device = {"identifiers": ["dekoder_octagon_sf8008"], "name": "Dekoder Octagon",
               "model": "SF8008 V3 Supreme Combo", "manufacturer": "Octagon"}
     out = []
-    for key, name, unit, dclass, icon, component in SENSORS:
+    for key, name, unit, dclass, icon, component, category in SENSORS:
         payload = {
             "name": name, "unique_id": "dekoder_" + key,
             "state_topic": STATE_TOPIC,
@@ -274,6 +275,8 @@ def discovery_payloads():
             payload["payload_off"] = "OFF"
         else:
             payload["value_template"] = "{{ value_json.%s }}" % key
+        if category:
+            payload["entity_category"] = category
         if unit:
             payload["unit_of_measurement"] = unit
         if dclass:
