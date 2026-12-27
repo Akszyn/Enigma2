@@ -1,4 +1,4 @@
-# PolishDVBT2EPGPlus — program telewizyjny EPG dla polskich kanałów DVB-T2 (lista kanałów i picony)
+# PolishDVBT2EPGPlus — lista kanałów DVB-T2 dla EPG+
 
 To nie jest wtyczka, tylko lista kanałów: dwa pliki XML, które mówią wtyczce **EPGImport**, jak połączyć polskie kanały naziemne DVB-T2 z programem EPG+ ze strony epg.ovh. Samą wtyczkę EPGImport instaluje się osobno z listy dodatków dekodera.
 
@@ -26,7 +26,7 @@ Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep K
 
 ### Najprościej: gotowa instalka
 
-W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.0_all.ipk`](../packages/polishdvbt2epgplus_1.0_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
+W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.1_all.ipk`](../packages/polishdvbt2epgplus_1.1_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Przy pierwszym restarcie dekodera po instalacji włącza też automatyczny import EPG codziennie o 6:00 i czyszczenie starego EPG przed importem (godzinę i opcje można potem zmienić w ustawieniach EPGImport). Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
 
 **Główna metoda: dekoder pobiera instalke sam z GitHuba.** Najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej). Potem zaloguj się do dekodera przez SSH (w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
@@ -37,7 +37,7 @@ ssh root@<adres-IP-dekodera>
 A po zalogowaniu, już na dekoderze, wklej jedną linijkę:
 
 ```sh
-wget -O /tmp/polishdvbt2epgplus_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.0_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot
+wget -O /tmp/polishdvbt2epgplus_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.1_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot
 ```
 
 Dekoder pobierze instalke prosto z tego repozytorium, zainstaluje ją i sam się zrestartuje. Hasło root podajesz tylko raz, przy logowaniu. Po restarcie uruchom import w ustawieniach EPGImport (sekcja Konfiguracja); źródło będzie już zaznaczone, więc pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online powtarzasz tę samą linijkę.
@@ -45,14 +45,14 @@ Dekoder pobierze instalke prosto z tego repozytorium, zainstaluje ją i sam się
 Jeśli pobieranie przez `wget` wysypie się błędem HTTPS (na niektórych obrazach `wget` ma słabą obsługę HTTPS), użyj tej samej linijki z `curl` zamiast `wget`:
 
 ```sh
-curl -L -o /tmp/polishdvbt2epgplus_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.0_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot
+curl -L -o /tmp/polishdvbt2epgplus_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.1_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot
 ```
 
 Alternatywnie wgraj instalke z dysku komputera. Z komputera z Windows dwiema komendami w PowerShell (instalka pobrana do folderu Pobrane, w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
 ```powershell
-scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.0_all.ipk" root@<adres-IP-dekodera>:/tmp/
-ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot"
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.1_all.ipk" root@<adres-IP-dekodera>:/tmp/
+ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot"
 ```
 
 Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i restartuje dekoder — restart wykona się tylko, jeśli instalacja przejdzie bez błędu. Hasło root trzeba podać przy każdej komendzie; podczas wpisywania nic nie widać. Jeśli pojawi się ostrzeżenie `REMOTE HOST IDENTIFICATION HAS CHANGED` (dekoder ma nowy klucz SSH po wgraniu systemu), wykonaj najpierw `ssh-keygen -R <adres-IP-dekodera>`, powtórz obie komendy i przy pytaniu o nowy klucz wpisz `yes`.
@@ -60,7 +60,7 @@ Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i
 Alternatywnie wszystko jedną komendą do wklejenia w PowerShell:
 
 ```powershell
-scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.0_all.ipk" root@<adres-IP-dekodera>:/tmp/; if ($?) { ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot" }
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.1_all.ipk" root@<adres-IP-dekodera>:/tmp/; if ($?) { ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot" }
 ```
 
 Wysyła plik, a jeśli wysyłka się uda, od razu instaluje i restartuje dekoder. Hasło root i tak trzeba podać dwa razy, bo to dwa osobne połączenia z dekoderem.
@@ -156,15 +156,6 @@ Odbudowa jest prosta: zainstaluj `epgimport`, skopiuj oba pliki XML, zaznacz źr
 
 Na co dzień EPG nie znika: restart dekodera ani zwykła aktualizacja pakietów go nie kasują, a automatyczny import sam odświeża program. Jeśli przy Flash Online przywrócisz kopię ustawień, część rzeczy wróci sama, ale pliki XML i picony i tak sprawdź potem i ewentualnie dokopiuj.
 
-## Jak usunąć
-
-Lista kanałów to tylko pliki, więc usuwa się ją ręcznie:
-
-1. W EPGImport odznacz źródło „EPG+ z epg.ovh”, żeby dekoder przestał pobierać program z tej listy.
-2. Przez Sambę z komputera (udział **Root**, folder `etc/epgimport`) usuń pliki `polishdvbt2epgplus.sources.xml` i `polishdvbt2epgplus.channels.xml`.
-3. Jeśli nie chcesz piconów, usuń folder `picon` z `/usr/share/enigma2/` (albo z `/media/hdd/`, jeśli trzymasz je na pendrive).
-4. Zrestartuj GUI. Samą wtyczkę EPGImport możesz zostawić — bez zaznaczonego źródła nic nie pobiera. Jeśli chcesz ją też usunąć, zrób to w menedżerze oprogramowania dekodera.
-
 ## Gdy coś nie działa
 
 - **Nie ma kategorii epg.ovh na liście źródeł:** sprawdź, czy oba pliki XML są w `/etc/epgimport/`, mają dokładnie podane wyżej nazwy i czy po skopiowaniu był restart GUI.
@@ -173,13 +164,3 @@ Lista kanałów to tylko pliki, więc usuwa się ją ręcznie:
 - **Program jest na większości kanałów, ale brakuje go na jednym:** ten kanał może mieć inną referencję usługi w Twojej liście albo nie być wpisany w `polishdvbt2epgplus.channels.xml`. Dotyczy to zwłaszcza regionalnego TVP3 — na liście jest TVP3 Szczecin.
 - **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w wybranym miejscu (`/usr/share/enigma2/picon` albo `/media/hdd/picon`), pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w tym drugim miejscu.
 - **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
-
-## Dane techniczne
-
-- To lista kanałów dla EPGImport, nie wtyczka; instalator `polishdvbt2epgplus_1.0_all.ipk` zawiera pliki XML i picony.
-- 41 darmowych, niekodowanych kanałów polskiej telewizji naziemnej DVB-T2.
-- Dane programu (z kategoriami i ocenami) pobiera EPGImport z epg.ovh; sama lista nie działa w tle.
-
-## Słowa kluczowe / Keywords
-
-EPG, program telewizyjny, przewodnik programów, EPGImport, epg.ovh, EPG+, lista kanałów DVB-T2, telewizja naziemna Polska, multipleks MUX-1 MUX-2 MUX-3 MUX-6 MUX-8, kanały FTA, darmowe kanały, picony, logo kanałów, oceny filmów w EPG, kategorie programów, Enigma2, OpenATV, Octagon SF8008, Polish terrestrial TV guide, channel list, free-to-air channels, picons, channel logos.
