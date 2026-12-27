@@ -255,9 +255,38 @@ def collect():
     data.update(tuner_signal())
     return data
 
+def device_info():
+    """Nazwa/model/producent urządzenia z informacji o dekoderze (OpenWebif
+    /api/about, awaryjnie /etc/image-version), żeby u każdego był jego model."""
+    brand = model = boxtype = None
+    try:
+        with urllib.request.urlopen("http://127.0.0.1/api/about", timeout=3) as r:
+            info = json.loads(r.read().decode("utf-8", "replace")).get("info", {})
+        brand = info.get("brand") or None
+        model = info.get("model") or None
+        boxtype = info.get("boxtype") or None
+    except Exception:
+        pass
+    if not (brand and model):
+        try:
+            vals = {}
+            with open("/etc/image-version") as f:
+                for line in f:
+                    if "=" in line:
+                        k, v = line.rstrip("\n").split("=", 1)
+                        vals[k.strip()] = v.strip()
+            brand = brand or vals.get("machine_brand") or vals.get("brandoem")
+            model = model or vals.get("machine_name")
+            boxtype = boxtype or vals.get("box_type") or vals.get("machinemake")
+        except OSError:
+            pass
+    name = " ".join(x for x in (brand, model) if x) or "Dekoder Enigma2"
+    return {"identifiers": ["dekoder_octagon_sf8008"], "name": name,
+            "model": model or boxtype or "Enigma2",
+            "manufacturer": brand or "Enigma2"}
+
 def discovery_payloads():
-    device = {"identifiers": ["dekoder_octagon_sf8008"], "name": "Dekoder Octagon",
-              "model": "SF8008 V3 Supreme Combo", "manufacturer": "Octagon"}
+    device = device_info()
     out = []
     for key, name, unit, dclass, icon, component, category in SENSORS:
         payload = {
