@@ -30,6 +30,15 @@ W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus
 
 Kolejność: najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej), potem wgraj instalke — przez OpenWebif (zakładka Packages) albo przez Sambę do `\\<adres-IP-dekodera>\Root\tmp\` i komendę `opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk` w SSH. Zrestartuj GUI albo dekoder, a potem uruchom import w ustawieniach EPGImport (sekcja Konfiguracja). Przy instalce pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online instalke wgrywasz ponownie tak samo.
 
+Z komputera z Windows najszybciej dwiema komendami w PowerShell (instalka pobrana do folderu Pobrane, w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
+
+```powershell
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.0_all.ipk" root@<adres-IP-dekodera>:/tmp/
+ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot"
+```
+
+Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i restartuje dekoder — restart wykona się tylko, jeśli instalacja przejdzie bez błędu. Hasło root trzeba podać przy każdej komendzie; podczas wpisywania nic nie widać. Jeśli pojawi się ostrzeżenie `REMOTE HOST IDENTIFICATION HAS CHANGED` (dekoder ma nowy klucz SSH po wgraniu systemu), wykonaj najpierw `ssh-keygen -R <adres-IP-dekodera>`, powtórz obie komendy i przy pytaniu o nowy klucz wpisz `yes`.
+
 Jeśli wolisz wszystko zrobić ręcznie, idź krokami poniżej.
 
 
