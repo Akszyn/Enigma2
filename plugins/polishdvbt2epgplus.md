@@ -24,6 +24,15 @@ Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep K
 
 ## Instalacja
 
+### Najprościej: gotowa instalka
+
+W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.0_all.ipk`](../packages/polishdvbt2epgplus_1.0_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
+
+Kolejność: najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej), potem wgraj instalke — przez OpenWebif (zakładka Packages) albo przez Sambę do `\\<adres-IP-dekodera>\Root\tmp\` i komendę `opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk` w SSH. Zrestartuj GUI albo dekoder, a potem uruchom import w ustawieniach EPGImport (sekcja Konfiguracja). Przy instalce pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online instalke wgrywasz ponownie tak samo.
+
+Jeśli wolisz wszystko zrobić ręcznie, idź krokami poniżej.
+
+
 ### 1. Zainstaluj wtyczkę EPGImport
 
 Na dekoderze z OpenATV wejdź w:
