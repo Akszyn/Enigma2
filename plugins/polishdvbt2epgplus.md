@@ -26,7 +26,7 @@ Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep K
 
 ### Najprościej: gotowa instalka
 
-W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.1_all.ipk`](../packages/polishdvbt2epgplus_1.1_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Przy pierwszym restarcie dekodera po instalacji włącza też automatyczny import EPG codziennie o 6:00 i czyszczenie starego EPG przed importem (godzinę i opcje można potem zmienić w ustawieniach EPGImport). Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
+W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.3_all.ipk`](../packages/polishdvbt2epgplus_1.3_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Przy pierwszym restarcie dekodera po instalacji włącza też automatyczny import EPG codziennie o 3:30, czyszczenie starego EPG przed importem i pokazywanie EPGImport na liście wtyczek (godzinę i opcje można potem zmienić w ustawieniach EPGImport). Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
 
 **Główna metoda: dekoder pobiera instalke sam z GitHuba.** Najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej). Potem zaloguj się do dekodera przez SSH (w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
@@ -37,7 +37,7 @@ ssh root@<adres-IP-dekodera>
 A po zalogowaniu, już na dekoderze, wklej jedną linijkę:
 
 ```sh
-wget -O /tmp/polishdvbt2epgplus_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.1_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot
+wget -O /tmp/polishdvbt2epgplus_1.3_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.3_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.3_all.ipk && reboot
 ```
 
 Dekoder pobierze instalke prosto z tego repozytorium, zainstaluje ją i sam się zrestartuje. Hasło root podajesz tylko raz, przy logowaniu. Po restarcie uruchom import w ustawieniach EPGImport (sekcja Konfiguracja); źródło będzie już zaznaczone, więc pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online powtarzasz tę samą linijkę.
@@ -45,14 +45,14 @@ Dekoder pobierze instalke prosto z tego repozytorium, zainstaluje ją i sam się
 Jeśli pobieranie przez `wget` wysypie się błędem HTTPS (na niektórych obrazach `wget` ma słabą obsługę HTTPS), użyj tej samej linijki z `curl` zamiast `wget`:
 
 ```sh
-curl -L -o /tmp/polishdvbt2epgplus_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.1_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot
+curl -L -o /tmp/polishdvbt2epgplus_1.3_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.3_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.3_all.ipk && reboot
 ```
 
 Alternatywnie wgraj instalke z dysku komputera. Z komputera z Windows dwiema komendami w PowerShell (instalka pobrana do folderu Pobrane, w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
 ```powershell
-scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.1_all.ipk" root@<adres-IP-dekodera>:/tmp/
-ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot"
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.3_all.ipk" root@<adres-IP-dekodera>:/tmp/
+ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.3_all.ipk && reboot"
 ```
 
 Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i restartuje dekoder — restart wykona się tylko, jeśli instalacja przejdzie bez błędu. Hasło root trzeba podać przy każdej komendzie; podczas wpisywania nic nie widać. Jeśli pojawi się ostrzeżenie `REMOTE HOST IDENTIFICATION HAS CHANGED` (dekoder ma nowy klucz SSH po wgraniu systemu), wykonaj najpierw `ssh-keygen -R <adres-IP-dekodera>`, powtórz obie komendy i przy pytaniu o nowy klucz wpisz `yes`.
@@ -60,7 +60,7 @@ Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i
 Alternatywnie wszystko jedną komendą do wklejenia w PowerShell:
 
 ```powershell
-scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.1_all.ipk" root@<adres-IP-dekodera>:/tmp/; if ($?) { ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.1_all.ipk && reboot" }
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.3_all.ipk" root@<adres-IP-dekodera>:/tmp/; if ($?) { ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.3_all.ipk && reboot" }
 ```
 
 Wysyła plik, a jeśli wysyłka się uda, od razu instaluje i restartuje dekoder. Hasło root i tak trzeba podać dwa razy, bo to dwa osobne połączenia z dekoderem.
