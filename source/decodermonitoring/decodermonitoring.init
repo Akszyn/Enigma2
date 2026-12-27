@@ -1,0 +1,21 @@
+#!/bin/sh
+# Skrypt startowy decodermonitoring: skopiuj na dekoder jako /etc/init.d/decodermonitoring,
+# nadaj prawa wykonywania i włącz autostart: update-rc.d decodermonitoring defaults
+case "$1" in
+  start)
+    /usr/bin/decodermonitoring >/dev/null 2>&1 &
+    ;;
+  stop)
+    killall decodermonitoring 2>/dev/null || true
+    ;;
+  restart)
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Użycie: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+exit 0

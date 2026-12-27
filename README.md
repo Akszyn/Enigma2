@@ -8,7 +8,7 @@ Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV
 |---|---|
 | [PolishDVBT2EPGPlus](plugins/polishdvbt2epgplus.md) | Lista polskich kanałów DVB-T2 dla programu EPG+ (epg.ovh), do wtyczki EPGImport — to nie wtyczka, tylko pliki z listą kanałów |
 | [NightDarkStandby](plugins/nightdarkstandby.md) | Nocą wyłącza świecący wyświetlacz i diodę dekodera w trybie czuwania |
-| [DecoderMonitoring](plugins/decodemonitoring.md) | Pokazuje w Home Assistant (przez MQTT), jak obciążony i ciepły jest dekoder |
+| [DecoderMonitoring](plugins/decodermonitoring.md) | Pokazuje w Home Assistant (przez MQTT), jak obciążony i ciepły jest dekoder |
 
 Pliki potrzebne do samodzielnej instalacji są w katalogu `source/`, a gotowe pakiety do wgrania na dekoder w katalogu `packages/`.
 

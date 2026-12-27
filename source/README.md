@@ -5,5 +5,5 @@ Pliki do ręcznej instalacji dodatków. Opis każdego dodatku prostym językiem 
 | Katalog | Co zawiera |
 |---|---|
 | [`nightdarkstandby/`](nightdarkstandby/) | Dodatek gaszący wyświetlacz i diodę dekodera nocą w czuwaniu |
-| [`decodemonitoring/`](decodemonitoring/) | Program wysyłający stan dekodera do Home Assistant |
+| [`decodermonitoring/`](decodermonitoring/) | Program wysyłający stan dekodera do Home Assistant |
 | [`polishdvbt2epgplus/`](polishdvbt2epgplus/) | Lista polskich kanałów DVB-T2 dla programu EPG+ (epg.ovh), pliki dla wtyczki EPGImport |
