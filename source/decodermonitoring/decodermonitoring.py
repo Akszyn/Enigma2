@@ -3,7 +3,7 @@
 Bez zależności: czysty socket, MQTT 3.1.1 QoS 0. Konfiguracja: /etc/decodermonitoring.conf
 (format klucz=wartosc, prawa 600). Tryb testowy: --dry-run wypisuje JSON i discovery.
 """
-import json, os, re, socket, struct, sys, time, urllib.request
+import json, os, re, socket, struct, subprocess, sys, time, urllib.request
 
 CONF = os.environ.get("DEKODER_MONITOR_CONF", "/etc/decodermonitoring.conf")
 STATE_TOPIC = "dekoder/system/state"
@@ -35,6 +35,8 @@ SENSORS = [
     ("openatv_version", "Wersja OpenATV", None, None, "mdi:information-outline", "sensor", "diagnostic"),
     ("image_slot", "Slot obrazu", None, None, "mdi:layers-outline", "sensor", "diagnostic"),
     ("uptime_h", "Uptime", "h", "duration", "mdi:timer-outline", "sensor", "diagnostic"),
+    ("updates_available", "Aktualizacja Enigmy", None, "update", "mdi:package-up", "binary_sensor", None),
+    ("updates_count", "Pakiety do aktualizacji", None, None, "mdi:package-up", "sensor", "diagnostic"),
 ]
 TEXT_KEYS = {"openatv_version"}
 
@@ -222,6 +224,36 @@ def image_info():
         pass
     return version, slot
 
+UPDATE_CACHE = "/tmp/decodermonitoring-updates.json"
+UPDATE_CHECK_INTERVAL = 6 * 3600  # sprawdzaj feed co 6 godzin
+
+def updates_info():
+    """Czy w feedzie OpenATV są nowsze pakiety niż zainstalowane.
+    Wynik cachowany w /tmp, odświeżany co 6 h (opkg update + list-upgradable)."""
+    now = time.time()
+    try:
+        with open(UPDATE_CACHE) as f:
+            cached = json.load(f)
+        if now - cached.get("checked", 0) < UPDATE_CHECK_INTERVAL:
+            return {"updates_available": cached.get("count", 0) > 0,
+                    "updates_count": cached.get("count", 0)}
+    except (OSError, ValueError):
+        cached = None
+    try:
+        subprocess.run(["opkg", "update"], timeout=120,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        out = subprocess.check_output(["opkg", "list-upgradable"], timeout=60,
+                                      text=True)
+        count = len([l for l in out.splitlines() if " - " in l])
+        with open(UPDATE_CACHE, "w") as f:
+            json.dump({"checked": now, "count": count}, f)
+        return {"updates_available": count > 0, "updates_count": count}
+    except Exception:
+        if cached:
+            return {"updates_available": cached.get("count", 0) > 0,
+                    "updates_count": cached.get("count", 0)}
+        return {"updates_available": False, "updates_count": 0}
+
 def collect():
     pm_cpu = hisi_pm_cpu()
     root_pct, _, _ = disk("/")
@@ -253,6 +285,7 @@ def collect():
     }
     data.update(meminfo())
     data.update(tuner_signal())
+    data.update(updates_info())
     return data
 
 def device_info():
