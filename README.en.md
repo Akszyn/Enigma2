@@ -23,3 +23,7 @@ The included PolishDVBT2EPGPlus channel list covers **41 free-to-air Polish terr
 ## License
 
 [MIT](LICENSE) — you may use and modify these add-ons freely, without warranty.
+
+## Keywords
+
+Enigma2, OpenATV, OpenPLi, OpenViX, receiver, set-top box, STB, tuner, plugin, add-on, extension, Octagon SF8008, SF8008 Supreme, front display dimming, display off at night, standby LED off, night mode, dark standby, sunset, sunrise, display brightness, front panel, VFD, OLED, EPG, TV guide, programme guide, EPGImport, epg.ovh, EPG+, channel list, DVB-T2, terrestrial TV, multiplex, MUX, picons, channel logos, Home Assistant, MQTT, Mosquitto, receiver monitoring, CPU temperature, CPU load, RAM usage, disk usage, Grafana, InfluxDB, ipk package, plugin installation, Samba, OpenWebif.

@@ -30,3 +30,7 @@ Najprościej: pobierz gotowy pakiet z katalogu [`packages/`](../packages/) i wgr
 - Konto MQTT najlepiej ograniczyć do publikacji tematów dekodera — bez uprawnień administratora Home Assistant.
 - Gdy dekoder jest wyłączony, po trzech minutach odczyty w Home Assistant pokażą się jako niedostępne, zamiast udawać, że wszystko działa.
 - Dodatek tylko odczytuje stan dekodera. Niczego w nim nie zmienia.
+
+## Słowa kluczowe / Keywords
+
+monitorowanie dekodera, temperatura procesora dekodera, obciążenie CPU, pamięć RAM, zajętość dysku, Home Assistant, MQTT, Mosquitto, Grafana, InfluxDB, czujniki dekodera, Enigma2 plugin, OpenATV plugin, Octagon SF8008, receiver monitoring, CPU temperature, CPU load, memory usage, disk usage, system monitor, sensors.

@@ -164,3 +164,7 @@ Na co dzień EPG nie znika: restart dekodera ani zwykła aktualizacja pakietów 
 - **Program jest na większości kanałów, ale brakuje go na jednym:** ten kanał może mieć inną referencję usługi w Twojej liście albo nie być wpisany w `polishdvbt2epgplus.channels.xml`. Dotyczy to zwłaszcza regionalnego TVP3 — na liście jest TVP3 Szczecin.
 - **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w wybranym miejscu (`/usr/share/enigma2/picon` albo `/media/hdd/picon`), pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w tym drugim miejscu.
 - **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
+
+## Słowa kluczowe / Keywords
+
+EPG, program telewizyjny, przewodnik programów, EPGImport, epg.ovh, EPG+, lista kanałów DVB-T2, telewizja naziemna Polska, multipleks MUX-1 MUX-2 MUX-3 MUX-6 MUX-8, kanały FTA, darmowe kanały, picony, logo kanałów, oceny filmów w EPG, kategorie programów, Enigma2, OpenATV, Octagon SF8008, Polish terrestrial TV guide, channel list, free-to-air channels, picons, channel logos.

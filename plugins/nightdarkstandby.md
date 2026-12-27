@@ -79,3 +79,7 @@ Wpisz szerokość i długość geograficzną swojego miasta (np. Warszawa: `52.2
 ## Jak usunąć
 
 Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby` i uruchom dekoder ponownie.
+
+## Słowa kluczowe / Keywords
+
+przyciemnianie wyświetlacza dekodera, gaszenie wyświetlacza nocą, wyłączanie diody LED w czuwaniu, świecący wyświetlacz w nocy, tryb nocny dekodera, ciemne czuwanie, jasność wyświetlacza, front panel, zachód i wschód słońca, Szczecin, Enigma2 plugin, OpenATV plugin, Octagon SF8008, display dimming, front display off at night, standby LED off, night mode, dark standby, sunset sunrise, display brightness, VFD, OLED brightness.
