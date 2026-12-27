@@ -28,9 +28,27 @@ Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep K
 
 W folderze [`packages/`](../packages/) jest gotowa instalka [`polishdvbt2epgplus_1.0_all.ipk`](../packages/polishdvbt2epgplus_1.0_all.ipk). Robi wszystko naraz: kopiuje oba pliki XML do `/etc/epgimport/`, kopiuje picony wszystkich 41 kanałów do pamięci dekodera (`/usr/share/enigma2/picon`, bez pendrive) i zaznacza źródło „EPG+ z epg.ovh” w EPGImport, nie kasując innych zaznaczonych źródeł. Sam program telewizyjny pobiera potem EPGImport z internetu przy imporcie ręcznym albo automatycznym.
 
-Kolejność: najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej), potem wgraj instalke — przez OpenWebif (zakładka Packages) albo przez Sambę do `\\<adres-IP-dekodera>\Root\tmp\` i komendę `opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk` w SSH. Zrestartuj GUI albo dekoder, a potem uruchom import w ustawieniach EPGImport (sekcja Konfiguracja). Przy instalce pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online instalke wgrywasz ponownie tak samo.
+**Główna metoda: dekoder pobiera instalke sam z GitHuba.** Najpierw zainstaluj wtyczkę EPGImport (krok 1 poniżej). Potem zaloguj się do dekodera przez SSH (w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
-Z komputera z Windows najszybciej dwiema komendami w PowerShell (instalka pobrana do folderu Pobrane, w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
+```powershell
+ssh root@<adres-IP-dekodera>
+```
+
+A po zalogowaniu, już na dekoderze, wklej jedną linijkę:
+
+```sh
+wget -O /tmp/polishdvbt2epgplus_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.0_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot
+```
+
+Dekoder pobierze instalke prosto z tego repozytorium, zainstaluje ją i sam się zrestartuje. Hasło root podajesz tylko raz, przy logowaniu. Po restarcie uruchom import w ustawieniach EPGImport (sekcja Konfiguracja); źródło będzie już zaznaczone, więc pomijasz krok 2 i ręczne zaznaczanie źródła. Po Flash Online powtarzasz tę samą linijkę.
+
+Jeśli pobieranie przez `wget` wysypie się błędem HTTPS (na niektórych obrazach `wget` ma słabą obsługę HTTPS), użyj tej samej linijki z `curl` zamiast `wget`:
+
+```sh
+curl -L -o /tmp/polishdvbt2epgplus_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/polishdvbt2epgplus_1.0_all.ipk && opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot
+```
+
+Alternatywnie wgraj instalke z dysku komputera. Z komputera z Windows dwiema komendami w PowerShell (instalka pobrana do folderu Pobrane, w miejsce `<adres-IP-dekodera>` wpisz adres swojego dekodera z ustawień sieci):
 
 ```powershell
 scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.0_all.ipk" root@<adres-IP-dekodera>:/tmp/
