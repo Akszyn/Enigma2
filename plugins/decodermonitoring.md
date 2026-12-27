@@ -40,6 +40,16 @@ Nie bazuje na żadnej innej wtyczce — została napisana od zera, bo gotowe roz
 
 Pliki są w katalogu [`source/decodermonitoring/`](../source/decodermonitoring/). Skopiuj przez Sambę plik `decodermonitoring.py` na dekoder jako `/usr/bin/decodermonitoring`, plik `decodermonitoring.conf.example` jako `/etc/decodermonitoring.conf` (i wpisz w nim swoje ustawienia MQTT, jak w kroku 2), a plik `decodermonitoring.init` jako skrypt startowy usługi. Potem zrestartuj dekoder i sprawdź urządzenie w Home Assistant, jak w kroku 3.
 
+### Instalacja jedną komendą (SSH)
+
+Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę:
+
+```sh
+wget -O /tmp/decodermonitoring-plugin_1.2_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/decodermonitoring-plugin_1.2_all.ipk && opkg install /tmp/decodermonitoring-plugin_1.2_all.ipk && reboot
+```
+
+Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej linijki z `curl -L -o` zamiast `wget -O`. Po instalacji i tak trzeba wpisać ustawienia MQTT w pliku `/etc/decodermonitoring.conf` (krok 2 powyżej) — bez tego dekoder nie połączy się z brokerem.
+
 ## Jak usunąć
 
 Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/bin/decodermonitoring` i `/etc/decodermonitoring.conf` przez Sambę, a potem zrestartuj dekoder. Urządzenie „Dekoder Octagon” zniknie z Home Assistant po usunięciu go w integracji MQTT.

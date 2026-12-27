@@ -156,6 +156,15 @@ Odbudowa jest prosta: zainstaluj `epgimport`, skopiuj oba pliki XML, zaznacz źr
 
 Na co dzień EPG nie znika: restart dekodera ani zwykła aktualizacja pakietów go nie kasują, a automatyczny import sam odświeża program. Jeśli przy Flash Online przywrócisz kopię ustawień, część rzeczy wróci sama, ale pliki XML i picony i tak sprawdź potem i ewentualnie dokopiuj.
 
+## Jak usunąć
+
+Lista kanałów to tylko pliki, więc usuwa się ją ręcznie:
+
+1. W EPGImport odznacz źródło „EPG+ z epg.ovh”, żeby dekoder przestał pobierać program z tej listy.
+2. Przez Sambę z komputera (udział **Root**, folder `etc/epgimport`) usuń pliki `polishdvbt2epgplus.sources.xml` i `polishdvbt2epgplus.channels.xml`.
+3. Jeśli nie chcesz piconów, usuń folder `picon` z `/usr/share/enigma2/` (albo z `/media/hdd/`, jeśli trzymasz je na pendrive).
+4. Zrestartuj GUI. Samą wtyczkę EPGImport możesz zostawić — bez zaznaczonego źródła nic nie pobiera. Jeśli chcesz ją też usunąć, zrób to w menedżerze oprogramowania dekodera.
+
 ## Gdy coś nie działa
 
 - **Nie ma kategorii epg.ovh na liście źródeł:** sprawdź, czy oba pliki XML są w `/etc/epgimport/`, mają dokładnie podane wyżej nazwy i czy po skopiowaniu był restart GUI.

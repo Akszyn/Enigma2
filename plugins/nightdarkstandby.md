@@ -66,6 +66,22 @@ Pliki są w katalogu [`source/nightdarkstandby/`](../source/nightdarkstandby/).
 
 Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 
+### Instalacja jedną komendą (SSH)
+
+Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę. Wersja normalna:
+
+```sh
+wget -O /tmp/nightdarkstandby-plugin_1.2_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.2_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.2_all.ipk && reboot
+```
+
+Wersja testowa (wymusza noc przez całą dobę, do sprawdzenia gaszenia wyświetlacza i diody):
+
+```sh
+wget -O /tmp/nightdarkstandby-test.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-test.ipk && opkg install /tmp/nightdarkstandby-test.ipk && reboot
+```
+
+Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej linijki z `curl -L -o` zamiast `wget -O`. Po teście zainstaluj wersję normalną i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
+
 ## Przygotowane dla Szczecina
 
 Wtyczka jest przygotowana dla **Szczecina** — wschód i zachód słońca liczy dla współrzędnych tego miasta. Dla innego miasta zmień jedną linijkę na początku pliku `plugin.py`:
