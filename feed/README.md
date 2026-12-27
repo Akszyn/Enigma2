@@ -32,6 +32,10 @@ echo "src/gz akszyn https://akszyn.github.io/Enigma2/feed" > /etc/opkg/akszyn-fe
 - `decodermonitoring` — temperatura i obciążenie CPU, RAM i dysk dekodera w Home Assistant przez MQTT / receiver CPU temperature and load, RAM and disk in Home Assistant via MQTT.
 - `polishdvbt2epgplus` — lista 41 polskich kanałów DVB-T2 dla EPG+ z piconami / Polish DVB-T2 channel list for EPG+ with picons.
 
+## Uwaga o restarcie / Restart note
+
+Po instalacji pakietów restartuj dekoder z menu pilota („Uruchom ponownie”), a nie komendą `reboot` z terminala — twardy restart może nie zapisać danych EPG i program zniknie do następnego importu. / After installing packages, restart the receiver from the remote menu, not with the `reboot` terminal command — a hard restart may not save EPG data and the guide will be empty until the next import.
+
 ## Jak usunąć feed / Removing the feed
 
 ```sh
