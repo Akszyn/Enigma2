@@ -39,6 +39,14 @@ ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk &
 
 Pierwsza komenda wysyła plik z dysku komputera na dekoder, druga instaluje go i restartuje dekoder — restart wykona się tylko, jeśli instalacja przejdzie bez błędu. Hasło root trzeba podać przy każdej komendzie; podczas wpisywania nic nie widać. Jeśli pojawi się ostrzeżenie `REMOTE HOST IDENTIFICATION HAS CHANGED` (dekoder ma nowy klucz SSH po wgraniu systemu), wykonaj najpierw `ssh-keygen -R <adres-IP-dekodera>`, powtórz obie komendy i przy pytaniu o nowy klucz wpisz `yes`.
 
+Alternatywnie wszystko jedną komendą do wklejenia w PowerShell:
+
+```powershell
+scp "$env:USERPROFILE\Downloads\polishdvbt2epgplus_1.0_all.ipk" root@<adres-IP-dekodera>:/tmp/; if ($?) { ssh root@<adres-IP-dekodera> "opkg install /tmp/polishdvbt2epgplus_1.0_all.ipk && reboot" }
+```
+
+Wysyła plik, a jeśli wysyłka się uda, od razu instaluje i restartuje dekoder. Hasło root i tak trzeba podać dwa razy, bo to dwa osobne połączenia z dekoderem.
+
 Jeśli wolisz wszystko zrobić ręcznie, idź krokami poniżej.
 
 
