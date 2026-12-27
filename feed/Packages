@@ -18,8 +18,8 @@ Maintainer: Akszyn
 Description: NightDarkStandby - display and LED off in standby at night (sunset to sunrise, Szczecin)
 Filename: enigma2-plugin-extensions-nightdarkstandby_1.0_all.ipk
 Size: 2128
-MD5Sum: 8a7536d2445f8904c8a7b616ff348733
-SHA256sum: d948978377bd1e30e885a497bcb30c5c466c738c9fc7b68c219076d4492b8e09
+MD5Sum: d2df660ff9b123269572c5d8ae2a6a7d
+SHA256sum: fba9146b7a8b8ecfdd3db5c3da802d657f87f4b8e439c69e440a52fa111febd0
 
 Package: polishdvbt2epgplus
 Version: 1.0
