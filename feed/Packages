@@ -1,89 +1,34 @@
 Package: decodermonitoring
-Version: 1.2
+Version: 1.0
 Architecture: all
 Maintainer: Akszyn
 Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
 Depends: python3
-Filename: decodermonitoring_1.2_all.ipk
-Size: 4146
-MD5Sum: 55e744b406e36687aaeba7f8fc7bc510
-SHA256sum: ee166f8bb4fb5539e804e667ffe37dce3cfe25a6bcae4faf14f6b2c3c61e501c
-
-Package: decodermonitoring
-Version: 1.3
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_1.3_all.ipk
-Size: 4682
-MD5Sum: 70d38d3c83ee7686e4d23b6571d13d70
-SHA256sum: ba068a3b43651047e42d13addb7e459fbfd6aad114d7b1414334d993955eb892
-
-Package: decodermonitoring
-Version: 1.4
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_1.4_all.ipk
-Size: 6444
-MD5Sum: 7244c1bc05b4a515f4e3e0724cb6a9f9
-SHA256sum: 3b4f3251010ce595e0f927e11d2a923ff03ae650622e0cb4095a134b1084ebd5
-
-Package: decodermonitoring
-Version: 1.5
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_1.5_all.ipk
-Size: 6538
-MD5Sum: 33e1a328079e681a6af72a8bcf4c51f3
-SHA256sum: f1af5d9eeec3c3ed6494d4094b133627e1d5a1e21d1ebc41bc0709b9e31391eb
-
-Package: decodermonitoring
-Version: 1.6
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_1.6_all.ipk
-Size: 6538
-MD5Sum: fcba687d77cfb59f118bfc0b549e4fd6
-SHA256sum: 49784582ac7dcfc3da129c20708249ed77f8d9d83b521bd70c82d33def631a2a
-
-Package: decodermonitoring
-Version: 1.7
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_1.7_all.ipk
-Size: 6840
-MD5Sum: e01f9af573b1cb6f2728a30235b1413a
-SHA256sum: e261b69718c480657e0883cdfa72f437c08bb87b48f9c4c7792c10ffd024ea68
+Filename: decodermonitoring_1.0_all.ipk
+Size: 6808
+MD5Sum: e5e66acaab9b08154834cc06a4075fb0
+SHA256sum: 5fbb7bf62f9d47bf802d93e840090eb398e112b946d7f0bdaa4bc13ce64f98f5
 
 Package: enigma2-plugin-extensions-nightdarkstandby
-Version: 1.3
+Version: 1.0
 Section: base
 Priority: optional
 Architecture: all
 Maintainer: Akszyn
 Description: NightDarkStandby - display and LED off in standby at night (sunset to sunrise, Szczecin)
-Filename: enigma2-plugin-extensions-nightdarkstandby_1.3_all.ipk
+Filename: enigma2-plugin-extensions-nightdarkstandby_1.0_all.ipk
 Size: 2128
-MD5Sum: f0a5473384f7d94ebdff189de71ef974
-SHA256sum: 637739813396ff070e453e800e5f5f8ede8dc12198acce3434a8d7042ad34ce0
+MD5Sum: d2df660ff9b123269572c5d8ae2a6a7d
+SHA256sum: fba9146b7a8b8ecfdd3db5c3da802d657f87f4b8e439c69e440a52fa111febd0
 
 Package: polishdvbt2epgplus
-Version: 1.3
+Version: 1.0
 Architecture: all
 Maintainer: Akszyn
 Description: PolishDVBT2EPGPlus - lista 41 polskich kanalow DVB-T2 dla EPG+ z epg.ovh wraz z piconami w pamieci dekodera. Wlacza automatyczny import codziennie o 3:30 i czyszczenie starego EPG przed importem oraz pokazuje EPGImport we wtyczkach. Wymaga wtyczki EPGImport, ktora pobiera program z internetu.
 Recommends: enigma2-plugin-extensions-epgimport
 Depends: python3
-Filename: polishdvbt2epgplus_1.3_all.ipk
-Size: 1264098
-MD5Sum: 55ba18a8592778454f5eee36f895a20e
-SHA256sum: e0dbe76b3b48b0062aa07e8dfac24cc0184a58205a21d6bb9ea5f66de20d6a90
+Filename: polishdvbt2epgplus_1.0_all.ipk
+Size: 1264074
+MD5Sum: cd5f1f6f6abb7c2014414a223cf202c9
+SHA256sum: 6d35564209116251f18b447b35d1f4ee0dbf2e3220cd73238725f0f0cc5ee73e

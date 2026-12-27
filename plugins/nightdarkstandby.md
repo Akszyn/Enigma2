@@ -14,8 +14,8 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 
 ## Wersje
 
-- **1.3** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
-- **1.3-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.3 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
+- **1.0** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
+- **1.0-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.0 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
 ## Jak wgrać i skonfigurować przez komputer
 
@@ -36,7 +36,7 @@ Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba us
 
 ### Krok 2: wgraj wersję normalną
 
-1. Pobierz na komputer plik `nightdarkstandby-plugin_1.3_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `nightdarkstandby-plugin_1.0_all.ipk` z katalogu [`packages/`](../packages/).
 2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
 3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
 
@@ -71,7 +71,7 @@ Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę. Wersja normalna:
 
 ```sh
-wget -O /tmp/nightdarkstandby-plugin_1.3_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.3_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.3_all.ipk && reboot
+wget -O /tmp/nightdarkstandby-plugin_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.0_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.0_all.ipk && reboot
 ```
 
 Wersja testowa (wymusza noc przez całą dobę, do sprawdzenia gaszenia wyświetlacza i diody):
@@ -98,7 +98,7 @@ Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkSta
 
 ## Dane techniczne
 
-- Pakiet `nightdarkstandby-plugin_1.3_all.ipk` waży około 2,1 KB, kod to około 95 linijek Pythona, bez zależności.
+- Pakiet `nightdarkstandby-plugin_1.0_all.ipk` waży około 2,1 KB, kod to około 95 linijek Pythona, bez zależności.
 - Działa wewnątrz Enigma2, bez osobnego procesu i bez połączenia sieciowego.
 - Budzi się co 30 sekund i sprawdza godzinę oraz stan czuwania; poza tym nie obciąża dekodera.
 - Harmonogram: zachód–wschód słońca dla Szczecina, z ograniczeniem 17:00–7:00, tylko w czuwaniu.
