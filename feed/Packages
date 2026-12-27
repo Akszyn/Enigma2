@@ -1,0 +1,34 @@
+Package: decodermonitoring
+Version: 1.2
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
+Depends: python3
+Filename: decodermonitoring_1.2_all.ipk
+Size: 4140
+MD5Sum: b2d68a304842a5544596584a78203709
+SHA256sum: 6a5b1b0c81bf5c814386c0a55f79fdcb3785ad9fa96cf439b15a95f93ab1db52
+
+Package: enigma2-plugin-extensions-nightdarkstandby
+Version: 1.2
+Section: base
+Priority: optional
+Architecture: all
+Maintainer: Akszyn
+Description: NightDarkStandby - display and LED off in standby at night (sunset to sunrise, Szczecin)
+Filename: enigma2-plugin-extensions-nightdarkstandby_1.2_all.ipk
+Size: 2152
+MD5Sum: c5e769392c84de5a33daad6a5db7ed22
+SHA256sum: 0515fa62efb4161578f9559be5645345bbf0edcf21bfec7ac503c75243232361
+
+Package: polishdvbt2epgplus
+Version: 1.0
+Architecture: all
+Maintainer: Akszyn
+Description: PolishDVBT2EPGPlus - lista 41 polskich kanalow DVB-T2 dla EPG+ z epg.ovh wraz z piconami w pamieci dekodera. Wymaga wtyczki EPGImport, ktora pobiera program z internetu.
+Recommends: enigma2-plugin-extensions-epgimport
+Depends: python3
+Filename: polishdvbt2epgplus_1.0_all.ipk
+Size: 1266634
+MD5Sum: 21b8aa28a0c2e2abeddd6bfef7957c0e
+SHA256sum: fa51d40c1d441af88cd37ae53c6673634e54a253b6d2e47b73e90f5e49410999
