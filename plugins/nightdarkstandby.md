@@ -36,7 +36,7 @@ Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba us
 
 ### Krok 2: wgraj wersję normalną
 
-1. Pobierz na komputer plik `nightdarkstandby_1.2_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `nightdarkstandby-plugin_1.2_all.ipk` z katalogu [`packages/`](../packages/).
 2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
 3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
 
