@@ -5,9 +5,9 @@ Maintainer: Akszyn
 Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
 Depends: python3
 Filename: decodermonitoring_1.2_all.ipk
-Size: 4140
-MD5Sum: b2d68a304842a5544596584a78203709
-SHA256sum: 6a5b1b0c81bf5c814386c0a55f79fdcb3785ad9fa96cf439b15a95f93ab1db52
+Size: 4146
+MD5Sum: 55e744b406e36687aaeba7f8fc7bc510
+SHA256sum: ee166f8bb4fb5539e804e667ffe37dce3cfe25a6bcae4faf14f6b2c3c61e501c
 
 Package: enigma2-plugin-extensions-nightdarkstandby
 Version: 1.3
