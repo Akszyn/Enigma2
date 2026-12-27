@@ -174,6 +174,12 @@ Lista kanałów to tylko pliki, więc usuwa się ją ręcznie:
 - **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w wybranym miejscu (`/usr/share/enigma2/picon` albo `/media/hdd/picon`), pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w tym drugim miejscu.
 - **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
 
+## Dane techniczne
+
+- To lista kanałów dla EPGImport, nie wtyczka; instalator `polishdvbt2epgplus_1.0_all.ipk` zawiera pliki XML i picony.
+- 41 darmowych, niekodowanych kanałów polskiej telewizji naziemnej DVB-T2.
+- Dane programu (z kategoriami i ocenami) pobiera EPGImport z epg.ovh; sama lista nie działa w tle.
+
 ## Słowa kluczowe / Keywords
 
 EPG, program telewizyjny, przewodnik programów, EPGImport, epg.ovh, EPG+, lista kanałów DVB-T2, telewizja naziemna Polska, multipleks MUX-1 MUX-2 MUX-3 MUX-6 MUX-8, kanały FTA, darmowe kanały, picony, logo kanałów, oceny filmów w EPG, kategorie programów, Enigma2, OpenATV, Octagon SF8008, Polish terrestrial TV guide, channel list, free-to-air channels, picons, channel logos.

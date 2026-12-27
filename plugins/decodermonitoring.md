@@ -61,6 +61,13 @@ Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/b
 - Gdy dekoder jest wyłączony, po trzech minutach odczyty w Home Assistant pokażą się jako niedostępne, zamiast udawać, że wszystko działa.
 - Dodatek tylko odczytuje stan dekodera. Niczego w nim nie zmienia.
 
+## Dane techniczne
+
+- Pakiet `decodermonitoring-plugin_1.2_all.ipk` waży około 4,1 KB, bez zależności poza Pythonem 3 z obrazu.
+- Łączy się z brokerem MQTT raz na minutę, wysyła odczyty i się rozłącza; nie utrzymuje stałego połączenia i nie przyjmuje poleceń.
+- Wysyła między innymi temperaturę i obciążenie CPU, pamięć RAM, dysk i czas pracy dekodera.
+- Przetestowana na Octagon SF8008 z OpenATV 8.0.1.
+
 ## Słowa kluczowe / Keywords
 
 monitorowanie dekodera, temperatura procesora dekodera, obciążenie CPU, pamięć RAM, zajętość dysku, Home Assistant, MQTT, Mosquitto, Grafana, InfluxDB, czujniki dekodera, Enigma2 plugin, OpenATV plugin, Octagon SF8008, receiver monitoring, CPU temperature, CPU load, memory usage, disk usage, system monitor, sensors.
