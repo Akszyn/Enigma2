@@ -1,39 +1,109 @@
 # PolishDVBT2EPGPlus — lista kanałów DVB-T2 dla EPG+
 
-To nie jest wtyczka, tylko lista kanałów: pliki, które mówią wtyczce **EPGImport**, jak połączyć polskie kanały naziemne DVB-T2 z programem EPG+ ze strony epg.ovh. Samą wtyczkę EPGImport instaluje się z listy dodatków dekodera.
+To nie jest wtyczka, tylko lista kanałów: dwa pliki XML, które mówią wtyczce **EPGImport**, jak połączyć polskie kanały naziemne DVB-T2 z programem EPG+ ze strony epg.ovh. Samą wtyczkę EPGImport instaluje się osobno z listy dodatków dekodera.
 
 ## Co to robi
 
-Dekoder pokazuje program telewizyjny: co leci teraz, co będzie później i opis audycji. Czasem ten program wysyłany razem z kanałami jest pusty albo bardzo krótki. Wtyczka EPGImport pobiera pełniejszy program z internetu i wpisuje go do dekodera, a ta lista kanałów mówi jej, który opis pasuje do którego kanału.
+Dekoder pokazuje program telewizyjny: co leci teraz, co będzie później i opis audycji. Program wysyłany razem z kanałami bywa pusty albo bardzo krótki. EPGImport pobiera pełniejszy program z internetu i wpisuje go do dekodera, a PolishDVBT2EPGPlus mówi mu, który opis pasuje do którego kanału.
 
-Dla polskich kanałów dobrze sprawdza się program EPG+ ze strony epg.ovh.
+Źródłem jest EPG+ z serwisu epg.ovh (plik `pltv.gz`), bogatsze niż standardowy polski program XMLTV, m.in. o oceny i kategorie, jeśli skórka dekodera je pokazuje.
 
 ## Jakich kanałów dotyczy
 
-Dołączona lista obejmuje **41 darmowych, niekodowanych kanałów** z polskiej telewizji naziemnej (DVB-T2):
+Lista obejmuje **41 darmowych, niekodowanych kanałów** polskiej telewizji naziemnej DVB-T2:
 
 - **Ogólne:** TVP1, TVP2, Polsat, TVN, TV4, TV Puls, TVN 7, PULS 2, TV6, Super Polsat, TTV, Antena HD, Stopklatka TV, Fokus TV, TV Trwam, Alfa TVP, TVP Polonia, Belsat TV
 - **TVP tematyczne:** TVP Kultura, TVP Historia, TVP Sport, TVP Info, TVP ABC, TVP ABC 2, TVP Kobieta, TVP Dokument, TVP Rozrywka, TVP Nauka, TVP World, TVP Historia 2, TVP Kultura 2
 - **Regionalny:** TVP3 Szczecin (dla innego regionu trzeba podmienić wpis na własny TVP3)
 - **Muzyczne:** Eska TV, Polo TV
-- **Informacyjne:** Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News Polityka (niekodowany kanał MUX-4)
+- **Informacyjne:** Nowa TV, WP, Newsmax Polska, Republika, wPolsce24, Wydarzenia 24, Polsat News Polityka
 
-Program pobierany jest z serwisu epg.ovh w wersji EPG+ (plik `pltv.gz`), bogatszej niż standardowy polski program XMLTV.
+Z MUX-4 na liście jest wyłącznie niekodowany Polsat News Polityka. Kodowane kanały pakietu Polsat Box „Sport i Informacje” (Polsat Sport 1 i 2, Eurosport 1 i 2, Eleven Sports 1 i 2, TVN Turbo, TVN Style, Polsat News, TVN24) mają dane w EPG+, ale celowo nie ma ich na liście, bo bez abonamentu nie da się ich oglądać.
 
-### Kanały MUX-4
+Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep Kapitan.pl) nie mają odpowiedników w EPG+, więc również nie ma ich na liście.
 
-Lista celowo obejmuje tylko darmowe, niekodowane kanały. Z MUX-4 jest na niej wyłącznie niekodowany Polsat News Polityka. Kodowane kanały pakietu Polsat Box „Sport i Informacje" (Polsat Sport 1 i 2, Eurosport 1 i 2, Eleven Sports 1 i 2, TVN Turbo, TVN Style, Polsat News, TVN24) mają dane w EPG+, ale nie ma ich na liście, bo bez abonamentu nie da się ich oglądać.
+## Instalacja
 
-Kanały testowe i usługi HbbTV (np. TVP VOD, Polsat HbbTV, CDA Premium, Sklep Kapitan.pl) nie mają odpowiedników w EPG+, więc nie ma ich na liście.
+### 1. Zainstaluj wtyczkę EPGImport
 
-## Jak włączyć
+Na dekoderze z OpenATV wejdź w:
 
-1. Zainstaluj dodatek EPGImport z listy dodatków w menu dekodera.
-2. Wgraj dwa pliki z katalogu [`source/polishdvbt2epgplus/`](../source/polishdvbt2epgplus/) do folderu `/etc/epgimport/` na dekoderze. Można to zrobić z komputera przez sieć domową (Samba), tak jak kopiuje się pliki na dysk sieciowy.
-3. Uruchom ponownie wygląd dekodera (restart GUI) albo cały dekoder.
-4. Otwórz EPGImport, zaznacz źródło epg.ovh EPG+ i wybierz pobranie programu.
+**Menu → Wtyczki → zielony przycisk „Zainstaluj wtyczki” → extensions**
 
-## Uwagi
+Wyszukaj i zainstaluj pakiet o nazwie dokładnie **`epgimport`**. Nie instaluj pakietów `epgimport-sources` ani `epgimport-sources-dev` zamiast niego — to nie jest sama wtyczka.
 
-- Dodatek może nie pokazywać się na liście wtyczek, jeśli w jego ustawieniach wyłączono pokazywanie. To nie znaczy, że go nie ma.
-- Program przypisze się tylko do kanałów, które są wpisane w pliku z listą kanałów. Jeśli jakiegoś kanału brakuje, trzeba dopisać go do tego pliku.
+Po instalacji pakiet zostaje na liście dodatków z zielonym znaczkiem. Można go też sprawdzić na liście pod czerwonym przyciskiem **„Usuń wtyczki”** — jeśli `epgimport` jest tam na zielono, wtyczka jest zainstalowana. Nic tam nie usuwaj.
+
+EPGImport nie musi pokazywać się jako kafelek w **Menu → Wtyczki**. W jego ustawieniach opcja **„Pokaż 'EPGImport' we wtyczkach”** może być ustawiona na OFF. Ustawienia znajdziesz w:
+
+**Menu → Ustawienia → EPG → Ustawienia importu EPG**
+
+Jeśli tego ekranu nie ma, zrób restart GUI i sprawdź jeszcze raz.
+
+### 2. Skopiuj pliki listy kanałów na dekoder
+
+Pobierz z katalogu [`source/polishdvbt2epgplus/`](../source/polishdvbt2epgplus/) dwa pliki:
+
+- `polishdvbt2epgplus.sources.xml` — mówi EPGImport, skąd pobrać EPG+,
+- `polishdvbt2epgplus.channels.xml` — łączy kanały z EPG+ z kanałami w dekoderze.
+
+Skopiuj oba pliki, bez zmiany nazw, do folderu:
+
+```text
+/etc/epgimport/
+```
+
+Najprościej zrobić to z komputera przez Sambę, przeciągając pliki na udział sieciowy dekodera, tak jak kopiuje się pliki na dysk sieciowy: otwórz w Eksploratorze `\\<adres-IP-dekodera>\Root\etc\epgimport\` i skopiuj tam oba pliki. Jeśli folderu `epgimport` nie ma w `/etc/`, utwórz go.
+
+### 3. Zrestartuj GUI
+
+Po skopiowaniu plików zrób restart GUI (wyglądu dekodera) albo restart całego dekodera. Bez tego nowe źródło może nie pojawić się na liście.
+
+## Konfiguracja
+
+1. Wejdź w **Menu → Ustawienia → EPG → Ustawienia importu EPG**.
+2. Naciśnij **niebieski przycisk „Źródła”**.
+3. Na liście **„Źródła importu EPG”** rozwiń kategorię **epg.ovh** i zaznacz **„EPG+ z epg.ovh”**.
+4. Zapisz wybór **zielonym przyciskiem „Zapisz”**.
+5. Uruchom pierwszy import ręcznie żółtym przyciskiem importu bieżącego źródła, jeśli jest widoczny na ekranie źródeł, albo opcją ręcznego importu w ustawieniach EPGImport.
+6. Po zakończeniu importu sprawdź program na kilku kanałach, np. TV4, Polsat i Eska TV, także na następne dni.
+
+Nie zaznaczaj dodatkowo źródeł Rytec ani `[azman] Poland XMLTV`, jeśli chcesz korzystać tylko z EPG+ z epg.ovh. Kilka źródeł dla tych samych kanałów utrudnia ustalenie, skąd pochodzi program.
+
+### Zalecane ustawienia
+
+W **Ustawieniach importu EPG** ustaw:
+
+- **Automatyczny import EPG:** ON, o godzinie, gdy dekoder jest zwykle włączony albo w zwykłym trybie czuwania, np. rano.
+- **Załaduj EPG tylko dla kanałów IPTV:** OFF — lista dotyczy kanałów naziemnych DVB-T2, nie IPTV.
+- **Usuń bieżący EPG przed importem:** OFF, przynajmniej przy pierwszym imporcie, żeby nieudane pobranie nie kasowało dotychczasowego programu.
+- **Załaduj długie opisy do X dni:** 5.
+- **Pokaż 'EPGImport' we wtyczkach:** ON tylko, jeśli chcesz mieć kafelek wtyczki w menu Wtyczki; nie wpływa to na import.
+
+Po zmianie ustawień zapisz je zielonym przyciskiem, jeśli ekran go pokazuje.
+
+## Opcjonalnie: logo kanałów (picony)
+
+Do tych samych kanałów można dołożyć logo (picony), też z serwisu epg.ovh: paczka [`logo.zip`](https://epg.ovh/logo.zip) zawiera ponad 500 logotypów nazwanych nazwą kanału, ze znakiem `+` zamiast spacji, np. `TV+4.png`.
+
+Dekoder szuka picon w folderze o nazwie dokładnie `picon`. Najwygodniej trzymać go na pendrive podpiętym do dekodera, w `/media/hdd/picon` — przetrwa wgranie nowego systemu i działa w każdym slocie MultiBoot. W systemie powinien być tylko jeden folder `picon`, inaczej dekoder może czytać logo ze starego miejsca.
+
+Nazwa pliku picony to nazwa kanału małymi literami, tylko litery i cyfry, bez spacji i znaków specjalnych, np.:
+
+- TV4 → `tv4.png`
+- Eska TV → `eskatv.png`
+- ANTENA HD → `antenahd.png`
+- TVP3 Szczecin → `tvp3szczecin.png`
+
+Czyli: pobierz `logo.zip`, wybierz logo kanałów z listy, zmień ich nazwy według powyższej zasady, włóż do folderu `picon` i skopiuj cały folder z komputera przez Sambę do `\\<adres-IP-dekodera>\Root\media\hdd\`. Potem zrestartuj dekoder i sprawdź logo na kilku kanałach, np. TV4, Polsat i Eska TV. Logotypy w paczce mają różne rozmiary — skórka dekodera sama je skaluje.
+
+Jeśli po restarcie logo się nie pokazują, sprawdź, czy stary folder `picon` nie siedzi w `/usr/share/enigma2/` — zmień jego nazwę np. na `picon-stary` i zrestartuj dekoder jeszcze raz.
+
+## Gdy coś nie działa
+
+- **Nie ma kategorii epg.ovh na liście źródeł:** sprawdź, czy oba pliki XML są w `/etc/epgimport/`, mają dokładnie podane wyżej nazwy i czy po skopiowaniu był restart GUI.
+- **EPGImport nie ma kafelka we Wtyczkach:** sprawdź ustawienie **„Pokaż 'EPGImport' we wtyczkach”** oraz listę pod czerwonym przyciskiem **„Usuń wtyczki”**. Brak kafelka nie oznacza braku wtyczki.
+- **Import kończy się zerową liczbą wydarzeń:** sprawdź połączenie dekodera z internetem, datę i godzinę dekodera oraz czy źródło **„EPG+ z epg.ovh”** jest zaznaczone i zapisane.
+- **Program jest na większości kanałów, ale brakuje go na jednym:** ten kanał może mieć inną referencję usługi w Twojej liście albo nie być wpisany w `polishdvbt2epgplus.channels.xml`. Dotyczy to zwłaszcza regionalnego TVP3 — na liście jest TVP3 Szczecin.
+- **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w `/media/hdd/picon`, pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w `/usr/share/enigma2/`.
+- **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
