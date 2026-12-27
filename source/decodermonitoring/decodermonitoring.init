@@ -1,17 +1,37 @@
 #!/bin/sh
 # Skrypt startowy decodermonitoring: skopiuj na dekoder jako /etc/init.d/decodermonitoring,
 # nadaj prawa wykonywania i włącz autostart: update-rc.d decodermonitoring defaults
+PIDFILE=/var/run/decodermonitoring.pid
+
+stop_service() {
+    if [ -f "$PIDFILE" ]; then
+        kill "$(cat "$PIDFILE")" 2>/dev/null || true
+        rm -f "$PIDFILE"
+    fi
+    # Starsze wersje nie zapisywały PIDFILE. Znajdź proces po pełnej
+    # ścieżce programu; samo "killall decodermonitoring" zabijałoby też
+    # ten skrypt startowy, bo ma tę samą nazwę.
+    for pid in $(pidof python3 2>/dev/null); do
+        if [ "$pid" != "$$" ] && grep -q '/usr/bin/decodermonitoring' "/proc/$pid/cmdline" 2>/dev/null; then
+            kill "$pid" 2>/dev/null || true
+        fi
+    done
+}
+
 case "$1" in
   start)
+    stop_service
     /usr/bin/decodermonitoring >/dev/null 2>&1 &
+    echo $! > "$PIDFILE"
     ;;
   stop)
-    killall decodermonitoring 2>/dev/null || true
+    stop_service
     ;;
   restart)
-    $0 stop
+    stop_service
     sleep 1
-    $0 start
+    /usr/bin/decodermonitoring >/dev/null 2>&1 &
+    echo $! > "$PIDFILE"
     ;;
   *)
     echo "Użycie: $0 {start|stop|restart}"
