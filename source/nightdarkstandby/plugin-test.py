@@ -53,9 +53,9 @@ def _set_led(off):
     for name, path in LEDS:
         item = getattr(usage, name, None) if usage is not None else None
         if item is not None and name not in _day_led \
-                and str(item.value) != "0x00000000":
+                and str(item.value) != "0":
             _day_led[name] = item.value
-        value = "0x00000000" if off else _day_led.get(name, "0x00ffffff")
+        value = "0" if off else _day_led.get(name, "3" if "standby" in name else "1")
         if item is not None:
             try:
                 item.value = value
@@ -89,7 +89,7 @@ def _tick():
             _set_led(night)
     except Exception:
         pass
-    threading.Timer(60, _tick).start()
+    threading.Timer(30, _tick).start()
 
 
 def Plugins(**kwargs):
