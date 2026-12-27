@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-Wtyczki i dodatki do dekodera Enigma2: gaszenie wyświetlacza i diody LED nocą w czuwaniu (NightDarkStandby), lista kanałów DVB-T2 dla EPG+ z piconami (PolishDVBT2EPGPlus) oraz monitorowanie temperatury i obciążenia dekodera w Home Assistant przez MQTT (DecoderMonitoring). Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV). Każdy opis wyjaśnia zwykłymi słowami, co dany dodatek robi i jak go włączyć u siebie.
+Wtyczki i dodatki do dekodera Enigma2: gaszenie wyświetlacza i diody LED nocą w czuwaniu według harmonogramu zachód–wschód słońca, z ograniczeniem 17:00–7:00 (NightDarkStandby), lista kanałów DVB-T2 dla EPG+ z piconami (PolishDVBT2EPGPlus) oraz monitorowanie temperatury i obciążenia dekodera w Home Assistant przez MQTT (DecoderMonitoring). Proste opisy dodatków do dekodera telewizyjnego z systemem Enigma2 (np. OpenATV). Każdy opis wyjaśnia zwykłymi słowami, co dany dodatek robi i jak go włączyć u siebie.
 
 | Dodatek | Do czego służy |
 |---|---|
