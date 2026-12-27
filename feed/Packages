@@ -42,6 +42,17 @@ Size: 6538
 MD5Sum: 33e1a328079e681a6af72a8bcf4c51f3
 SHA256sum: f1af5d9eeec3c3ed6494d4094b133627e1d5a1e21d1ebc41bc0709b9e31391eb
 
+Package: decodermonitoring
+Version: 1.6
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
+Depends: python3
+Filename: decodermonitoring_1.6_all.ipk
+Size: 6538
+MD5Sum: fcba687d77cfb59f118bfc0b549e4fd6
+SHA256sum: 49784582ac7dcfc3da129c20708249ed77f8d9d83b521bd70c82d33def631a2a
+
 Package: enigma2-plugin-extensions-nightdarkstandby
 Version: 1.3
 Section: base
