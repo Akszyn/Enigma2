@@ -1,4 +1,4 @@
-# PolishDVBT2EPGPlus — lista kanałów DVB-T2 dla EPG+
+# PolishDVBT2EPGPlus — program telewizyjny EPG dla polskich kanałów DVB-T2 (lista kanałów i picony)
 
 To nie jest wtyczka, tylko lista kanałów: dwa pliki XML, które mówią wtyczce **EPGImport**, jak połączyć polskie kanały naziemne DVB-T2 z programem EPG+ ze strony epg.ovh. Samą wtyczkę EPGImport instaluje się osobno z listy dodatków dekodera.
 

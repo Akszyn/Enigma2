@@ -1,4 +1,4 @@
-# NightDarkStandby — ciemny dekoder nocą
+# NightDarkStandby — przyciemnianie i gaszenie wyświetlacza dekodera nocą (Enigma2 display dimmer)
 
 ## Co to robi
 

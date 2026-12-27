@@ -1,6 +1,6 @@
-# Enigma2 receiver plugins
+# Enigma2 / OpenATV receiver plugins — display dimming at night, DVB-T2 EPG, receiver monitoring
 
-Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV), tested on an Octagon SF8008. Each description explains in simple words what the add-on does and how to install it yourself. Detailed descriptions are in Polish; this page is the English overview.
+Enigma2 plugins: front display and standby LED off at night (NightDarkStandby, display dimmer, brightness schedule, sunset to sunrise), Polish DVB-T2 channel list for EPG+ with picons (PolishDVBT2EPGPlus) and receiver CPU temperature and load monitoring in Home Assistant via MQTT (DecoderMonitoring). Plain-language descriptions of add-ons for an Enigma2 TV receiver (e.g. OpenATV), tested on an Octagon SF8008. Each description explains in simple words what the add-on does and how to install it yourself. Detailed descriptions are in Polish; this page is the English overview.
 
 | Add-on | What it does |
 |---|---|

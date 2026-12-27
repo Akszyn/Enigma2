@@ -1,4 +1,4 @@
-# DecoderMonitoring — stan dekodera w Home Assistant
+# DecoderMonitoring — monitorowanie dekodera w Home Assistant przez MQTT (temperatura CPU, obciążenie)
 
 ## Co to robi
 
