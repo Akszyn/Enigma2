@@ -15,14 +15,34 @@ Dane idą przez **MQTT** (np. Mosquitto w Home Assistant), odświeżają się co
 
 Nie bazuje na żadnej innej wtyczce — została napisana od zera, bo gotowe rozwiązania nie pokazywały w Home Assistant obciążenia procesora ani temperatury dekodera. Inspiracją był system monitor z Home Assistant, który pokazuje takie dane dla innych urządzeń. Program jest prosty i nie potrzebuje dodatkowych bibliotek: sam odczytuje stan dekodera i wysyła go przez MQTT.
 
-## Jak włączyć
+## Jak wgrać i skonfigurować przez komputer
 
-Najprościej: pobierz gotowy pakiet z katalogu [`packages/`](../packages/) i wgraj go na dekoder przez stronę dekodera (OpenWebif, zakładka Packages), a potem wykonaj krok 2. Pliki do ręcznej instalacji są w katalogu [`source/decodermonitoring/`](../source/decodermonitoring/).
+### Krok 1: wgraj pakiet
 
-1. Skopiuj plik `decodermonitoring.py` na dekoder jako `/usr/bin/decodermonitoring` i pozwól go uruchamiać.
-2. Instalator sam utworzy plik `/etc/decodermonitoring.conf` i ustawi jego prawa na `600`. Otwórz ten plik i podmień tylko adres **brokera MQTT** (często ten sam host co Home Assistant), port oraz osobny login i hasło tylko dla dekodera. Przy aktualizacji instalator nie nadpisze istniejącego pliku z hasłem.
-3. Sprawdź, czy działa: wpisz na dekoderze `decodermonitoring --dry-run`, a potem `decodermonitoring --once`.
-4. W Home Assistant (po discovery MQTT) pojawi się urządzenie „Dekoder Octagon" z odczytami.
+1. Pobierz na komputer plik `decodermonitoring-plugin_1.2_all.ipk` z katalogu [`packages/`](../packages/).
+2. W przeglądarce na komputerze otwórz stronę dekodera, np. `http://192.168.1.50` (wpisz adres IP swojego dekodera), i zaloguj się.
+3. Wejdź w zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
+4. Wybierz pobrany plik i zainstaluj. Instalator sam utworzy plik ustawień `/etc/decodermonitoring.conf` i ustawi jego prawa na `600`, żeby hasło widział tylko administrator dekodera. Przy aktualizacji instalator nie nadpisze istniejącego pliku z hasłem.
+
+### Krok 2: wpisz ustawienia MQTT
+
+1. W Eksploratorze Windows otwórz `\\192.168.1.50` (adres swojego dekodera), wejdź w udział **Root**, potem w folder `etc`.
+2. Otwórz plik `decodermonitoring.conf` w Notatniku i podmień tylko wartości: adres **brokera MQTT** (często ten sam komputer co Home Assistant), port (zwykle `1883`) oraz osobny login i hasło tylko dla dekodera.
+3. Zapisz plik. Hasło zostaje tylko na dekoderze — nie wysyłaj go nikomu i nie wpisuj do plików w internecie.
+
+### Krok 3: sprawdź, czy działa
+
+1. Zrestartuj dekoder albo samo GUI.
+2. W Home Assistant (po discovery MQTT) pojawi się urządzenie „Dekoder Octagon” z odczytami: obciążenie, temperatura, pamięć, dysk i czas działania. Dane odświeżają się co minutę.
+3. Jeśli chcesz sprawdzić dokładniej, połącz się z dekoderem przez SSH z komputera i wpisz `decodermonitoring --dry-run` (pokazuje odczyty bez wysyłania), a potem `decodermonitoring --once` (wysyła jeden komplet danych).
+
+### Instalacja ręczna przez komputer (bez pakietu)
+
+Pliki są w katalogu [`source/decodermonitoring/`](../source/decodermonitoring/). Skopiuj przez Sambę plik `decodermonitoring.py` na dekoder jako `/usr/bin/decodermonitoring`, plik `decodermonitoring.conf.example` jako `/etc/decodermonitoring.conf` (i wpisz w nim swoje ustawienia MQTT, jak w kroku 2), a plik `decodermonitoring.init` jako skrypt startowy usługi. Potem zrestartuj dekoder i sprawdź urządzenie w Home Assistant, jak w kroku 3.
+
+## Jak usunąć
+
+Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/bin/decodermonitoring` i `/etc/decodermonitoring.conf` przez Sambę, a potem zrestartuj dekoder. Urządzenie „Dekoder Octagon” zniknie z Home Assistant po usunięciu go w integracji MQTT.
 
 ## Uwagi
 
