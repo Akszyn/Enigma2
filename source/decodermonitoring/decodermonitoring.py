@@ -3,7 +3,7 @@
 Bez zależności: czysty socket, MQTT 3.1.1 QoS 0. Konfiguracja: /etc/decodermonitoring.conf
 (format klucz=wartosc, prawa 600). Tryb testowy: --dry-run wypisuje JSON i discovery.
 """
-import json, os, socket, struct, sys, time
+import json, os, re, socket, struct, sys, time
 
 CONF = os.environ.get("DEKODER_MONITOR_CONF", "/etc/decodermonitoring.conf")
 STATE_TOPIC = "dekoder/system/state"
@@ -59,23 +59,43 @@ def meminfo():
     return used_pct, round(avail / 1024)
 
 def cpu_temp():
-    base = "/sys/class/thermal"
+    # Octagon SF8008 / HiSilicon: "Tsensor: temperature = 49 degree"
     try:
-        zones = sorted(os.listdir(base))
+        with open("/proc/hisi/msp/pm_cpu") as f:
+            m = re.search(r"Tsensor:\s*temperature\s*=\s*(\d+(?:\.\d+)?)", f.read())
+        if m:
+            c = float(m.group(1))
+            if 0 < c < 150:
+                return round(c, 1)
     except OSError:
-        return None
-    best = None
-    for z in zones:
-        if not z.startswith("thermal_zone"):
-            continue
+        pass
+    # Inne dekodery Enigma2 wystawiają temperaturę w /proc/stb/fp.
+    for path in ("/proc/stb/fp/temp_sensor_avs", "/proc/stb/fp/temp_sensor"):
         try:
-            with open(os.path.join(base, z, "temp")) as f:
-                v = int(f.read().strip())
+            with open(path) as f:
+                c = float(f.read().strip())
+            if 0 < c < 150:
+                return round(c, 1)
         except (OSError, ValueError):
             continue
-        c = v / 1000.0 if v > 1000 else float(v)
-        if 0 < c < 150 and (best is None or c > best):
-            best = c
+    # Standardowy Linux: strefy termiczne w sysfs.
+    best = None
+    for base in ("/sys/class/thermal", "/sys/devices/virtual/thermal"):
+        try:
+            zones = sorted(os.listdir(base))
+        except OSError:
+            continue
+        for z in zones:
+            if not z.startswith("thermal_zone"):
+                continue
+            try:
+                with open(os.path.join(base, z, "temp")) as f:
+                    v = int(f.read().strip())
+            except (OSError, ValueError):
+                continue
+            c = v / 1000.0 if v > 1000 else float(v)
+            if 0 < c < 150 and (best is None or c > best):
+                best = c
     return round(best, 1) if best is not None else None
 
 def disk(path):
