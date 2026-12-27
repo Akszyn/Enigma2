@@ -30,6 +30,14 @@ Nie bazuje na żadnej innej wtyczce — została napisana od zera, bo gotowe roz
 
 1. W Eksploratorze Windows otwórz `\\192.168.1.50` (adres swojego dekodera), wejdź w udział **Root**, potem w folder `etc`.
 2. Otwórz plik `decodermonitoring.conf` w Notatniku i podmień tylko wartości: adres **brokera MQTT** (często ten sam komputer co Home Assistant), port (zwykle `1883`) oraz osobny login i hasło tylko dla dekodera.
+
+   Możesz też edytować plik w terminalu dekodera (SSH albo terminal OpenWebif):
+
+   ```sh
+   nano /etc/decodermonitoring.conf
+   ```
+
+   Zapis: Ctrl+O, Enter, wyjście: Ctrl+X.
 3. Zapisz plik. Hasło zostaje tylko na dekoderze — nie wysyłaj go nikomu i nie wpisuj do plików w internecie.
 
 ### Krok 3: sprawdź, czy działa
