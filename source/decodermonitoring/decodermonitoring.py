@@ -1,25 +1,41 @@
 #!/usr/bin/env python3
-"""Lekki monitor Octagona: /proc + /sys -> MQTT (HA discovery) -> HA -> Influx -> Grafana.
+"""Lekki monitor Octagona: /proc + OpenWebif -> MQTT (HA discovery) -> HA -> Influx -> Grafana.
 Bez zależności: czysty socket, MQTT 3.1.1 QoS 0. Konfiguracja: /etc/decodermonitoring.conf
 (format klucz=wartosc, prawa 600). Tryb testowy: --dry-run wypisuje JSON i discovery.
 """
-import json, os, re, socket, struct, sys, time
+import json, os, re, socket, struct, sys, time, urllib.request
 
 CONF = os.environ.get("DEKODER_MONITOR_CONF", "/etc/decodermonitoring.conf")
 STATE_TOPIC = "dekoder/system/state"
-AVAIL_TOPIC = "dekoder/system/availability"
 
+# klucz, nazwa PL, jednostka, device_class, ikona, typ encji HA
 SENSORS = [
-    # klucz, nazwa PL, jednostka, device_class, ikona
-    ("cpu_percent", "Dekoder CPU", "%", None, "mdi:cpu-64-bit"),
-    ("cpu_temp_c", "Dekoder temperatura CPU", "°C", "temperature", "mdi:thermometer"),
-    ("ram_used_percent", "Dekoder RAM", "%", None, "mdi:memory"),
-    ("ram_available_mb", "Dekoder RAM wolny", "MB", None, "mdi:memory"),
-    ("load1", "Dekoder load 1m", None, None, "mdi:gauge"),
-    ("disk_root_used_percent", "Dekoder dysk root", "%", None, "mdi:harddisk"),
-    ("disk_hdd_free_gb", "Dekoder wolne /media/hdd", "GB", None, "mdi:harddisk"),
-    ("uptime_h", "Dekoder uptime", "h", "duration", "mdi:timer-outline"),
+    ("cpu_percent", "Dekoder CPU", "%", None, "mdi:cpu-64-bit", "sensor"),
+    ("cpu_temp_c", "Dekoder temperatura CPU", "°C", "temperature", "mdi:thermometer", "sensor"),
+    ("cpu_freq_mhz", "Dekoder częstotliwość CPU", "MHz", "frequency", "mdi:speedometer", "sensor"),
+    ("ram_used_percent", "Dekoder RAM", "%", None, "mdi:memory", "sensor"),
+    ("ram_available_mb", "Dekoder RAM wolny", "MB", "data_size", "mdi:memory", "sensor"),
+    ("swap_used_percent", "Dekoder swap", "%", None, "mdi:swap-horizontal", "sensor"),
+    ("swap_used_mb", "Dekoder swap użyty", "MB", "data_size", "mdi:swap-horizontal", "sensor"),
+    ("swap_total_mb", "Dekoder swap rozmiar", "MB", "data_size", "mdi:swap-horizontal", "sensor"),
+    ("load1", "Dekoder load 1m", None, None, "mdi:gauge", "sensor"),
+    ("load5", "Dekoder load 5m", None, None, "mdi:gauge", "sensor"),
+    ("load15", "Dekoder load 15m", None, None, "mdi:gauge", "sensor"),
+    ("disk_root_used_percent", "Dekoder dysk root", "%", None, "mdi:harddisk", "sensor"),
+    ("disk_hdd_free_gb", "Dekoder wolne /media/hdd", "GB", "data_size", "mdi:harddisk", "sensor"),
+    ("usb_used_percent", "Dekoder pendrive /media/usb", "%", None, "mdi:usb-flash-drive", "sensor"),
+    ("usb_total_gb", "Dekoder pendrive rozmiar", "GB", "data_size", "mdi:usb-flash-drive", "sensor"),
+    ("usb_free_gb", "Dekoder pendrive wolne", "GB", "data_size", "mdi:usb-flash-drive", "sensor"),
+    ("tuner_snr_percent", "Dekoder tuner SNR", "%", None, "mdi:signal", "sensor"),
+    ("tuner_snr_db", "Dekoder tuner SNR dB", "dB", "signal_strength", "mdi:signal", "sensor"),
+    ("tuner_agc_percent", "Dekoder tuner AGC", "%", None, "mdi:signal-variant", "sensor"),
+    ("tuner_ber", "Dekoder tuner BER", None, None, "mdi:signal-off", "sensor"),
+    ("tuner_lock", "Dekoder tuner lock", None, "connectivity", "mdi:lock-check", "binary_sensor"),
+    ("openatv_version", "Dekoder wersja OpenATV", None, None, "mdi:information-outline", "sensor"),
+    ("image_slot", "Dekoder slot obrazu", None, None, "mdi:layers-outline", "sensor"),
+    ("uptime_h", "Dekoder uptime", "h", "duration", "mdi:timer-outline", "sensor"),
 ]
+TEXT_KEYS = {"openatv_version"}
 
 def read_conf():
     cfg = {"host": "192.168.1.10", "port": "1883", "username": "", "password": "",
@@ -56,19 +72,32 @@ def meminfo():
     total = d.get("MemTotal", 0)
     avail = d.get("MemAvailable", d.get("MemFree", 0))
     used_pct = round(100.0 * (total - avail) / total, 1) if total else None
-    return used_pct, round(avail / 1024)
+    swap_total = d.get("SwapTotal", 0)
+    swap_free = d.get("SwapFree", 0)
+    swap_used = max(0, swap_total - swap_free)
+    swap_pct = round(100.0 * swap_used / swap_total, 1) if swap_total else 0.0
+    return {
+        "ram_used_percent": used_pct,
+        "ram_available_mb": round(avail / 1024),
+        "swap_used_percent": swap_pct,
+        "swap_used_mb": round(swap_used / 1024),
+        "swap_total_mb": round(swap_total / 1024),
+    }
 
-def cpu_temp():
-    # Octagon SF8008 / HiSilicon: "Tsensor: temperature = 49 degree"
+def hisi_pm_cpu():
     try:
         with open("/proc/hisi/msp/pm_cpu") as f:
-            m = re.search(r"Tsensor:\s*temperature\s*=\s*(\d+(?:\.\d+)?)", f.read())
-        if m:
-            c = float(m.group(1))
-            if 0 < c < 150:
-                return round(c, 1)
+            return f.read()
     except OSError:
-        pass
+        return ""
+
+def cpu_temp(pm_cpu=""):
+    # Octagon SF8008 / HiSilicon: "Tsensor: temperature = 49 degree"
+    m = re.search(r"Tsensor:\s*temperature\s*=\s*(\d+(?:\.\d+)?)", pm_cpu)
+    if m:
+        c = float(m.group(1))
+        if 0 < c < 150:
+            return round(c, 1)
     # Inne dekodery Enigma2 wystawiają temperaturę w /proc/stb/fp.
     for path in ("/proc/stb/fp/temp_sensor_avs", "/proc/stb/fp/temp_sensor"):
         try:
@@ -98,40 +127,138 @@ def cpu_temp():
                 best = c
     return round(best, 1) if best is not None else None
 
+def cpu_freq_mhz(pm_cpu=""):
+    # SF8008: "CPU: freq = 400000(kHz), current volt = 980(mv)"
+    m = re.search(r"freq\s*=\s*(\d+)\s*\(kHz\)", pm_cpu)
+    if m:
+        return round(int(m.group(1)) / 1000)
+    for path in ("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq",
+                 "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq"):
+        try:
+            with open(path) as f:
+                return round(int(f.read().strip()) / 1000)
+        except (OSError, ValueError):
+            continue
+    return None
+
 def disk(path):
+    """Zwraca (zajętość %, wolne GB, rozmiar GB)."""
     try:
         s = os.statvfs(path)
     except OSError:
-        return None, None
+        return None, None, None
     total = s.f_blocks * s.f_frsize
     free = s.f_bavail * s.f_frsize
     used_pct = round(100.0 * (total - free) / total, 1) if total else None
-    return used_pct, round(free / 1e9, 2)
+    return used_pct, round(free / 1e9, 2), round(total / 1e9, 2)
+
+def mounted_disk(path):
+    """Jak disk(), ale None, gdy ścieżka nie jest osobnym punktem montowania
+    (np. /media/usb bez pendrive'a pokazuje mały tmpfs /media)."""
+    try:
+        with open("/proc/mounts") as f:
+            mounts = [line.split()[1] for line in f if len(line.split()) > 1]
+    except OSError:
+        mounts = []
+    if path not in mounts:
+        return None, None, None
+    return disk(path)
+
+def number(value):
+    """Wyciąga liczbę z wartości OpenWebif typu '87%', '13.98 dB', 0, ''."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    m = re.search(r"-?\d+(?:[.,]\d+)?", str(value))
+    return float(m.group(0).replace(",", ".")) if m else None
+
+def tuner_signal():
+    """Jakość sygnału aktywnego tunera z lokalnego OpenWebif.
+    W czuwaniu pola są puste -> None, a lock=False."""
+    out = {"tuner_snr_percent": None, "tuner_snr_db": None,
+           "tuner_agc_percent": None, "tuner_ber": None, "tuner_lock": False}
+    try:
+        with urllib.request.urlopen("http://127.0.0.1/api/tunersignal", timeout=3) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+    except Exception:
+        return out
+    snr = number(data.get("snr"))
+    out["tuner_snr_percent"] = round(snr, 1) if snr is not None else None
+    snr_db = number(data.get("snr_db"))
+    out["tuner_snr_db"] = round(snr_db, 2) if snr_db is not None else None
+    agc = number(data.get("agc"))
+    out["tuner_agc_percent"] = round(agc, 1) if agc is not None else None
+    ber = number(data.get("ber"))
+    out["tuner_ber"] = int(ber) if ber is not None else None
+    # OpenWebif nie zwraca osobnego pola lock; niepusty SNR przy wyłączonym
+    # czuwaniu oznacza zablokowany sygnał.
+    out["tuner_lock"] = bool(snr is not None and str(data.get("inStandby")).lower() != "true")
+    return out
+
+def image_info():
+    version = None
+    try:
+        vals = {}
+        with open("/etc/image-version") as f:
+            for line in f:
+                if "=" in line:
+                    k, v = line.rstrip("\n").split("=", 1)
+                    vals[k.strip()] = v.strip()
+        version = vals.get("version") or vals.get("imageversion")
+        build = vals.get("build") or vals.get("imagebuild")
+        if version and build and build not in version:
+            version = "%s.%s" % (version, build)
+    except OSError:
+        pass
+    slot = None
+    try:
+        with open("/proc/cmdline") as f:
+            m = re.search(r"rootsubdir=linuxrootfs(\d+)", f.read())
+        if m:
+            slot = int(m.group(1))
+    except OSError:
+        pass
+    return version, slot
 
 def collect():
-    ram_pct, ram_avail = meminfo()
-    root_pct, _ = disk("/")
-    _, hdd_free = disk("/media/hdd")
+    pm_cpu = hisi_pm_cpu()
+    root_pct, _, _ = disk("/")
+    _, hdd_free, _ = mounted_disk("/media/hdd")
+    if hdd_free is None:
+        # Zachowaj dotychczasowe zachowanie: brak dysku = 0.0 GB.
+        _, hdd_free, _ = disk("/media/hdd")
+    usb_pct, usb_free, usb_total = mounted_disk("/media/usb")
     with open("/proc/loadavg") as f:
-        load1 = float(f.read().split()[0])
+        loads = [float(x) for x in f.read().split()[:3]]
     with open("/proc/uptime") as f:
         uptime_h = round(float(f.read().split()[0]) / 3600, 2)
-    return {
+    version, slot = image_info()
+    data = {
         "cpu_percent": cpu_percent(),
-        "cpu_temp_c": cpu_temp(),
-        "ram_used_percent": ram_pct,
-        "ram_available_mb": ram_avail,
-        "load1": load1,
+        "cpu_temp_c": cpu_temp(pm_cpu),
+        "cpu_freq_mhz": cpu_freq_mhz(pm_cpu),
+        "load1": loads[0],
+        "load5": loads[1] if len(loads) > 1 else None,
+        "load15": loads[2] if len(loads) > 2 else None,
         "disk_root_used_percent": root_pct,
         "disk_hdd_free_gb": hdd_free,
+        "usb_used_percent": usb_pct,
+        "usb_total_gb": usb_total,
+        "usb_free_gb": usb_free,
+        "openatv_version": version,
+        "image_slot": slot,
         "uptime_h": uptime_h,
     }
+    data.update(meminfo())
+    data.update(tuner_signal())
+    return data
 
 def discovery_payloads():
     device = {"identifiers": ["dekoder_octagon_sf8008"], "name": "Dekoder Octagon",
               "model": "SF8008 V3 Supreme Combo", "manufacturer": "Octagon"}
     out = []
-    for key, name, unit, dclass, icon in SENSORS:
+    for key, name, unit, dclass, icon, component in SENSORS:
         payload = {
             "name": name, "unique_id": "dekoder_" + key,
             "state_topic": STATE_TOPIC,
@@ -139,17 +266,22 @@ def discovery_payloads():
             # "online" nigdy by nie zgasło po wyłączeniu dekodera.
             # expire_after: brak danych przez 180 s = encja niedostępna w HA.
             "expire_after": 180,
-            "value_template": "{{ value_json.%s }}" % key,
             "icon": icon, "device": device,
         }
+        if component == "binary_sensor":
+            payload["value_template"] = "{{ 'ON' if value_json.%s else 'OFF' }}" % key
+            payload["payload_on"] = "ON"
+            payload["payload_off"] = "OFF"
+        else:
+            payload["value_template"] = "{{ value_json.%s }}" % key
         if unit:
             payload["unit_of_measurement"] = unit
         if dclass:
             payload["device_class"] = dclass
+        if component == "sensor" and key not in TEXT_KEYS and key != "image_slot":
             payload["state_class"] = "measurement"
-        elif key != "uptime_h":
-            payload["state_class"] = "measurement"
-        out.append(("homeassistant/sensor/dekoder/%s/config" % key, json.dumps(payload)))
+        out.append(("homeassistant/%s/dekoder/%s/config" % (component, key),
+                    json.dumps(payload)))
     return out
 
 # --- minimalny klient MQTT 3.1.1 (QoS 0) ---
