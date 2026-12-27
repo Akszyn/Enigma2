@@ -104,6 +104,14 @@ Czyli: pobierz `logo.zip`, wybierz logo kanałów z listy, zmień ich nazwy wed�
 
 Jeśli po restarcie logo się nie pokazują, sprawdź, czy drugi folder `picon` nie został w tym drugim miejscu (`/usr/share/enigma2/` albo `/media/hdd/`) — zmień jego nazwę np. na `picon-stary` i zrestartuj dekoder jeszcze raz.
 
+## Co znika po wgraniu nowego systemu (Flash Online)
+
+Flash Online to wgranie całego nowego systemu w danym slocie, więc kasuje wszystko, co siedzi w pamięci tego slotu: wtyczkę EPGImport, oba pliki XML w `/etc/epgimport/`, ustawienie źródła EPG+ i picony trzymane w pamięci dekodera (`/usr/share/enigma2/picon`). Zostanie tylko podstawowy program nadawany razem z kanałami. Picony na pendrive (`/media/hdd/picon`) przetrwają, bo nie są częścią systemu.
+
+Odbudowa jest prosta: zainstaluj `epgimport`, skopiuj oba pliki XML, zaznacz źródło „EPG+ z epg.ovh” i uruchom import — świeży program pobierze się sam z internetu. Picony w pamięci dekodera trzeba natomiast skopiować jeszcze raz z komputera, bo to pliki graficzne, których dekoder sam nie pobierze. Zachowaj więc paczkę z logo na komputerze.
+
+Na co dzień EPG nie znika: restart dekodera ani zwykła aktualizacja pakietów go nie kasują, a automatyczny import sam odświeża program. Jeśli przy Flash Online przywrócisz kopię ustawień, część rzeczy wróci sama, ale pliki XML i picony i tak sprawdź potem i ewentualnie dokopiuj.
+
 ## Gdy coś nie działa
 
 - **Nie ma kategorii epg.ovh na liście źródeł:** sprawdź, czy oba pliki XML są w `/etc/epgimport/`, mają dokładnie podane wyżej nazwy i czy po skopiowaniu był restart GUI.
