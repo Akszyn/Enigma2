@@ -86,7 +86,12 @@ Po zmianie ustawień zapisz je zielonym przyciskiem, jeśli ekran go pokazuje.
 
 Do tych samych kanałów można dołożyć logo (picony), też z serwisu epg.ovh: paczka [`logo.zip`](https://epg.ovh/logo.zip) zawiera ponad 500 logotypów nazwanych nazwą kanału, ze znakiem `+` zamiast spacji, np. `TV+4.png`.
 
-Dekoder szuka picon w folderze o nazwie dokładnie `picon`. Najwygodniej trzymać go na pendrive podpiętym do dekodera, w `/media/hdd/picon` — przetrwa wgranie nowego systemu i działa w każdym slocie MultiBoot. W systemie powinien być tylko jeden folder `picon`, inaczej dekoder może czytać logo ze starego miejsca.
+Dekoder szuka picon w folderze o nazwie dokładnie `picon`. Są dwa miejsca do wyboru:
+
+- **W pamięci dekodera**, w `/usr/share/enigma2/picon` — pendrive nie jest potrzebny. Minus: picony znikną po wgraniu nowego systemu (Flash Online) i są osobne dla każdego slotu MultiBoot, więc zachowaj logo na komputerze, żeby wgrać je ponownie.
+- **Na pendrive** podpiętym do dekodera, w `/media/hdd/picon` — pendrive musi zostać podpięty, bo dekoder czyta logo prosto z niego; po wyjęciu ikony znikną, choć kanały i EPG będą działać dalej. Plus: picony przetrwają wgranie nowego systemu i działają w każdym slocie MultiBoot.
+
+Wybierz jedno z tych miejsc. W systemie powinien być tylko jeden folder `picon`, inaczej dekoder może czytać logo ze starego miejsca.
 
 Nazwa pliku picony to nazwa kanału małymi literami, tylko litery i cyfry, bez spacji i znaków specjalnych, np.:
 
@@ -95,9 +100,9 @@ Nazwa pliku picony to nazwa kanału małymi literami, tylko litery i cyfry, bez 
 - ANTENA HD → `antenahd.png`
 - TVP3 Szczecin → `tvp3szczecin.png`
 
-Czyli: pobierz `logo.zip`, wybierz logo kanałów z listy, zmień ich nazwy według powyższej zasady, włóż do folderu `picon` i skopiuj cały folder z komputera przez Sambę do `\\<adres-IP-dekodera>\Root\media\hdd\`. Potem zrestartuj dekoder i sprawdź logo na kilku kanałach, np. TV4, Polsat i Eska TV. Logotypy w paczce mają różne rozmiary — skórka dekodera sama je skaluje.
+Czyli: pobierz `logo.zip`, wybierz logo kanałów z listy, zmień ich nazwy według powyższej zasady, włóż do folderu `picon` i skopiuj cały folder z komputera przez Sambę, zależnie od wybranego miejsca, do `\\<adres-IP-dekodera>\Root\usr\share\enigma2\` albo do `\\<adres-IP-dekodera>\Root\media\hdd\`. Potem zrestartuj dekoder i sprawdź logo na kilku kanałach, np. TV4, Polsat i Eska TV. Logotypy w paczce mają różne rozmiary — skórka dekodera sama je skaluje.
 
-Jeśli po restarcie logo się nie pokazują, sprawdź, czy stary folder `picon` nie siedzi w `/usr/share/enigma2/` — zmień jego nazwę np. na `picon-stary` i zrestartuj dekoder jeszcze raz.
+Jeśli po restarcie logo się nie pokazują, sprawdź, czy drugi folder `picon` nie został w tym drugim miejscu (`/usr/share/enigma2/` albo `/media/hdd/`) — zmień jego nazwę np. na `picon-stary` i zrestartuj dekoder jeszcze raz.
 
 ## Gdy coś nie działa
 
@@ -105,5 +110,5 @@ Jeśli po restarcie logo się nie pokazują, sprawdź, czy stary folder `picon` 
 - **EPGImport nie ma kafelka we Wtyczkach:** sprawdź ustawienie **„Pokaż 'EPGImport' we wtyczkach”** oraz listę pod czerwonym przyciskiem **„Usuń wtyczki”**. Brak kafelka nie oznacza braku wtyczki.
 - **Import kończy się zerową liczbą wydarzeń:** sprawdź połączenie dekodera z internetem, datę i godzinę dekodera oraz czy źródło **„EPG+ z epg.ovh”** jest zaznaczone i zapisane.
 - **Program jest na większości kanałów, ale brakuje go na jednym:** ten kanał może mieć inną referencję usługi w Twojej liście albo nie być wpisany w `polishdvbt2epgplus.channels.xml`. Dotyczy to zwłaszcza regionalnego TVP3 — na liście jest TVP3 Szczecin.
-- **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w `/media/hdd/picon`, pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w `/usr/share/enigma2/`.
+- **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w wybranym miejscu (`/usr/share/enigma2/picon` albo `/media/hdd/picon`), pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w tym drugim miejscu.
 - **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
