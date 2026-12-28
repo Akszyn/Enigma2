@@ -21,7 +21,7 @@ Nie bazuje na żadnej innej wtyczce — została napisana od zera, bo gotowe roz
 
 ### Krok 1: wgraj pakiet
 
-1. Pobierz na komputer plik `decodermonitoring-plugin_1.1_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `decodermonitoring-plugin_1.2_all.ipk` z katalogu [`packages/`](../packages/).
 2. W przeglądarce na komputerze otwórz stronę dekodera, np. `http://192.168.1.50` (wpisz adres IP swojego dekodera), i zaloguj się.
 3. Wejdź w zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
 4. Wybierz pobrany plik i zainstaluj. Instalator sam utworzy plik ustawień `/etc/decodermonitoring.conf` i ustawi jego prawa na `600`, żeby hasło widział tylko administrator dekodera. Przy aktualizacji instalator nie nadpisze istniejącego pliku z hasłem.
@@ -55,7 +55,7 @@ Pliki są w katalogu [`source/decodermonitoring/`](../source/decodermonitoring/)
 Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę:
 
 ```sh
-wget -O /tmp/decodermonitoring-plugin_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/decodermonitoring-plugin_1.1_all.ipk && opkg install /tmp/decodermonitoring-plugin_1.1_all.ipk && reboot
+wget -O /tmp/decodermonitoring-plugin_1.2_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/decodermonitoring-plugin_1.2_all.ipk && opkg install /tmp/decodermonitoring-plugin_1.2_all.ipk && reboot
 ```
 
 Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej linijki z `curl -L -o` zamiast `wget -O`. Po instalacji i tak trzeba wpisać ustawienia MQTT w pliku `/etc/decodermonitoring.conf` (krok 2 powyżej) — bez tego dekoder nie połączy się z brokerem.
@@ -76,7 +76,7 @@ Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/b
 
 ## Dane techniczne
 
-- Pakiet `decodermonitoring-plugin_1.1_all.ipk` waży około 6,9 KB, bez zależności poza Pythonem 3 z obrazu.
+- Pakiet `decodermonitoring-plugin_1.2_all.ipk` waży około 6,9 KB, bez zależności poza Pythonem 3 z obrazu.
 - Łączy się z brokerem MQTT raz na minutę, wysyła odczyty i się rozłącza; nie utrzymuje stałego połączenia i nie przyjmuje poleceń.
 - Wysyła między innymi temperaturę, obciążenie i częstotliwość CPU, load 1/5/15 minut, pamięć RAM i swap, dysk i pendrive `/media/usb`, jakość sygnału tunera z lockiem, wersję OpenATV, numer slotu i czas pracy dekodera. W czuwaniu odczyty tunera są puste, a lock pokazuje brak blokady.
 - Przygotowana dla Octagona SF8008 z OpenATV 8.0.1.
