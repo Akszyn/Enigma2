@@ -1,7 +1,7 @@
 # NightDarkStandby TEST - wymuszony tryb nocny niezaleznie od pory dnia.
 # Do sprawdzenia, czy wyswietlacz i dioda gasna w czuwaniu.
 # Po tescie zainstaluj wersje normalna 1.2.
-# W czuwaniu, od zachodu do wschodu slonca (ramy 17:00-7:00),
+# W czuwaniu, od zachodu do wschodu slonca (ramy 17:00-9:00),
 # gasnie wyswietlacz i LED. Wlaczony dekoder: jasnosc normalna.
 from enigma import eDBoxLCD
 from Plugins.Plugin import PluginDescriptor
@@ -12,7 +12,7 @@ import math
 import threading
 
 LAT, LON = 53.43, 14.55          # Szczecin
-START_HOUR, END_HOUR = 17, 7     # ramy godzinowe
+START_HOUR, END_HOUR = 17, 9     # ramy godzinowe
 # Pary: ustawienie OpenATV -> plik sterownika LED na SF8008.
 LEDS = (("lcd_ledstandbycolor", "/proc/stb/fp/ledstandbycolor"),
         ("lcd_ledpowercolor", "/proc/stb/fp/ledpowercolor"))

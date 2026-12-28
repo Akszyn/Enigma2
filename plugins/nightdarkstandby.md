@@ -10,7 +10,7 @@ Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkad
 
 ## Na czym bazuje
 
-Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod został napisany od nowa i uproszczony: oryginalna wtyczka miała sztywne godziny, błędną obsługę przejścia przez północ i nie była sprawdzona na OpenATV 8 ani Octagonie SF8008. NightDarkStandby liczy noc z zachodu i wschodu słońca (z ograniczeniem 17:00–7:00), działa tylko w czuwaniu i gasi zarówno wyświetlacz, jak i diodę LED.
+Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod został napisany od nowa i uproszczony: oryginalna wtyczka miała sztywne godziny, błędną obsługę przejścia przez północ i nie była sprawdzona na OpenATV 8 ani Octagonie SF8008. NightDarkStandby liczy noc z zachodu i wschodu słońca (z ograniczeniem 17:00–9:00), działa tylko w czuwaniu i gasi zarówno wyświetlacz, jak i diodę LED.
 
 ## Wersje
 
@@ -36,7 +36,7 @@ Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba us
 
 ### Krok 2: wgraj wersję normalną
 
-1. Pobierz na komputer plik `nightdarkstandby-plugin_1.0_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `nightdarkstandby-plugin_1.1_all.ipk` z katalogu [`packages/`](../packages/).
 2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
 3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
 
@@ -71,7 +71,7 @@ Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę. Wersja normalna:
 
 ```sh
-wget -O /tmp/nightdarkstandby-plugin_1.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.0_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.0_all.ipk && reboot
+wget -O /tmp/nightdarkstandby-plugin_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.1_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.1_all.ipk && reboot
 ```
 
 Wersja testowa (wymusza noc przez całą dobę, do sprawdzenia gaszenia wyświetlacza i diody):
@@ -90,7 +90,7 @@ Wtyczka jest przygotowana dla **Szczecina** — wschód i zachód słońca liczy
 LAT, LON = 53.43, 14.55          # Szczecin
 ```
 
-Wpisz szerokość i długość geograficzną swojego miasta (np. Warszawa: `52.23, 21.01`, Kraków: `50.06, 19.94`, Gdańsk: `54.35, 18.65`, Poznań: `52.41, 16.93`, Wrocław: `51.11, 17.04`). Przy okazji możesz zmienić ramy godzinowe w następnej linijce (`START_HOUR, END_HOUR = 17, 7`). Po zmianie zrestartuj GUI dekodera.
+Wpisz szerokość i długość geograficzną swojego miasta (np. Warszawa: `52.23, 21.01`, Kraków: `50.06, 19.94`, Gdańsk: `54.35, 18.65`, Poznań: `52.41, 16.93`, Wrocław: `51.11, 17.04`). Przy okazji możesz zmienić ramy godzinowe w następnej linijce (`START_HOUR, END_HOUR = 17, 9`). Po zmianie zrestartuj GUI dekodera.
 
 ## Jak usunąć
 
@@ -98,10 +98,10 @@ Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkSta
 
 ## Dane techniczne
 
-- Pakiet `nightdarkstandby-plugin_1.0_all.ipk` waży około 2,1 KB, kod to około 95 linijek Pythona, bez zależności.
+- Pakiet `nightdarkstandby-plugin_1.1_all.ipk` waży około 2,1 KB, kod to około 95 linijek Pythona, bez zależności.
 - Działa wewnątrz Enigma2, bez osobnego procesu i bez połączenia sieciowego.
 - Budzi się co 30 sekund i sprawdza godzinę oraz stan czuwania; poza tym nie obciąża dekodera.
-- Harmonogram: zachód–wschód słońca dla Szczecina, z ograniczeniem 17:00–7:00, tylko w czuwaniu.
+- Harmonogram: zachód–wschód słońca dla Szczecina, z ograniczeniem 17:00–9:00, tylko w czuwaniu.
 - Gasi wyświetlacz i diodę LED; po obudzeniu przywraca normalną jasność.
 - Przetestowana na Octagonie SF8008 z OpenATV: wyświetlacz i dioda LED gasną w czuwaniu (Python 3).
 
