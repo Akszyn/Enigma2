@@ -1,42 +1,88 @@
-# Tryb nocny SF8008 / OpenATV, wersja prosta.
-# W czuwaniu, od zachodu do wschodu slonca (ramy 17:00-9:00),
+# NightDarkStandby - wersja testowa z GUI ustawień.
+# W czuwaniu, od zachodu do wschodu słońca w ramach godzinowych,
 # gasnie wyswietlacz i LED. Wlaczony dekoder: jasnosc normalna.
 from enigma import eDBoxLCD
 from Plugins.Plugin import PluginDescriptor
-from Components.config import config
+from Components.config import (config, configfile, ConfigSubsection, ConfigYesNo,
+                               ConfigInteger, ConfigText, getConfigListEntry)
+from Components.ConfigList import ConfigListScreen
+from Components.ActionMap import ActionMap
+from Components.Sources.StaticText import StaticText
+from Components.ScrollLabel import ScrollLabel
+from Screens.Screen import Screen
 from Screens import Standby
 import datetime
 import math
 import threading
 
-LAT, LON = 53.43, 14.55          # Szczecin
-START_HOUR, END_HOUR = 17, 9     # ramy godzinowe
-# Pary: ustawienie OpenATV -> plik sterownika LED na SF8008.
+config.plugins.nightdarkstandby = ConfigSubsection()
+config.plugins.nightdarkstandby.enabled = ConfigYesNo(default=True)
+config.plugins.nightdarkstandby.start_hour = ConfigInteger(default=17, limits=(0, 23))
+config.plugins.nightdarkstandby.end_hour = ConfigInteger(default=9, limits=(0, 23))
+config.plugins.nightdarkstandby.latitude = ConfigText(default="53.43", fixed_size=False)
+config.plugins.nightdarkstandby.longitude = ConfigText(default="14.55", fixed_size=False)
+config.plugins.nightdarkstandby.delay_minutes = ConfigInteger(default=0, limits=(0, 120))
+config.plugins.nightdarkstandby.check_seconds = ConfigInteger(default=30, limits=(5, 600))
+config.plugins.nightdarkstandby.last_seen_version = ConfigText(default="", fixed_size=False)
+
+VERSION = "2.0"
+CHANGELOG = """NightDarkStandby 2.0
+
+- Dodano ekran ustawień (GUI) w menu wtyczek: włączona/wyłączona, godziny graniczne, współrzędne geograficzne, wygaszenie po wejściu w czuwanie oraz sprawdzanie co ile sekund.
+- Wtyczka wyświetla się na liście wtyczek i ma własną ikonę: biały dekoder ze srebrnym księżycem i literami Zzz.
+- Ten ekran pokazuje się raz, przy pierwszym uruchomieniu po aktualizacji.
+
+1.1
+- Zmieniono górną granicę ciemnego trybu z 7:00 na 9:00. Podświetlenie wraca o wschodzie słońca, najpóźniej o 9:00.
+
+1.0
+- Pierwsza wersja w feedzie.
+- Wyświetlacz i dioda LED gasną w trybie czuwania od zachodu do wschodu słońca, w ramach 17:00-7:00.
+- Sprawdzanie stanu co 30 sekund.
+"""
+
 LEDS = (("lcd_ledstandbycolor", "/proc/stb/fp/ledstandbycolor"),
         ("lcd_ledpowercolor", "/proc/stb/fp/ledpowercolor"))
 
-_state = None        # ostatni stan: True = nocne czuwanie
-_day_led = {}        # zapamietane dzienne kolory LED
+_state = None
+_day_led = {}
+_standby_since = None
+
+
+def _cfg():
+    c = config.plugins.nightdarkstandby
+    try:
+        lat = float(str(c.latitude.value).replace(",", "."))
+    except ValueError:
+        lat = 53.43
+    try:
+        lon = float(str(c.longitude.value).replace(",", "."))
+    except ValueError:
+        lon = 14.55
+    return bool(c.enabled.value), int(c.start_hour.value), int(c.end_hour.value), lat, lon, int(c.delay_minutes.value)
 
 
 def _in_standby():
-    # Standby.inStandby zmienia sie przy kazdym czuwaniu, wiec trzeba
-    # czytac je na biezaco z modulu, a nie importowac raz na gorze pliku.
     return Standby.inStandby is not None
 
 
 def _is_night():
-    """Czy slonce jest pod horyzontem i jestesmy w ramach 17:00-9:00."""
-    now = datetime.datetime.now()
-    if not (now.hour >= START_HOUR or now.hour < END_HOUR):
+    enabled, start_hour, end_hour, lat_deg, lon_deg, _delay = _cfg()
+    if not enabled:
         return False
-    # Proste przyblizenie polozenia Slonca, dokladnosc co do kilku minut.
+    now = datetime.datetime.now()
+    if start_hour <= end_hour:
+        in_frame = start_hour <= now.hour < end_hour
+    else:
+        in_frame = now.hour >= start_hour or now.hour < end_hour
+    if not in_frame:
+        return False
     utc = datetime.datetime.utcnow()
     day = utc.timetuple().tm_yday
     decl = math.radians(-23.44 * math.cos(math.radians(360.0 / 365 * (day + 10))))
-    solar_time = utc.hour + utc.minute / 60.0 + LON / 15.0
+    solar_time = utc.hour + utc.minute / 60.0 + lon_deg / 15.0
     hour_angle = math.radians(15 * (solar_time - 12))
-    lat = math.radians(LAT)
+    lat = math.radians(lat_deg)
     elevation = math.asin(
         math.sin(lat) * math.sin(decl)
         + math.cos(lat) * math.cos(decl) * math.cos(hour_angle)
@@ -68,28 +114,140 @@ def _set_display(off):
     if off:
         eDBoxLCD.getInstance().setLCDBrightness(0)
     else:
-        # Przywroc jasnosc z ustawien OpenATV: czuwanie albo normalna.
         name = "standby" if _in_standby() else "bright"
         item = getattr(getattr(config, "lcd", None), name, None)
         if item is not None:
             item.apply()
 
 
-def _tick():
+def _apply_now():
     global _state
+    night = _is_night() and _in_standby()
+    _state = night
+    _set_display(night)
+    _set_led(night)
+
+
+def _tick():
+    global _state, _standby_since
     try:
-        night = _is_night() and _in_standby()
+        if _in_standby():
+            if _standby_since is None:
+                _standby_since = datetime.datetime.now()
+        else:
+            _standby_since = None
+        delay = _cfg()[5]
+        waited = (_standby_since is not None and
+                  (datetime.datetime.now() - _standby_since).total_seconds() >= delay * 60)
+        night = _is_night() and _in_standby() and waited
         if night != _state:
             _state = night
             _set_display(night)
             _set_led(night)
     except Exception:
         pass
-    threading.Timer(30, _tick).start()
+    try:
+        interval = max(5, int(config.plugins.nightdarkstandby.check_seconds.value))
+    except Exception:
+        interval = 30
+    threading.Timer(interval, _tick).start()
+
+
+class NightDarkStandbySetup(Screen, ConfigListScreen):
+    skin = """
+    <screen name="NightDarkStandbySetup" position="center,center" size="820,520" title="NightDarkStandby">
+      <widget name="config" position="20,20" size="780,400" scrollbarMode="showOnDemand" />
+      <widget source="key_red" render="Label" position="20,460" size="240,40" font="Regular;22" halign="center" valign="center" backgroundColor="#9f1313" foregroundColor="#ffffff" />
+      <widget source="key_green" render="Label" position="290,460" size="240,40" font="Regular;22" halign="center" valign="center" backgroundColor="#1f771f" foregroundColor="#ffffff" />
+    </screen>
+    """
+
+    def __init__(self, session):
+        Screen.__init__(self, session)
+        self.setTitle("NightDarkStandby")
+        c = config.plugins.nightdarkstandby
+        self.list = [
+            getConfigListEntry("Włączona", c.enabled),
+            getConfigListEntry("Ciemno najwcześniej od godziny", c.start_hour),
+            getConfigListEntry("Ciemno najpóźniej do godziny", c.end_hour),
+            getConfigListEntry("Wygaszenie po wejściu w czuwanie (min)", c.delay_minutes),
+            getConfigListEntry("Sprawdzanie co (sekund)", c.check_seconds),
+            getConfigListEntry("Szerokość geograficzna", c.latitude),
+            getConfigListEntry("Długość geograficzna", c.longitude),
+        ]
+        ConfigListScreen.__init__(self, self.list, session=session)
+        self["key_red"] = StaticText("Anuluj")
+        self["key_green"] = StaticText("Zapisz")
+        self["actions"] = ActionMap(
+            ["SetupActions", "ColorActions"],
+            {"cancel": self.cancel, "red": self.cancel,
+             "green": self.save, "ok": self.save},
+            -2)
+
+    def save(self):
+        for entry in self.list:
+            entry[1].save()
+        configfile.save()
+        try:
+            _apply_now()
+        except Exception:
+            pass
+        self.close()
+
+    def cancel(self):
+        for entry in self.list:
+            entry[1].cancel()
+        self.close()
+
+
+class NightDarkStandbyChangelog(Screen):
+    skin = """
+    <screen name="NightDarkStandbyChangelog" position="center,center" size="900,600" title="NightDarkStandby - co nowego">
+      <widget name="text" position="25,25" size="850,490" font="Regular;24" />
+      <widget source="key_green" render="Label" position="330,535" size="240,40" font="Regular;22" halign="center" valign="center" backgroundColor="#1f771f" foregroundColor="#ffffff" />
+    </screen>
+    """
+
+    def __init__(self, session):
+        Screen.__init__(self, session)
+        self.setTitle("NightDarkStandby - co nowego")
+        self["text"] = ScrollLabel(CHANGELOG)
+        self["key_green"] = StaticText("Zamknij")
+        self["actions"] = ActionMap(
+            ["SetupActions", "ColorActions", "DirectionActions"],
+            {"cancel": self.close, "green": self.close, "ok": self.close,
+             "up": self["text"].pageUp, "down": self["text"].pageDown},
+            -2)
+
+
+def _session_start(session=None, **kwargs):
+    _tick()
+    try:
+        seen = str(config.plugins.nightdarkstandby.last_seen_version.value)
+        if session is not None and seen != VERSION:
+            config.plugins.nightdarkstandby.last_seen_version.value = VERSION
+            config.plugins.nightdarkstandby.last_seen_version.save()
+            config.save()
+            session.open(NightDarkStandbyChangelog)
+    except Exception:
+        pass
+
+
+def _open_setup(session, **kwargs):
+    session.open(NightDarkStandbySetup)
 
 
 def Plugins(**kwargs):
-    return PluginDescriptor(
-        where=PluginDescriptor.WHERE_AUTOSTART,
-        fnc=lambda session=None, **kw: _tick(),
-    )
+    return [
+        PluginDescriptor(
+            name="NightDarkStandby",
+            description="Wyświetlacz i LED gasną w czuwaniu w nocy",
+            where=PluginDescriptor.WHERE_PLUGINMENU,
+            icon="plugin.png",
+            fnc=_open_setup,
+        ),
+        PluginDescriptor(
+            where=PluginDescriptor.WHERE_SESSIONSTART,
+            fnc=_session_start,
+        ),
+    ]

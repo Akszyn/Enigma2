@@ -4,7 +4,7 @@
 
 Wiele dekoderów w trybie czuwania świeci wyświetlaczem i diodą, co przeszkadza w sypialni. Ten dodatek nocą wyłącza i wyświetlacz, i diodę całkowicie. Rano wszystko wraca do normy samo.
 
-- Noc liczy z zachodu i wschodu słońca, ale nie wcześniej niż o 17:00 i nie później niż do 7:00.
+- Noc liczy z zachodu i wschodu słońca, ale nie wcześniej niż o 17:00 i nie później niż do 9:00.
 - Działa tylko w czuwaniu. Gdy oglądasz telewizję, wyświetlacz świeci normalnie, także w środku nocy.
 - Nie potrzebuje internetu — godziny wschodu i zachodu liczy sam.
 
@@ -14,8 +14,8 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 
 ## Wersje
 
-- **1.0** (plik w [`packages/`](../packages/)) — wersja normalna do codziennego użytku.
-- **1.0-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 1.0 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
+- **2.0** (plik `nightdarkstandby-plugin_2.0_all.ipk` w [`packages/`](../packages/)) — wersja normalna do codziennego użytku, z ekranem ustawień (GUI) w menu wtyczek i własną ikoną.
+- **1.0-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 2.0 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
 ## Jak wgrać i skonfigurować przez komputer
 
@@ -36,24 +36,19 @@ Jeśli dioda dalej świeci, nie instaluj wersji normalnej — najpierw trzeba us
 
 ### Krok 2: wgraj wersję normalną
 
-1. Pobierz na komputer plik `nightdarkstandby-plugin_1.1_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `nightdarkstandby-plugin_2.0_all.ipk` z katalogu [`packages/`](../packages/).
 2. Zainstaluj go tak samo przez OpenWebif, zakładka **Packages** — zastąpi wersję testową.
 3. Zrestartuj GUI dekodera. Bez restartu wersja testowa dalej gasiłaby dekoder w czuwaniu także w dzień.
 
-Od teraz dekoder w czuwaniu gaśnie sam po zachodzie słońca (nie wcześniej niż o 17:00) i wraca do normalnej jasności po wschodzie słońca (nie później niż o 7:00). Gdy oglądasz telewizję, wyświetlacz świeci normalnie także w środku nocy.
+Od teraz dekoder w czuwaniu gaśnie sam po zachodzie słońca (nie wcześniej niż o 17:00) i wraca do normalnej jasności po wschodzie słońca (nie później niż o 9:00). Gdy oglądasz telewizję, wyświetlacz świeci normalnie także w środku nocy.
 
 ### Krok 3: ustaw jasność na dzień
 
 Wtyczka przywraca rano taką jasność czuwania, jaką masz ustawioną w dekoderze. Jeśli wcześniej ustawiłeś jasność wyświetlacza w czuwaniu na 0, żeby nie świecił nocą, podnieś ją teraz do normalnej wartości w ustawieniach wyświetlacza dekodera — inaczej wyświetlacz będzie ciemny w czuwaniu także w dzień i będzie to wyglądało jak błąd wtyczki.
 
-### Konfiguracja: miasto i godziny (z komputera)
+### Konfiguracja: ekran ustawień (GUI)
 
-Wtyczka jest przygotowana dla Szczecina (szczegóły niżej). Inne miasto albo inne ramy godzinowe zmieniasz, edytując plik `plugin.py` na dekoderze prosto z komputera:
-
-1. W Eksploratorze plików (Windows) albo Finderze (Mac) otwórz dekoder w sieci domowej, np. `\\192.168.1.114` (adres IP Twojego dekodera). Dekoder udostępnia swoje foldery przez Sambę.
-2. Wejdź do folderu wtyczki: `Configuration` to `/etc`, a wtyczki leżą w `usr/lib/enigma2/python/Plugins/Extensions/NightDarkStandby/` — dokładna ścieżka zależy od tego, co dekoder udostępnia; szukaj folderu `NightDarkStandby` z plikiem `plugin.py`.
-3. Otwórz `plugin.py` w edytorze tekstu i zmień linijki `LAT, LON` (miasto) albo `START_HOUR, END_HOUR` (ramy godzinowe). Zapisz plik.
-4. Zrestartuj GUI dekodera, żeby wczytał zmiany.
+Od wersji 2.0 wszystko ustawisz pilotem: **Menu → Wtyczki → NightDarkStandby**. Na ekranie ustawień zmienisz: włączona/wyłączona, godziny graniczne (ciemno najwcześniej od / najpóźniej do), współrzędne geograficzne miasta, wygaszenie po wejściu w czuwanie (minuty) oraz sprawdzanie co ile sekund. Zielony przycisk zapisuje, czerwony anuluje. Domyślnie wtyczka jest przygotowana dla Szczecina (53.43, 14.55) i ram 17:00–9:00.
 
 ### Instalacja ręczna przez komputer (bez pakietu)
 
@@ -71,7 +66,7 @@ Sprawdzone na dekoderze Octagon SF8008 z systemem OpenATV.
 Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę. Wersja normalna:
 
 ```sh
-wget -O /tmp/nightdarkstandby-plugin_1.1_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_1.1_all.ipk && opkg install /tmp/nightdarkstandby-plugin_1.1_all.ipk && reboot
+wget -O /tmp/nightdarkstandby-plugin_2.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/nightdarkstandby-plugin_2.0_all.ipk && opkg install /tmp/nightdarkstandby-plugin_2.0_all.ipk && reboot
 ```
 
 Wersja testowa (wymusza noc przez całą dobę, do sprawdzenia gaszenia wyświetlacza i diody):
@@ -84,13 +79,7 @@ Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej lini
 
 ## Przygotowane dla Szczecina
 
-Wtyczka jest przygotowana dla **Szczecina** — wschód i zachód słońca liczy dla współrzędnych tego miasta. Dla innego miasta zmień jedną linijkę na początku pliku `plugin.py`:
-
-```python
-LAT, LON = 53.43, 14.55          # Szczecin
-```
-
-Wpisz szerokość i długość geograficzną swojego miasta (np. Warszawa: `52.23, 21.01`, Kraków: `50.06, 19.94`, Gdańsk: `54.35, 18.65`, Poznań: `52.41, 16.93`, Wrocław: `51.11, 17.04`). Przy okazji możesz zmienić ramy godzinowe w następnej linijce (`START_HOUR, END_HOUR = 17, 9`). Po zmianie zrestartuj GUI dekodera.
+Wtyczka jest przygotowana dla **Szczecina** — wschód i zachód słońca liczy dla współrzędnych tego miasta (53.43, 14.55). Dla innego miasta wpisz jego szerokość i długość geograficzną na ekranie ustawień wtyczki (np. Warszawa: 52.23, 21.01; Kraków: 50.06, 19.94; Gdańsk: 54.35, 18.65; Poznań: 52.41, 16.93; Wrocław: 51.11, 17.04).
 
 ## Jak usunąć
 
@@ -98,9 +87,9 @@ Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkSta
 
 ## Dane techniczne
 
-- Pakiet `nightdarkstandby-plugin_1.1_all.ipk` waży około 2,1 KB, kod to około 95 linijek Pythona, bez zależności.
+- Pakiet `nightdarkstandby-plugin_2.0_all.ipk` zawiera kod Pythona i ikonę wtyczki, bez zależności.
 - Działa wewnątrz Enigma2, bez osobnego procesu i bez połączenia sieciowego.
-- Budzi się co 30 sekund i sprawdza godzinę oraz stan czuwania; poza tym nie obciąża dekodera.
+- Budzi się co ustawioną liczbę sekund (domyślnie 30) i sprawdza godzinę oraz stan czuwania; poza tym nie obciąża dekodera.
 - Harmonogram: zachód–wschód słońca dla Szczecina, z ograniczeniem 17:00–9:00, tylko w czuwaniu.
 - Gasi wyświetlacz i diodę LED; po obudzeniu przywraca normalną jasność.
 - Przetestowana na Octagonie SF8008 z OpenATV: wyświetlacz i dioda LED gasną w czuwaniu (Python 3).
@@ -108,3 +97,7 @@ Usuń z dekodera folder `/usr/lib/enigma2/python/Plugins/Extensions/NightDarkSta
 ## Słowa kluczowe / Keywords
 
 przyciemnianie wyświetlacza dekodera, gaszenie wyświetlacza nocą, wyłączanie diody LED w czuwaniu, świecący wyświetlacz w nocy, tryb nocny dekodera, ciemne czuwanie, jasność wyświetlacza, front panel, zachód i wschód słońca, Szczecin, Enigma2 plugin, OpenATV plugin, Octagon SF8008, display dimming, front display off at night, standby LED off, night mode, dark standby, sunset sunrise, display brightness, VFD, OLED brightness.
+
+## Dziennik zmian
+
+[Zobacz dziennik zmian](nightdarkstandby-changelog.md)
