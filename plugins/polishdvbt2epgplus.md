@@ -165,3 +165,7 @@ Na co dzień EPG nie znika: restart dekodera ani zwykła aktualizacja pakietów 
 - **Nie ma logo kanałów:** sprawdź, czy folder nazywa się dokładnie `picon`, leży w wybranym miejscu (`/usr/share/enigma2/picon` albo `/media/hdd/picon`), pliki mają nazwy małymi literami bez spacji i czy po skopiowaniu był restart dekodera. Upewnij się też, że drugi folder `picon` nie został w tym drugim miejscu.
 - **Oceny lub kategorie się nie pokazują:** EPG+ je zawiera, ale ich wyświetlanie zależy od skórki i ekranu EPG w dekoderze.
 - **EPG zniknęło po restarcie komendą `reboot`:** twardy restart z terminala nie daje systemowi zapisać danych EPG do pliku, więc po starcie program może być pusty. Restartuj dekoder z menu pilota („Uruchom ponownie”) — wtedy EPG zapisuje się i wraca po starcie. Jeśli już zniknęło, uruchom import ręcznie w EPGImport; automatyczny import też je odbuduje.
+
+## Dziennik zmian
+
+Historia wersji: [polishdvbt2epgplus-changelog.md](polishdvbt2epgplus-changelog.md).
