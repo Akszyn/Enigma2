@@ -14,7 +14,7 @@ Pomysł pochodzi z wtyczki **NighttimeDisplay** autorstwa Deseterala. Kod zosta�
 
 ## Wersje
 
-- **2.0** (plik `nightdarkstandby-plugin_2.0_all.ipk` w [`packages/`](../packages/)) — wersja normalna do codziennego użytku, z ekranem ustawień (GUI) w menu wtyczek i własną ikoną.
+- **2.0** (plik `nightdarkstandby-plugin_2.0_all.ipk` w [`packages/`](../packages/)) — wersja normalna do codziennego użytku, z ekranem ustawień (GUI) w menu wtyczek i własną ikoną. Przy pierwszym uruchomieniu po aktualizacji pojawia się informacja, co nowego doszło w tej wersji.
 - **1.0-test** (plik `nightdarkstandby-test.ipk` w [`packages/`](../packages/)) — wariant testowy z wymuszoną nocą niezależnie od pory dnia, do sprawdzenia, czy wyświetlacz i dioda gasną w czuwaniu. Kod źródłowy: [`source/nightdarkstandby/plugin-test.py`](../source/nightdarkstandby/plugin-test.py). Po teście zainstaluj wersję normalną 2.0 i zrestartuj GUI, inaczej dekoder będzie ciemny w czuwaniu także w dzień.
 
 ## Jak wgrać i skonfigurować przez komputer
@@ -48,7 +48,7 @@ Wtyczka przywraca rano taką jasność czuwania, jaką masz ustawioną w dekoder
 
 ### Konfiguracja: ekran ustawień (GUI)
 
-Od wersji 2.0 wszystko ustawisz pilotem: **Menu → Wtyczki → NightDarkStandby**. Na ekranie ustawień zmienisz: włączona/wyłączona, godziny graniczne (ciemno najwcześniej od / najpóźniej do), współrzędne geograficzne miasta, wygaszenie po wejściu w czuwanie (minuty) oraz sprawdzanie co ile sekund. Zielony przycisk zapisuje, czerwony anuluje. Domyślnie wtyczka jest przygotowana dla Szczecina (53.43, 14.55) i ram 17:00–9:00.
+Od wersji 2.0 wszystko ustawisz pilotem: **Menu → Wtyczki → NightDarkStandby**. Na ekranie ustawień zmienisz: włączona/wyłączona, godziny graniczne (ciemno najwcześniej od / najpóźniej do), współrzędne geograficzne miasta, wygaszenie po wejściu w czuwanie (minuty) oraz sprawdzanie co ile sekund. Zielony przycisk zapisuje, czerwony anuluje. Domyślnie wtyczka jest przygotowana dla Szczecina (53.43, 14.55) i ram 17:00–9:00. Przy pierwszym uruchomieniu po aktualizacji wtyczka pokazuje raz ekran z informacją, co nowego doszło w tej wersji.
 
 ### Instalacja ręczna przez komputer (bez pakietu)
 
