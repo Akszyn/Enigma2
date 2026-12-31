@@ -1,7 +1,7 @@
 # NightDarkStandby - wersja testowa z GUI ustawień.
 # W czuwaniu, od zachodu do wschodu słońca w ramach godzinowych,
 # gasnie wyswietlacz i LED. Wlaczony dekoder: jasnosc normalna.
-from enigma import eDBoxLCD
+from enigma import eDBoxLCD, eTimer
 from Plugins.Plugin import PluginDescriptor
 from Components.config import (config, configfile, ConfigSubsection, ConfigYesNo,
                                ConfigInteger, ConfigText, getConfigListEntry)
@@ -25,8 +25,12 @@ config.plugins.nightdarkstandby.delay_minutes = ConfigInteger(default=0, limits=
 config.plugins.nightdarkstandby.check_seconds = ConfigInteger(default=30, limits=(5, 600))
 config.plugins.nightdarkstandby.last_seen_version = ConfigText(default="", fixed_size=False)
 
-VERSION = "2.0"
-CHANGELOG = """NightDarkStandby 2.0
+VERSION = "2.1"
+CHANGELOG = """NightDarkStandby 2.1
+
+- Poprawiono pokazywanie tego ekranu: pojawia się kilka sekund po starcie interfejsu, a wersja zapisuje się dopiero po jego zamknięciu.
+
+2.0
 
 - Dodano ekran ustawień (GUI) w menu wtyczek: włączona/wyłączona, godziny graniczne, współrzędne geograficzne, wygaszenie po wejściu w czuwanie oraz sprawdzanie co ile sekund.
 - Wtyczka wyświetla się na liście wtyczek i ma własną ikonę: biały dekoder ze srebrnym księżycem i literami Zzz.
@@ -213,22 +217,42 @@ class NightDarkStandbyChangelog(Screen):
         self.setTitle("NightDarkStandby - co nowego")
         self["text"] = ScrollLabel(CHANGELOG)
         self["key_green"] = StaticText("Zamknij")
+        self.onClose.append(self._mark_seen)
         self["actions"] = ActionMap(
-            ["SetupActions", "ColorActions", "DirectionActions"],
-            {"cancel": self.close, "green": self.close, "ok": self.close,
+            ["OkCancelActions", "ColorActions", "DirectionActions"],
+            {"cancel": self._close, "green": self._close, "red": self._close, "ok": self._close,
              "up": self["text"].pageUp, "down": self["text"].pageDown},
-            -2)
+            -1)
+
+    def _mark_seen(self):
+        try:
+            config.plugins.nightdarkstandby.last_seen_version.value = VERSION
+            config.plugins.nightdarkstandby.last_seen_version.save()
+            configfile.save()
+        except Exception:
+            pass
+
+    def _close(self):
+        self.close()
+
+
+_changelog_timer = None
 
 
 def _session_start(session=None, **kwargs):
+    global _changelog_timer
     _tick()
     try:
         seen = str(config.plugins.nightdarkstandby.last_seen_version.value)
         if session is not None and seen != VERSION:
-            config.plugins.nightdarkstandby.last_seen_version.value = VERSION
-            config.plugins.nightdarkstandby.last_seen_version.save()
-            config.save()
-            session.open(NightDarkStandbyChangelog)
+            def _show():
+                try:
+                    session.open(NightDarkStandbyChangelog)
+                except Exception:
+                    pass
+            _changelog_timer = eTimer()
+            _changelog_timer.callback.append(_show)
+            _changelog_timer.start(5000, True)
     except Exception:
         pass
 
