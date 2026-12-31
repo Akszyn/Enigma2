@@ -21,6 +21,18 @@ Size: 45972
 MD5Sum: c1dd801eb5b943a23f7af14c64f83eb0
 SHA256sum: 49f3b143bc7b4f9a0fa9f438959c9d4849793566d5d96b0d6b49cb5db81190f4
 
+Package: enigma2-plugin-extensions-nightdarkstandby
+Version: 2.1
+Section: base
+Priority: optional
+Architecture: all
+Maintainer: Akszyn
+Description: NightDarkStandby - display and LED off in standby at night (sunset to sunrise, Szczecin), settings GUI
+Filename: enigma2-plugin-extensions-nightdarkstandby_2.1_all.ipk
+Size: 46186
+MD5Sum: 2241858aa1c706016de3bfea9ee32408
+SHA256sum: dd302b9e1c0c4dca329c9845dce5ce932842dbc759396d60ec8f43e46b26f63b
+
 Package: polishdvbt2epgplus
 Version: 1.0
 Architecture: all
