@@ -1,15 +1,4 @@
 Package: decodermonitoring
-Version: 2.0
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring - receiver CPU, temperature, RAM and disk in Home Assistant via MQTT
-Depends: python3
-Filename: decodermonitoring_2.0_all.ipk
-Size: 17708
-MD5Sum: b5d0625c12b3d1f7f52ebdf633053ee5
-SHA256sum: ea270d6a5e38e178e9893a5f232fd4c7a61a5c999ba34c007ef6a77958683135
-
-Package: decodermonitoring
 Version: 2.3
 Architecture: all
 Maintainer: Akszyn
