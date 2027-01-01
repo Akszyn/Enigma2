@@ -37,7 +37,7 @@ class DecoderSensor(DecoderEntity, SensorEntity):
                 self._attr_device_class = SensorDeviceClass(device_class)
             except ValueError:
                 pass
-        if key not in TEXT_KEYS and unit:
+        if key not in TEXT_KEYS:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
