@@ -1,4 +1,10 @@
-# DecoderMonitoring w Home Assistant przez HACS
+# Enigma2 Monitor & Control w Home Assistant przez HACS
+
+Dodaj jednym kliknięciem:
+
+[![Otwórz repozytorium w HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Akszyn&repository=Enigma2&category=integration)
+
+[![Dodaj integrację](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=decodermonitoring)
 
 Integracja DecoderMonitoring pokazuje w Home Assistant stan podzespołów
 dekodera Enigma2 / OpenATV: obciążenie i temperaturę CPU, pamięć RAM
@@ -45,7 +51,7 @@ Encje z obu dróg lądują na jednym urządzeniu w Home Assistant.
    (repozytoria niestandardowe).
 3. Wklej adres repozytorium: `https://github.com/Akszyn/Enigma2`
 4. Kategoria: **Integration** (integracja). Potwierdź **Add**.
-5. Na liście HACS znajdź **DecoderMonitoring** i wybierz
+5. Na liście HACS znajdź **Enigma2 Monitor & Control** i wybierz
    **Download** (pobierz).
 6. Zrestartuj Home Assistant.
 7. **Ustawienia → Urządzenia i usługi → Dodaj integrację →
