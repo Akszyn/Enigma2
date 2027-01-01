@@ -46,7 +46,7 @@ feeda: [feed/README.md](../feed/README.md). Instalator sam utworzy plik
 ustawień `/etc/decodercontrol.conf` i ustawi jego prawa na `600`.
 Przy aktualizacji instalator nie nadpisze istniejącego pliku ustawień.
 
-Albo ręcznie przez komputer: pobierz plik `decodercontrol-plugin_1.0_all.ipk`
+Albo ręcznie przez komputer: pobierz plik `decodercontrol-plugin_1.1_all.ipk`
 z katalogu [`packages/`](../packages/), w przeglądarce otwórz stronę
 dekodera, np. `http://<adres-IP-dekodera>` (wpisz adres IP swojego
 dekodera), zaloguj się, wejdź w zakładkę **Packages** i zainstaluj
@@ -109,7 +109,7 @@ możesz usunąć ręcznie przez Sambę albo komendą
 
 ## Dane techniczne
 
-- Pakiet `decodercontrol-plugin_1.0_all.ipk`, bez zależności poza Pythonem 3
+- Pakiet `decodercontrol-plugin_1.1_all.ipk`, bez zależności poza Pythonem 3
   z obrazu.
 - `GET /status.json` podaje dostępne sloty, bieżący kanał i tryb
   obrazu; `POST /control?action=restart_gui`, `?action=reboot` albo

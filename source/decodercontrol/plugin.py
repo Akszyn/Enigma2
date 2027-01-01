@@ -12,23 +12,12 @@ import os
 import subprocess
 
 CONF = "/etc/decodercontrol.conf"
-VERSION = "1.4"
-CHANGELOG = """DecoderControl 1.4
-
-- Naprawa odczytu wersji obrazu pozostałych slotów (układ rootsubdir na jednej partycji) — Home Assistant pokazuje teraz beta/stabilny przy każdym slocie, nie tylko bieżącym.
-
-DecoderControl 1.3
+VERSION = "1.1"
+CHANGELOG = """DecoderControl 1.1
 
 - Home Assistant widzi teraz wersję obrazu w każdym slocie (beta czy stabilny) przy wyborze slotu.
-
-DecoderControl 1.2
-
 - Nowa opcja w ustawieniach: tryb wysyłania obrazu do Home Assistant — pełny strumień, transkodowany (płynniejszy, niższa jakość) albo tylko zdjęcia.
-
-DecoderControl 1.1
-
-- Naprawa startu programu: błąd zapisu usługi Avahi zatrzymywał sterowanie i przyciski w Home Assistant były niedostępne.
-- Błąd Avahi nie zatrzymuje już programu.
+- Naprawa startu programu: błąd zapisu usługi Avahi zatrzymywał sterowanie i przyciski w Home Assistant były niedostępne. Błąd Avahi nie zatrzymuje już programu.
 
 DecoderControl 1.0
 
