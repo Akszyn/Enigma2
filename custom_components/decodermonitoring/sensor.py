@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN, SENSOR_DESCRIPTIONS
 from .entity import DecoderEntity
 
-TEXT_KEYS = {"openatv_version", "current_channel", "current_program", "ip_address"}
+TEXT_KEYS = {"openatv_version", "current_channel", "current_program", "ip_address", "image_slot"}
 
 
 async def async_setup_entry(

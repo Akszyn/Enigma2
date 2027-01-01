@@ -34,4 +34,8 @@ class DecoderEntity(CoordinatorEntity[DecoderCoordinator]):
     @property
     def available(self) -> bool:
         data = self.coordinator.data or {}
+        # slot obrazu: dostępny zawsze, gdy dekoder odpowiada (wartość może
+        # chwilowo brakować w statusie, wtedy pokazuje "nieznany")
+        if self._key == "image_slot":
+            return super().available
         return super().available and self._key in data.get("sensors", {})
