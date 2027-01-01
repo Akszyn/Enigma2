@@ -9,6 +9,17 @@ Size: 17708
 MD5Sum: b5d0625c12b3d1f7f52ebdf633053ee5
 SHA256sum: ea270d6a5e38e178e9893a5f232fd4c7a61a5c999ba34c007ef6a77958683135
 
+Package: decodermonitoring
+Version: 2.3
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderMonitoring TEST 2.3 - MUX analysis, HACS HTTP status endpoint, changelog popup fix
+Depends: python3
+Filename: decodermonitoring_2.3_all.ipk
+Size: 25688
+MD5Sum: a80f8b211d79731d9a3aaf8b5e85d2a8
+SHA256sum: b053fbf8cac32e4cb5a369a0ba39454931db6a9eda246f389804393ea8568407
+
 Package: enigma2-plugin-extensions-nightdarkstandby
 Version: 2.1
 Section: base
