@@ -1,0 +1,66 @@
+blueprint:
+  name: DecoderMonitoring — alert anteny (SNR/BER)
+  description: >-
+    Powiadomienie, gdy sygnał tunera dekodera Enigma2 słabnie: SNR dB
+    poniżej progu albo BER większy od zera przez ustawiony czas.
+    Wymaga encji Tuner SNR dB i Tuner BER z DecoderMonitoring (MQTT).
+  domain: automation
+  source_url: https://github.com/Akszyn/Enigma2/blob/main/blueprints/automation/decodermonitoring/antenna_alert.yaml
+  input:
+    snr_entity:
+      name: Encja Tuner SNR dB
+      selector:
+        entity:
+          domain: sensor
+    ber_entity:
+      name: Encja Tuner BER
+      selector:
+        entity:
+          domain: sensor
+    snr_threshold:
+      name: Próg SNR (dB)
+      description: Alert, gdy SNR spadnie poniżej tej wartości.
+      default: 20
+      selector:
+        number:
+          min: 5
+          max: 35
+          step: 0.5
+          unit_of_measurement: dB
+    duration_minutes:
+      name: Czas trwania (minuty)
+      description: Jak długo problem musi trwać, żeby wysłać powiadomienie.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: min
+    notify_service:
+      name: Usługa powiadomień
+      description: np. notify.mobile_app_telefon
+      selector:
+        text:
+trigger:
+  - platform: numeric_state
+    entity_id: !input snr_entity
+    below: !input snr_threshold
+    for:
+      minutes: !input duration_minutes
+    id: snr
+  - platform: numeric_state
+    entity_id: !input ber_entity
+    above: 0
+    for:
+      minutes: !input duration_minutes
+    id: ber
+action:
+  - service: !input notify_service
+    data:
+      title: "Dekoder: słaby sygnał anteny"
+      message: >-
+        {% if trigger.id == 'snr' %}SNR tunera spadł poniżej progu
+        ({{ states(trigger.entity_id) }} dB).{% else %}BER tunera jest
+        większy od zera ({{ states(trigger.entity_id) }}) — obraz może
+        się sypać.{% endif %} Sprawdź ustawienie anteny.
+mode: single

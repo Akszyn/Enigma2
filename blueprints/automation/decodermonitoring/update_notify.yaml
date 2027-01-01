@@ -1,0 +1,38 @@
+blueprint:
+  name: DecoderMonitoring — powiadomienie o aktualizacji
+  description: >-
+    Powiadomienie, gdy na dekoderze Enigma2 czeka aktualizacja OpenATV
+    albo pakietów. Wymaga encji Aktualizacja Enigmy z DecoderMonitoring.
+  domain: automation
+  source_url: https://github.com/Akszyn/Enigma2/blob/main/blueprints/automation/decodermonitoring/update_notify.yaml
+  input:
+    update_entity:
+      name: Encja Aktualizacja Enigmy
+      selector:
+        entity:
+          domain: binary_sensor
+    count_entity:
+      name: Encja Pakiety do aktualizacji (opcjonalnie)
+      default: ""
+      selector:
+        entity:
+          domain: sensor
+    notify_service:
+      name: Usługa powiadomień
+      description: np. notify.mobile_app_telefon
+      selector:
+        text:
+trigger:
+  - platform: state
+    entity_id: !input update_entity
+    to: "on"
+    for:
+      minutes: 10
+action:
+  - service: !input notify_service
+    data:
+      title: "Dekoder: dostępna aktualizacja"
+      message: >-
+        Na dekoderze czeka aktualizacja OpenATV/pakietów.
+        Zrób kopię ustawień przed aktualizacją i sprawdź Tailscale po niej.
+mode: single
