@@ -6,3 +6,10 @@ username=mqtt
 password=TU_WPISZ_HASLO_BROKERA
 client_id=decodermonitoring
 interval=60
+# Analiza MUX: nocny przegląd multipleksów w czuwaniu (godziny 0-24).
+mux_scan_enabled=true
+mux_scan_start_hour=0
+mux_scan_end_hour=0
+mux_scan_interval_min=60
+http_enabled=true
+http_port=8088
