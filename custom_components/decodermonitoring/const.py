@@ -8,11 +8,14 @@ tworzy je discovery MQTT.
 
 DOMAIN = "decodermonitoring"
 DEFAULT_PORT = 8088
+
+# DecoderControl (osobna wtyczka sterująca) słucha na 8089
+DEFAULT_CONTROL_PORT = 8089
 DEFAULT_SCAN_INTERVAL = 60
 
 # key, nazwa, jednostka, device_class, ikona, diagnostyka, włączony domyślnie
 SENSOR_DESCRIPTIONS = [
-    ('cpu_percent', 'CPU', '%', None, 'mdi:cpu-64-bit', False, True),
+    ('cpu_percent', 'Obciążenie procesora', '%', None, 'mdi:cpu-64-bit', False, True),
     ('cpu_temp_c', 'Temperatura CPU', '°C', 'temperature', 'mdi:thermometer', False, True),
     ('cpu_freq_mhz', 'Częstotliwość CPU', 'MHz', 'frequency', 'mdi:speedometer', True, True),
     ('ram_used_percent', 'RAM', '%', None, 'mdi:memory', False, True),
@@ -38,7 +41,7 @@ SENSOR_DESCRIPTIONS = [
     ('recordings_count', 'Nagrania na dysku', None, None, 'mdi:folder-play', True, False),
     ('process_count', 'Liczba procesów', None, None, 'mdi:format-list-numbered', True, False),
     ('link_speed_mbps', 'Prędkość łącza LAN', 'Mbit/s', 'data_rate', 'mdi:ethernet', True, False),
-    ('gateway_ping_ms', 'Ping do routera', 'ms', 'duration', 'mdi:router-network', True, False),
+    ('gateway_ping_ms', 'Ping do routera', 'ms', 'duration', 'mdi:router-network', True, True),
     ('updates_count', 'Pakiety do aktualizacji', None, None, 'mdi:package-up', True, True),
 ]
 

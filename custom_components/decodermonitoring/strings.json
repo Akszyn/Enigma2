@@ -2,12 +2,16 @@
   "config": {
     "step": {
       "user": {
-        "title": "DecoderMonitoring",
+        "title": "Enigma2 Monitor & Control",
         "description": "Podaj adres IP dekodera Enigma2 z zainstalowanym DecoderMonitoring.",
         "data": {
           "host": "Adres IP dekodera",
           "port": "Port"
         }
+      },
+      "zeroconf_confirm": {
+        "title": "Znaleziono dekoder",
+        "description": "Znaleziono dekoder z DecoderMonitoring pod adresem {host}. Dodać go?"
       }
     },
     "error": {

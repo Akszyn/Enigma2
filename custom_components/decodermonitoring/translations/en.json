@@ -2,12 +2,16 @@
   "config": {
     "step": {
       "user": {
-        "title": "DecoderMonitoring",
+        "title": "Enigma2 Monitor & Control",
         "description": "Enter the IP address of the Enigma2 receiver running DecoderMonitoring.",
         "data": {
           "host": "Receiver IP address",
           "port": "Port"
         }
+      },
+      "zeroconf_confirm": {
+        "title": "Decoder found",
+        "description": "DecoderMonitoring receiver found at {host}. Add it?"
       }
     },
     "error": {
