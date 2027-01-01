@@ -1,4 +1,4 @@
-# DecoderMonitoring — monitorowanie dekodera w Home Assistant przez MQTT (temperatura CPU, obciążenie)
+# DecoderMonitoring — monitorowanie dekodera w Home Assistant (HACS + MQTT, analiza MUX)
 
 ## Co to robi
 
@@ -11,9 +11,11 @@ Jeśli masz w domu Home Assistant, ten dodatek pokazuje w nim, jak pracuje dekod
 - jaka wersja OpenATV działa i z którego slotu,
 - jak długo działa bez wyłączania.
 
-Dane idą przez **MQTT** (np. Mosquitto w Home Assistant), odświeżają się co minutę, więc można z nich robić wykresy i powiadomienia, np. gdy dekoder robi się za ciepły.
+Podzespoły idą do Home Assistant integracją HACS (endpoint statusu HTTP), a sygnał anteny/MUX i czujniki TV przez **MQTT** (np. Mosquitto w Home Assistant); odświeżanie co minutę, więc można z nich robić wykresy i powiadomienia, np. gdy dekoder robi się za ciepły.
 
-Od wersji 2.0 wtyczka ma **ekran ustawień (GUI)** na liście wtyczek: ustawienia brokera MQTT wpisujesz pilotem, a przełącznikami kategorii i poszczególnych czujników wybierasz, co trafia do Home Assistant. Są też dodatkowe czujniki (domyślnie wyłączone), m.in. aktualny kanał i program, głośność, ruch sieciowy, sygnał WiFi i ping do routera. Dziennik zmian: [decodermonitoring-changelog.md](decodermonitoring-changelog.md).
+Od wersji 2.0 wtyczka ma **ekran ustawień (GUI)** na liście wtyczek: ustawienia brokera MQTT wpisujesz pilotem, a przełącznikami kategorii i poszczególnych czujników wybierasz, co trafia do Home Assistant. Są też dodatkowe czujniki (domyślnie wyłączone), m.in. aktualny kanał i program, głośność, ruch sieciowy, sygnał WiFi i ping do routera. Dziennik zmian: [decodermonitoring-changelog.md](decodermonitoring-changelog.md). 
+
+Od wersji 2.3 jest też analiza multipleksów DVB-T2: osobne encje SNR i BER dla każdego MUX-a oraz przegląd MUX w czuwaniu co godzinę przez całą dobę (pomijany podczas nagrywania i zdalnego oglądania). W GUI każda kategoria i czujnik ma oznaczony tor danych [HACS] albo [MQTT].
 
 ## Na czym bazuje
 
@@ -27,7 +29,7 @@ Najprościej z feeda opkg — instrukcja: [feed/README.md](../feed/README.md). P
 
 Albo ręcznie przez komputer:
 
-1. Pobierz na komputer plik `decodermonitoring-plugin_2.0_all.ipk` z katalogu [`packages/`](../packages/).
+1. Pobierz na komputer plik `decodermonitoring-plugin_2.3_all.ipk` z katalogu [`packages/`](../packages/).
 2. W przeglądarce na komputerze otwórz stronę dekodera, np. `http://<adres-IP-dekodera>` (wpisz adres IP swojego dekodera), i zaloguj się.
 3. Wejdź w zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
 4. Wybierz pobrany plik i zainstaluj. Instalator sam utworzy plik ustawień `/etc/decodermonitoring.conf` i ustawi jego prawa na `600`, żeby hasło widział tylko administrator dekodera. Przy aktualizacji instalator nie nadpisze istniejącego pliku z hasłem.
@@ -59,7 +61,7 @@ Pliki są w katalogu [`source/decodermonitoring/`](../source/decodermonitoring/)
 Jeśli wolisz terminal, zaloguj się na dekoder przez SSH z komputera i wklej jedną linijkę:
 
 ```sh
-wget -O /tmp/decodermonitoring-plugin_2.0_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/decodermonitoring-plugin_2.0_all.ipk && opkg install /tmp/decodermonitoring-plugin_2.0_all.ipk && reboot
+wget -O /tmp/decodermonitoring-plugin_2.3_all.ipk https://raw.githubusercontent.com/Akszyn/Enigma2/main/packages/decodermonitoring-plugin_2.3_all.ipk && opkg install /tmp/decodermonitoring-plugin_2.3_all.ipk && reboot
 ```
 
 Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej linijki z `curl -L -o` zamiast `wget -O`. Po instalacji i tak trzeba wpisać ustawienia MQTT w GUI wtyczki albo w pliku `/etc/decodermonitoring.conf` (krok 2 powyżej) — bez tego dekoder nie połączy się z brokerem.
@@ -91,7 +93,7 @@ Odinstaluj pakiet w menedżerze oprogramowania dekodera albo usuń pliki `/usr/b
 
 ## Dane techniczne
 
-- Pakiet `decodermonitoring-plugin_2.0_all.ipk` waży około 18 KB, bez zależności poza Pythonem 3 z obrazu.
+- Pakiet `decodermonitoring-plugin_2.3_all.ipk` waży około 18 KB, bez zależności poza Pythonem 3 z obrazu.
 - Łączy się z brokerem MQTT raz na minutę (interwał ustawialny w GUI), wysyła odczyty i się rozłącza; nie utrzymuje stałego połączenia i nie przyjmuje poleceń.
 - Wysyła między innymi temperaturę, obciążenie i częstotliwość CPU, load 1/5/15 minut, pamięć RAM i swap, dysk i pendrive `/media/usb`, jakość sygnału tunera z lockiem, wersję OpenATV, numer slotu i czas pracy dekodera. W czuwaniu odczyty tunera są puste, a lock pokazuje brak blokady.
 - Przygotowana dla Octagona SF8008 z OpenATV 8.0.1.
