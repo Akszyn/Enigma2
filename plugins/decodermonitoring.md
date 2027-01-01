@@ -28,7 +28,7 @@ Najprościej z feeda opkg — instrukcja: [feed/README.md](../feed/README.md). P
 Albo ręcznie przez komputer:
 
 1. Pobierz na komputer plik `decodermonitoring-plugin_2.0_all.ipk` z katalogu [`packages/`](../packages/).
-2. W przeglądarce na komputerze otwórz stronę dekodera, np. `http://192.168.1.50` (wpisz adres IP swojego dekodera), i zaloguj się.
+2. W przeglądarce na komputerze otwórz stronę dekodera, np. `http://<adres-IP-dekodera>` (wpisz adres IP swojego dekodera), i zaloguj się.
 3. Wejdź w zakładkę **Packages**. Jeśli nie ma opcji wgrywania plików, włącz ją w ustawieniach wtyczki OpenWebif na dekoderze (opcja wgrywania pakietów .ipk), zapisz i odśwież stronę.
 4. Wybierz pobrany plik i zainstaluj. Instalator sam utworzy plik ustawień `/etc/decodermonitoring.conf` i ustawi jego prawa na `600`, żeby hasło widział tylko administrator dekodera. Przy aktualizacji instalator nie nadpisze istniejącego pliku z hasłem.
 
@@ -36,7 +36,7 @@ Albo ręcznie przez komputer:
 
 Na dekoderze otwórz listę wtyczek i wybierz **DecoderMonitoring**. Wpisz adres brokera MQTT (często ten sam komputer co Home Assistant), port (zwykle `1883`), osobny login i hasło tylko dla dekodera, a potem zapisz zielonym przyciskiem. OK otwiera edycję pola tekstowego. Przełącznikami poniżej wybierasz, które kategorie i czujniki mają trafiać do Home Assistant.
 
-Możesz też edytować plik ustawień przez komputer: w Eksploratorze Windows otwórz `\\192.168.1.50` (adres swojego dekodera), wejdź w udział **Root**, potem w folder `etc` i otwórz `decodermonitoring.conf` w Notatniku, albo w terminalu dekodera (SSH albo terminal OpenWebif) wpisz:
+Możesz też edytować plik ustawień przez komputer: w Eksploratorze Windows otwórz `\\<adres-IP-dekodera>` (adres swojego dekodera), wejdź w udział **Root**, potem w folder `etc` i otwórz `decodermonitoring.conf` w Notatniku, albo w terminalu dekodera (SSH albo terminal OpenWebif) wpisz:
 
 ```sh
 nano /etc/decodermonitoring.conf
@@ -63,6 +63,17 @@ wget -O /tmp/decodermonitoring-plugin_2.0_all.ipk https://raw.githubusercontent.
 ```
 
 Jeśli pobieranie przez `wget` wysypie się błędem HTTPS, użyj tej samej linijki z `curl -L -o` zamiast `wget -O`. Po instalacji i tak trzeba wpisać ustawienia MQTT w GUI wtyczki albo w pliku `/etc/decodermonitoring.conf` (krok 2 powyżej) — bez tego dekoder nie połączy się z brokerem.
+
+## Home Assistant przez HACS
+
+Podzespoły dekodera (CPU, temperatura, RAM, dyski, sieć, aktualizacje)
+można też pobierać do Home Assistant integracją z HACS, bez brokera
+MQTT. Sygnał anteny/MUX i czujniki TV zostają na MQTT, bo to zdarzenia
+wysyłane od razu, z historią do wykresów. Szybkie dodanie: HACS →
+Custom repositories → `https://github.com/Akszyn/Enigma2` (kategoria
+Integration) → pobierz DecoderMonitoring → restart Home Assistant →
+dodaj integrację z adresem dekodera. Pełna instrukcja:
+[docs/hacs.md](../docs/hacs.md).
 
 ## Jak usunąć
 

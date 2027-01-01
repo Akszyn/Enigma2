@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DecoderMonitoring",
+        "description": "Podaj adres IP dekodera Enigma2 z zainstalowanym DecoderMonitoring.",
+        "data": {
+          "host": "Adres IP dekodera",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć z dekoderem. Sprawdź adres IP i czy DecoderMonitoring działa."
+    },
+    "abort": {
+      "already_configured": "Ten dekoder jest już dodany."
+    }
+  }
+}
