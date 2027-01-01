@@ -6,7 +6,7 @@ restart dekodera, przełączenie slotu oraz informacja o bieżącym kanale
 dla kamery w HA. Tylko POST /control, sieć lokalna.
 Konfiguracja: /etc/decodercontrol.conf (klucz=wartosc, prawa 600).
 """
-import json, os, subprocess, sys, threading, time, urllib.request
+import json, os, re, subprocess, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -35,6 +35,110 @@ def available_slots():
             if name.startswith("STARTUP_") and name[8:].isdigit():
                 slots.append(int(name[8:]))
     return slots
+
+
+_SLOT_CACHE = {"time": 0, "data": None}
+
+def _parse_image_version(text):
+    vals = {}
+    for line in text.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            vals[k.strip()] = v.strip()
+    version = vals.get("version") or vals.get("imageversion") or vals.get("imgversion")
+    build = vals.get("build") or vals.get("imagebuild") or vals.get("imgrevision")
+    if version and build and build not in version:
+        version = "%s.%s" % (version, build)
+    distro = vals.get("distro") or vals.get("displaydistro") or vals.get("imagename")
+    return distro, version
+
+def _slot_label(slot, distro, version):
+    beta = bool(version and "beta" in version.lower())
+    name = {"openatv": "OpenATV"}.get((distro or "").lower(), distro or "OpenATV")
+    if version:
+        clean = re.sub(r"~?beta.*$", "", version, flags=re.I).strip(" .~-")
+        label = "Slot %d — %s %s (%s)" % (slot, name, clean, "beta" if beta else "stabilny")
+    else:
+        label = "Slot %d" % slot
+    return {"slot": slot, "distro": distro, "version": version,
+            "beta": beta, "label": label}
+
+def _slots_from_multiboot_json():
+    try:
+        with open("/var/run/multiboot.json") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return None
+    slots = data.get("slots") or {}
+    out = []
+    items = slots.items() if isinstance(slots, dict) else enumerate(slots, 1)
+    for key, info in items:
+        try:
+            slot = int(key)
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(info, dict):
+            continue
+        if (info.get("status") or "").lower() == "empty":
+            out.append({"slot": slot, "distro": None, "version": None,
+                        "beta": False, "label": "Slot %d — pusty" % slot})
+            continue
+        version = info.get("imgversion") or info.get("version")
+        build = info.get("imgrevision") or info.get("compiledate")
+        if version and build and str(build) not in str(version):
+            version = "%s.%s" % (version, build)
+        out.append(_slot_label(slot, info.get("displaydistro") or info.get("imagename"),
+                               str(version) if version else None))
+    return sorted(out, key=lambda x: x["slot"]) or None
+
+def _slots_from_mounts():
+    out = []
+    for slot in available_slots():
+        distro = version = None
+        try:
+            with open("/boot/STARTUP_%d" % slot) as f:
+                cmdline = f.read()
+        except OSError:
+            cmdline = ""
+        m_root = re.search(r"root=(\S+)", cmdline)
+        m_sub = re.search(r"rootsubdir=(\S+)", cmdline)
+        root = m_root.group(1) if m_root else None
+        subdir = m_sub.group(1) if m_sub else ""
+        # Bieżący slot: wersja z własnego /etc/image-version.
+        try:
+            with open("/proc/cmdline") as f:
+                cur = re.search(r"rootsubdir=linuxrootfs(\d+)", f.read())
+        except OSError:
+            cur = None
+        if cur and int(cur.group(1)) == slot:
+            try:
+                with open("/etc/image-version") as f:
+                    distro, version = _parse_image_version(f.read())
+            except OSError:
+                pass
+        elif root and root.startswith("/dev/"):
+            mnt = "/tmp/decodercontrol-slot%d" % slot
+            try:
+                os.makedirs(mnt, exist_ok=True)
+                subprocess.run(["mount", "-o", "ro", root, mnt],
+                               timeout=10, capture_output=True)
+                path = os.path.join(mnt, subdir, "etc", "image-version")
+                with open(path) as f:
+                    distro, version = _parse_image_version(f.read())
+            except Exception:
+                pass
+            finally:
+                subprocess.run(["umount", mnt], timeout=10, capture_output=True)
+        out.append(_slot_label(slot, distro, version))
+    return out
+
+def slot_info():
+    now = time.time()
+    if _SLOT_CACHE["data"] is not None and now - _SLOT_CACHE["time"] < 300:
+        return _SLOT_CACHE["data"]
+    data = _slots_from_multiboot_json() or _slots_from_mounts()
+    _SLOT_CACHE.update(time=now, data=data)
+    return data
 
 
 def current_stream():
@@ -102,7 +206,7 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path != "/status.json":
             self.send_response(404); self.end_headers(); return
         mode = read_conf().get("stream_mode", "full")
-        self._json(200, {"slots": available_slots(), "stream": current_stream(),
+        self._json(200, {"slots": available_slots(), "slot_info": slot_info(), "stream": current_stream(),
                          "stream_mode": mode,
                          "stream_port": 8002 if mode == "transcoded" else 8001})
 

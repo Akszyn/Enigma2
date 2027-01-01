@@ -12,13 +12,24 @@ import os
 import subprocess
 
 CONF = "/etc/decodercontrol.conf"
-VERSION = "1.0"
-CHANGELOG = """DecoderControl 1.0
+VERSION = "1.3"
+CHANGELOG = """DecoderControl 1.3
+
+- Home Assistant widzi teraz wersję obrazu w każdym slocie (beta czy stabilny) przy wyborze slotu.
+
+DecoderControl 1.2
+
+- Nowa opcja w ustawieniach: tryb wysyłania obrazu do Home Assistant — pełny strumień, transkodowany (płynniejszy, niższa jakość) albo tylko zdjęcia.
+
+DecoderControl 1.1
+
+- Naprawa startu programu: błąd zapisu usługi Avahi zatrzymywał sterowanie i przyciski w Home Assistant były niedostępne.
+- Błąd Avahi nie zatrzymuje już programu.
+
+DecoderControl 1.0
 
 - Sterowanie dekoderem z Home Assistant: przyciski restart GUI, restart dekodera i przełączenie slotu.
-- Obraz bieżącego kanału jako kamera w Home Assistant, z wyborem trybu w ustawieniach: pełny strumień, transkodowany (płynniejszy, niższa jakość) albo tylko zdjęcia.
-- Ekran ustawień na liście wtyczek: włączone/wyłączone, port HTTP i tryb obrazu do Home Assistant.
-- Dekoder ogłasza się w sieci lokalnej przez Avahi, więc Home Assistant może go sam wykryć; błąd zapisu usługi Avahi nie zatrzymuje programu.
+- Obraz bieżącego kanału jako kamera w Home Assistant.
 - Osobna wtyczka od DecoderMonitoring, który zajmuje się tylko monitoringiem.
 - Ten ekran pokazuje się raz, przy pierwszym uruchomieniu po aktualizacji.
 """
