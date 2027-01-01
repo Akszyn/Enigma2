@@ -23,7 +23,6 @@ class DecoderCamera(DecoderEntity, Camera):
 
     _attr_name = "Obraz dekodera"
     _attr_icon = "mdi:television-play"
-    _attr_supported_features = CameraEntityFeature.STREAM
 
     def __init__(self, coordinator: DecoderCoordinator) -> None:
         DecoderEntity.__init__(self, coordinator, "camera")
@@ -34,6 +33,17 @@ class DecoderCamera(DecoderEntity, Camera):
         return bool((self.coordinator.data or {}).get("control"))
 
     @property
+    def _control(self) -> dict:
+        return (self.coordinator.data or {}).get("control") or {}
+
+    @property
+    def supported_features(self) -> CameraEntityFeature:
+        # tryb "snapshot" ustawiony w GUI wtyczki DecoderControl: tylko zdjęcia
+        if self._control.get("stream_mode") == "snapshot":
+            return CameraEntityFeature(0)
+        return CameraEntityFeature.STREAM
+
+    @property
     def _service_ref(self) -> str | None:
         return (((self.coordinator.data or {}).get("control") or {}).get("stream") or {}).get("service_ref")
 
@@ -41,7 +51,10 @@ class DecoderCamera(DecoderEntity, Camera):
         sref = self._service_ref
         if not sref:
             return None
-        return f"http://{self.coordinator.host}:8001/{sref}"
+        if self._control.get("stream_mode") == "snapshot":
+            return None
+        port = self._control.get("stream_port") or 8001
+        return f"http://{self.coordinator.host}:{port}/{sref}"
 
     async def async_camera_image(
         self, width: int | None = None, height: int | None = None
