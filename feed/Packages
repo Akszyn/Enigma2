@@ -1,3 +1,14 @@
+Package: decodercontrol
+Version: 1.0
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderControl - sterowanie dekoderem z Home Assistant (przyciski restartu, slot, kamera)
+Depends: python3
+Filename: decodercontrol_1.0_all.ipk
+Size: 11408
+MD5Sum: 2ba34de512b2f18fcfdce3640cbb0b69
+SHA256sum: 466cf61a3d8e376f923fe860a59be1fc9e937a150a5bfde04cdee5a4c2acd8f3
+
 Package: decodermonitoring
 Version: 2.3
 Architecture: all
@@ -8,6 +19,17 @@ Filename: decodermonitoring_2.3_all.ipk
 Size: 25688
 MD5Sum: a80f8b211d79731d9a3aaf8b5e85d2a8
 SHA256sum: b053fbf8cac32e4cb5a369a0ba39454931db6a9eda246f389804393ea8568407
+
+Package: decodermonitoring
+Version: 3.0
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderMonitoring 3.0 - monitorowanie dekodera w Home Assistant (GUI, analiza MUX, status HTTP, ping do routera)
+Depends: python3
+Filename: decodermonitoring_3.0_all.ipk
+Size: 26438
+MD5Sum: 02826fccd8e88ed0f0fde005e1890000
+SHA256sum: 966583cc8845b6faebf2360a300535815c644628dc035c096e8d5d8974ecf028
 
 Package: enigma2-plugin-extensions-nightdarkstandby
 Version: 2.1
