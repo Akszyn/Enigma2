@@ -27,20 +27,17 @@ CATEGORY_MEMBERS = {
 }
 SENSOR_TOGGLES = [('cpu_percent', 'CPU'), ('cpu_temp_c', 'Temperatura CPU'), ('cpu_freq_mhz', 'Częstotliwość CPU'), ('ram_used_percent', 'RAM'), ('ram_available_mb', 'RAM wolny'), ('swap_used_percent', 'Swap %'), ('swap_used_mb', 'Swap użyty'), ('swap_total_mb', 'Swap rozmiar'), ('load1', 'Load 1m'), ('load5', 'Load 5m'), ('load15', 'Load 15m'), ('disk_root_used_percent', 'Dysk root'), ('disk_hdd_free_gb', 'Wolne /media/hdd'), ('usb_used_percent', 'Pendrive %'), ('usb_total_gb', 'Pendrive rozmiar'), ('usb_free_gb', 'Pendrive wolne'), ('tuner_snr_percent', 'Tuner SNR %'), ('tuner_snr_db', 'Tuner SNR dB'), ('tuner_agc_percent', 'Tuner AGC'), ('tuner_ber', 'Tuner BER'), ('tuner_lock', 'Tuner lock'), ('current_mux', 'Aktualny MUX'), ('openatv_version', 'Wersja OpenATV'), ('image_slot', 'Slot obrazu'), ('uptime_h', 'Uptime'), ('updates_available', 'Aktualizacja Enigmy'), ('updates_count', 'Pakiety do aktualizacji'), ('standby', 'Czuwanie'), ('current_channel', 'Aktualny kanał'), ('current_program', 'Aktualny program'), ('volume', 'Głośność'), ('muted', 'Wyciszenie'), ('recording', 'Nagrywanie'), ('network_rx_kbps', 'Sieć odbiór'), ('network_tx_kbps', 'Sieć wysyłka'), ('wifi_signal_dbm', 'Sygnał WiFi'), ('ip_address', 'Adres IP'), ('tuner_frequency_mhz', 'Częstotliwość tunera'), ('timers_count', 'Timery nagrywania'), ('recordings_count', 'Nagrania na dysku'), ('process_count', 'Liczba procesów'), ('link_speed_mbps', 'Prędkość łącza LAN'), ('gateway_ping_ms', 'Ping do routera')]
 DEFAULT_ON = {key for key, label in SENSOR_TOGGLES} - {'network_tx_kbps', 'ip_address', 'current_channel', 'current_program', 'volume', 'timers_count', 'recording', 'wifi_signal_dbm', 'muted', 'network_rx_kbps', 'tuner_frequency_mhz', 'standby', 'process_count', 'recordings_count', 'link_speed_mbps'}
-VERSION = "2.5"
-CHANGELOG = """DecoderMonitoring 2.5 (wersja testowa - MUX + HACS)
+VERSION = "3.0"
+CHANGELOG = """DecoderMonitoring 3.0
 
-- Naprawiono ping do routera: pomiar jest teraz prawdziwym pingiem ICMP, a nie próbą połączenia TCP na port 53/80. Routery z zamkniętymi tymi portami wcześniej nie dawały żadnego wyniku i encja Ping znikała z Home Assistant.
-- Ten ekran pokazuje się raz, przy pierwszym uruchomieniu po aktualizacji.
-
-2.4 (wersja testowa - MUX + HACS)
-
-- Ping do routera jest teraz domyślnie włączony (wcześniej trzeba go było włączyć w ustawieniach).
+- Ping do routera jest teraz prawdziwym pingiem ICMP i jest domyślnie włączony. Wcześniejsza próba połączenia TCP nie dawała wyniku na routerach z zamkniętymi portami 53/80 i encja Ping znikała z Home Assistant.
 - Zahartowane raportowanie obciążenia procesora, adresu IP, prędkości łącza LAN i pingu: pojedynczy błąd odczytu nie przerywa już całego cyklu pomiarów.
-- Adres IP i prędkość łącza LAN nadal domyślnie wyłączone.
+- Autowykrywanie dekodera w sieci (zeroconf) przy dodawaniu integracji Enigma2 Monitor & Control w Home Assistant; dane podzespołów nadal pod adresem http://IP-dekodera:8088/status.json.
+- Naprawiono ogłaszanie usługi autowykrywania (Avahi): błąd przy ogłaszaniu nie może już zatrzymać programu ani serwera statusu.
+- Ekran ustawień (GUI), analiza multipleksów DVB-T2 i przegląd MUX w czuwaniu działają jak dotychczas.
 - Ten ekran pokazuje się raz, przy pierwszym uruchomieniu po aktualizacji.
 
-2.3 (wersja testowa - MUX + HACS)
+2.3
 
 - Analiza multipleksów DVB-T2: osobne encje SNR i BER dla każdego MUX-a w Home Assistant (np. MUX-2 SNR), aktualizowane, gdy dany MUX gra, plus encja Aktualny MUX. Multipleksy rozpoznawane z listy kanałów dekodera (lamedb).
 - Nocny przegląd multipleksów: w czuwaniu, w ustawionych godzinach (domyślnie cała doba co godzinę, pomijany podczas zdalnego oglądania), dekoder sam przełącza się na chwilę na każdy MUX i mierzy sygnał, potem wraca na poprzedni kanał. Wyświetlacz i LED zostają zgaszone. Przegląd przerywa się od razu po wybudzeniu dekodera i nie startuje podczas nagrywania ani zdalnego oglądania (stream).

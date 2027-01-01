@@ -1,0 +1,24 @@
+#!/bin/sh
+PIDFILE=/var/run/decodercontrol.pid
+stop_service() {
+    if [ -f "$PIDFILE" ]; then
+        kill "$(cat "$PIDFILE")" 2>/dev/null || true
+        rm -f "$PIDFILE"
+    fi
+    for pid in $(pidof python3 2>/dev/null); do
+        if [ "$pid" != "$$" ] && grep -q '/usr/bin/decodercontrol' "/proc/$pid/cmdline" 2>/dev/null; then
+            kill "$pid" 2>/dev/null || true
+        fi
+    done
+}
+case "$1" in
+  start)
+    stop_service
+    /usr/bin/decodercontrol >/dev/null 2>&1 &
+    echo $! > "$PIDFILE"
+    ;;
+  stop) stop_service ;;
+  restart) stop_service; sleep 1; "$0" start ;;
+  *) echo "Usage: $0 {start|stop|restart}"; exit 1 ;;
+esac
+exit 0

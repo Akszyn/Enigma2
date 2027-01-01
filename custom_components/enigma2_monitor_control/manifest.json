@@ -1,0 +1,15 @@
+{
+  "domain": "enigma2_monitor_control",
+  "name": "Enigma2 Monitor & Control",
+  "codeowners": [
+    "@Akszyn"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Akszyn/Enigma2/blob/main/docs/home-assistant.md",
+  "iot_class": "local_polling",
+  "version": "1.0.0",
+  "zeroconf": [
+    "_decodermonitoring._tcp.local."
+  ],
+  "issue_tracker": "https://github.com/Akszyn/Enigma2/issues"
+}

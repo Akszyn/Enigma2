@@ -1,5 +1,13 @@
 # DecoderMonitoring — dziennik zmian
 
+## 3.0 — 2027-01-01
+
+- Ping do routera jest teraz prawdziwym pingiem ICMP i jest domyślnie włączony. Wcześniejsza próba połączenia TCP nie dawała wyniku na routerach z zamkniętymi portami 53/80 i encja Ping znikała z Home Assistant.
+- Zahartowane raportowanie obciążenia procesora, adresu IP, prędkości łącza LAN i pingu: pojedynczy błąd odczytu nie przerywa już całego cyklu pomiarów.
+- Autowykrywanie dekodera w sieci (zeroconf) przy dodawaniu integracji Enigma2 Monitor & Control w Home Assistant; dane podzespołów nadal pod adresem `http://<adres-IP-dekodera>:8088/status.json`.
+- Naprawiono ogłaszanie usługi autowykrywania (Avahi): błąd przy ogłaszaniu nie może już zatrzymać programu ani serwera statusu — wcześniej mógł uniemożliwić start programu i wszystkie encje były niedostępne.
+- Ekran ustawień (GUI), analiza multipleksów DVB-T2 i przegląd MUX w czuwaniu działają jak w wersji 2.3.
+
 ## 2.3 — 2027-01-01
 
 - Analiza multipleksów DVB-T2: osobne encje SNR i BER dla każdego MUX-a w Home Assistant (np. MUX-2 SNR), aktualizowane, gdy dany MUX gra, plus encja Aktualny MUX. Multipleksy rozpoznawane z listy kanałów dekodera (lamedb).

@@ -1,0 +1,6 @@
+# DecoderControl - sterowanie dekoderem z Home Assistant
+enabled=true
+port=8089
+# Obraz do Home Assistant: full (pełny strumień), transcoded (transkodowany),
+# snapshot (tylko zdjęcia)
+stream_mode=full

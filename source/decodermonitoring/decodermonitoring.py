@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Lekki monitor Octagona: /proc + OpenWebif -> MQTT (HA discovery) -> HA -> Influx -> Grafana.
 Bez zależności: czysty socket, MQTT 3.1.1 QoS 0. Konfiguracja: /etc/decodermonitoring.conf
-(format klucz=wartosc, prawa 600). Tryb testowy: --dry-run wypisuje JSON i discovery.
+(format klucz=wartosc, prawa 600). Podgląd: --dry-run wypisuje JSON i discovery.
 """
 import json, os, re, socket, struct, subprocess, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+VERSION = "3.0"
 CONF = os.environ.get("DEKODER_MONITOR_CONF", "/etc/decodermonitoring.conf")
 LAMEDB = os.environ.get("DEKODER_MONITOR_LAMEDB", "/etc/enigma2/lamedb")
 STATE_TOPIC = "dekoder/system/state"
@@ -832,7 +833,8 @@ def device_info():
     name = " ".join(x for x in (brand, model) if x) or "Dekoder Enigma2"
     return {"identifiers": ["dekoder_octagon_sf8008"], "name": name,
             "model": model or boxtype or "Enigma2",
-            "manufacturer": brand or "Enigma2"}
+            "manufacturer": brand or "Enigma2",
+            "sw_version": "DecoderMonitoring " + VERSION}
 
 def discovery_payloads(cfg=None):
     allowed = mqtt_keys(cfg or read_conf())
@@ -950,6 +952,31 @@ def _update_status_cache(data):
         _status_cache["device"] = device_info()
         _status_cache["sensors"] = data
 
+
+# --- Autowykrywanie w sieci (zeroconf) ---
+def write_avahi_service(port):
+    """Ogłasza dekoder w sieci (zeroconf) dla autowykrywania w HA."""
+    folder = "/etc/avahi/services"
+    if not os.path.isdir(folder):
+        return
+    xml = """<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+  <name replace-wildcards="yes">DecoderMonitoring (%h)</name>
+  <service>
+    <type>_decodermonitoring._tcp</type>
+    <port>__PORT__</port>
+    <txt-record>path=/status.json</txt-record>
+  </service>
+</service-group>
+""".replace("__PORT__", str(port))
+    try:
+        with open(os.path.join(folder, "decodermonitoring.service"), "w") as f:
+            f.write(xml)
+    except OSError:
+        pass
+
+
 class _StatusHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] != "/status.json":
@@ -977,6 +1004,10 @@ def start_http_server(cfg):
         print("decodermonitoring http:", e, file=sys.stderr)
         return None
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        write_avahi_service(port)
+    except Exception as e:
+        print("decodermonitoring avahi:", e, file=sys.stderr)
     return server
 
 

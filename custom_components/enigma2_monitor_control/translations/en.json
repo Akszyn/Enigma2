@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Enigma2 Monitor & Control",
+        "description": "Enter the IP address of the Enigma2 receiver running DecoderMonitoring (monitoring). Control and camera additionally require the DecoderControl plugin.",
+        "data": {
+          "host": "Receiver IP address",
+          "port": "Port"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Decoder found",
+        "description": "DecoderMonitoring receiver found at {host}. Add it?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the receiver. Check the IP address and that DecoderMonitoring is running."
+    },
+    "abort": {
+      "already_configured": "This receiver is already configured."
+    }
+  }
+}
