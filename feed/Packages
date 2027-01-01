@@ -10,17 +10,6 @@ MD5Sum: 2ba34de512b2f18fcfdce3640cbb0b69
 SHA256sum: 466cf61a3d8e376f923fe860a59be1fc9e937a150a5bfde04cdee5a4c2acd8f3
 
 Package: decodermonitoring
-Version: 2.3
-Architecture: all
-Maintainer: Akszyn
-Description: DecoderMonitoring TEST 2.3 - MUX analysis, HACS HTTP status endpoint, changelog popup fix
-Depends: python3
-Filename: decodermonitoring_2.3_all.ipk
-Size: 25688
-MD5Sum: a80f8b211d79731d9a3aaf8b5e85d2a8
-SHA256sum: b053fbf8cac32e4cb5a369a0ba39454931db6a9eda246f389804393ea8568407
-
-Package: decodermonitoring
 Version: 3.0
 Architecture: all
 Maintainer: Akszyn
