@@ -30,10 +30,7 @@ class DecoderSensor(DecoderEntity, SensorEntity):
         self._attr_icon = icon
         self._attr_native_unit_of_measurement = unit
         self._attr_entity_registry_enabled_default = enabled_default
-        if key == "image_slot":
-            # slot obrazu razem z przyciskami sterowania (kategoria config)
-            self._attr_entity_category = EntityCategory.CONFIG
-        elif diagnostic:
+        if diagnostic:
             self._attr_entity_category = EntityCategory.DIAGNOSTIC
         if device_class:
             try:

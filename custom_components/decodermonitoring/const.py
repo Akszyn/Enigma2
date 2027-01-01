@@ -32,7 +32,6 @@ SENSOR_DESCRIPTIONS = [
     ('usb_total_gb', 'Pendrive rozmiar', 'GB', 'data_size', 'mdi:usb-flash-drive', True, True),
     ('usb_free_gb', 'Pendrive wolne', 'GB', 'data_size', 'mdi:usb-flash-drive', True, True),
     ('openatv_version', 'Wersja OpenATV', None, None, 'mdi:information-outline', True, True),
-    ('image_slot', 'Slot obrazu', None, None, 'mdi:layers-outline', True, True),
     ('uptime_h', 'Uptime', 'h', 'duration', 'mdi:timer-outline', True, True),
     ('network_rx_kbps', 'Sieć odbiór', 'kbit/s', 'data_rate', 'mdi:download-network', True, False),
     ('network_tx_kbps', 'Sieć wysyłka', 'kbit/s', 'data_rate', 'mdi:upload-network', True, False),
