@@ -35,6 +35,7 @@ class DecoderSlotSelect(DecoderEntity, SelectEntity):
 
     _attr_name = "Slot obrazu"
     _attr_icon = "mdi:layers-outline"
+    _attr_entity_registry_enabled_default = True
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: DecoderCoordinator) -> None:

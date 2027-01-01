@@ -46,6 +46,7 @@ class DecoderButton(DecoderEntity, ButtonEntity):
         super().__init__(coordinator, key)
         self._attr_name = name
         self._attr_icon = icon
+        self._attr_entity_registry_enabled_default = True
         self._action = action
         self._slot = slot
 

@@ -23,6 +23,7 @@ class DecoderCamera(DecoderEntity, Camera):
 
     _attr_name = "Obraz dekodera"
     _attr_icon = "mdi:television-play"
+    _attr_entity_registry_enabled_default = True
 
     def __init__(self, coordinator: DecoderCoordinator) -> None:
         DecoderEntity.__init__(self, coordinator, "camera")
