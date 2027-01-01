@@ -12,8 +12,12 @@ import os
 import subprocess
 
 CONF = "/etc/decodercontrol.conf"
-VERSION = "1.3"
-CHANGELOG = """DecoderControl 1.3
+VERSION = "1.4"
+CHANGELOG = """DecoderControl 1.4
+
+- Naprawa odczytu wersji obrazu pozostałych slotów (układ rootsubdir na jednej partycji) — Home Assistant pokazuje teraz beta/stabilny przy każdym slocie, nie tylko bieżącym.
+
+DecoderControl 1.3
 
 - Home Assistant widzi teraz wersję obrazu w każdym slocie (beta czy stabilny) przy wyborze slotu.
 

@@ -56,7 +56,8 @@ def _slot_label(slot, distro, version):
     beta = bool(version and "beta" in version.lower())
     name = {"openatv": "OpenATV"}.get((distro or "").lower(), distro or "OpenATV")
     if version:
-        clean = re.sub(r"~?beta.*$", "", version, flags=re.I).strip(" .~-")
+        clean = re.sub(r"~?beta.*$", "", version, flags=re.I)
+        clean = re.sub(r"\.\d{8}$", "", clean).strip(" .~-")
         label = "Slot %d — %s %s (%s)" % (slot, name, clean, "beta" if beta else "stabilny")
     else:
         label = "Slot %d" % slot
@@ -91,8 +92,75 @@ def _slots_from_multiboot_json():
                                str(version) if version else None))
     return sorted(out, key=lambda x: x["slot"]) or None
 
+def _parse_startup(cmdline):
+    def grab(key):
+        m = re.search(key + r"=([^\s'\"]+)", cmdline or "")
+        return m.group(1) if m else None
+    return grab("root"), grab("rootsubdir") or ""
+
+def _mounted_path(device):
+    """Punkt montowania urządzenia z /proc/mounts (najkrótszy, bez /)."""
+    best = None
+    try:
+        with open("/proc/mounts") as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) >= 2 and parts[0] == device and parts[1] != "/":
+                    if best is None or len(parts[1]) < len(best):
+                        best = parts[1]
+    except OSError:
+        pass
+    return best
+
+def _read_slot_version(root, subdir):
+    """Wersja obrazu slotu z <rootsubdir>/etc/image-version na partycji root.
+
+    Wszystkie sloty SF8008 to podkatalogi linuxrootfsN na jednej partycji
+    userdata, która jest już zamontowana jako / bieżącego slotu — ponowny
+    mount tej samej partycji read-only potrafi się nie udać, więc najpierw
+    szukamy istniejącego punktu montowania, potem montujemy z -t ext4
+    i opcją noload (bez odtwarzania dziennika na partycji rw).
+    """
+    rel = os.path.join(subdir, "etc", "image-version") if subdir else os.path.join("etc", "image-version")
+    existing = _mounted_path(root)
+    if existing:
+        try:
+            with open(os.path.join(existing, rel)) as f:
+                return _parse_image_version(f.read())
+        except OSError:
+            pass
+    mnt = "/tmp/.decodercontrol-mnt"
+    mounted = False
+    try:
+        os.makedirs(mnt, exist_ok=True)
+        for args in (["mount", "-t", "ext4", "-o", "ro,noload", root, mnt],
+                     ["mount", "-o", "ro", root, mnt],
+                     ["mount", root, mnt]):
+            r = subprocess.run(args, timeout=10, capture_output=True)
+            if r.returncode == 0:
+                mounted = True
+                break
+        if not mounted:
+            return None, None
+        with open(os.path.join(mnt, rel)) as f:
+            return _parse_image_version(f.read())
+    except Exception:
+        return None, None
+    finally:
+        if mounted:
+            subprocess.run(["umount", mnt], timeout=10, capture_output=True)
+
+def _current_slot():
+    try:
+        with open("/proc/cmdline") as f:
+            m = re.search(r"rootsubdir=linuxrootfs(\d+)", f.read())
+        return int(m.group(1)) if m else None
+    except OSError:
+        return None
+
 def _slots_from_mounts():
     out = []
+    current = _current_slot()
     for slot in available_slots():
         distro = version = None
         try:
@@ -100,35 +168,15 @@ def _slots_from_mounts():
                 cmdline = f.read()
         except OSError:
             cmdline = ""
-        m_root = re.search(r"root=(\S+)", cmdline)
-        m_sub = re.search(r"rootsubdir=(\S+)", cmdline)
-        root = m_root.group(1) if m_root else None
-        subdir = m_sub.group(1) if m_sub else ""
-        # Bieżący slot: wersja z własnego /etc/image-version.
-        try:
-            with open("/proc/cmdline") as f:
-                cur = re.search(r"rootsubdir=linuxrootfs(\d+)", f.read())
-        except OSError:
-            cur = None
-        if cur and int(cur.group(1)) == slot:
+        root, subdir = _parse_startup(cmdline)
+        if slot == current:
             try:
                 with open("/etc/image-version") as f:
                     distro, version = _parse_image_version(f.read())
             except OSError:
                 pass
-        elif root and root.startswith("/dev/"):
-            mnt = "/tmp/decodercontrol-slot%d" % slot
-            try:
-                os.makedirs(mnt, exist_ok=True)
-                subprocess.run(["mount", "-o", "ro", root, mnt],
-                               timeout=10, capture_output=True)
-                path = os.path.join(mnt, subdir, "etc", "image-version")
-                with open(path) as f:
-                    distro, version = _parse_image_version(f.read())
-            except Exception:
-                pass
-            finally:
-                subprocess.run(["umount", mnt], timeout=10, capture_output=True)
+        if not version and root and root.startswith("/dev/"):
+            distro, version = _read_slot_version(root, subdir)
         out.append(_slot_label(slot, distro, version))
     return out
 
