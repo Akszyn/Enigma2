@@ -1,5 +1,13 @@
 # DecoderControl — dziennik zmian
 
+## 1.4 — 2027-01-01 (test na becie)
+
+- Naprawa odczytu wersji obrazu pozostałych slotów w układzie rootsubdir (wszystkie sloty jako podkatalogi linuxrootfsN na jednej partycji userdata) — Home Assistant pokazuje beta/stabilny przy każdym slocie, nie tylko bieżącym.
+
+## 1.3 — 2027-01-01 (test na becie)
+
+- Home Assistant widzi wersję obrazu w każdym slocie (beta czy stabilny) przy wyborze slotu.
+
 ## 1.0 — 2027-01-01
 
 - Pierwsza wersja w feedzie.
