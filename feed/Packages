@@ -5,9 +5,9 @@ Maintainer: Akszyn
 Description: DecoderControl - sterowanie dekoderem z Home Assistant (przyciski, kamera, sloty z wersja obrazu)
 Depends: python3
 Filename: decodercontrol_1.2_all.ipk
-Size: 16016
-MD5Sum: f939c7e67bd10a65497ba2d8944d64e2
-SHA256sum: f99b12af63c9048b4c287fc354f9e3f4aa4871a22be5ea32a627eef813db2deb
+Size: 15108
+MD5Sum: 83b0fc4bd9e54aa68f372b5d70605bd8
+SHA256sum: 2b79f2f5f588f4ab4080e74d7072a235449cdb8ddbb8e8a3af7139897925bc9a
 
 Package: decodermonitoring
 Version: 3.0
