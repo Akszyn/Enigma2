@@ -9,6 +9,17 @@ Size: 12878
 MD5Sum: 7427bfd6e6526527baa9e248bf2479a6
 SHA256sum: 9bb1e96cd884616a78c290610eb823e12f7672e76ba3b1af3c51bfbe160b8b18
 
+Package: decodercontrol
+Version: 1.2
+Architecture: all
+Maintainer: Akszyn
+Description: DecoderControl - sterowanie dekoderem z Home Assistant (przyciski, kamera, sloty z wersja obrazu)
+Depends: python3
+Filename: decodercontrol_1.2_all.ipk
+Size: 16016
+MD5Sum: f939c7e67bd10a65497ba2d8944d64e2
+SHA256sum: f99b12af63c9048b4c287fc354f9e3f4aa4871a22be5ea32a627eef813db2deb
+
 Package: decodermonitoring
 Version: 3.0
 Architecture: all
