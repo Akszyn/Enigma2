@@ -11,8 +11,8 @@ prosto z niego, bez pilota:
 - **przełączenie slotu** — zmiana slotu startowego (np. ze stabilnego
   obrazu na drugi) połączona z restartem,
 - **kamera** — obraz bieżącego kanału w Home Assistant, z wyborem trybu:
-  pełny strumień (najlepsza jakość), transkodowany (płynniejszy obraz,
-  niższa jakość) albo tylko zdjęcia.
+  Pełny strumień (najlepsza jakość), Transkodowany (zwykła karta kamery
+  w Home Assistant, opóźnienie kilka sekund) albo Tylko zdjęcia.
 
 To osobna wtyczka od
 [DecoderMonitoring](decodermonitoring.md), który tylko pokazuje odczyty
@@ -46,7 +46,7 @@ feeda: [feed/README.md](../feed/README.md). Instalator sam utworzy plik
 ustawień `/etc/decodercontrol.conf` i ustawi jego prawa na `600`.
 Przy aktualizacji instalator nie nadpisze istniejącego pliku ustawień.
 
-Albo ręcznie przez komputer: pobierz plik `decodercontrol-plugin_1.1_all.ipk`
+Albo ręcznie przez komputer: pobierz plik `decodercontrol_1.2_all.ipk`
 z katalogu [`packages/`](../packages/), w przeglądarce otwórz stronę
 dekodera, np. `http://<adres-IP-dekodera>` (wpisz adres IP swojego
 dekodera), zaloguj się, wejdź w zakładkę **Packages** i zainstaluj
@@ -56,12 +56,22 @@ w ustawieniach wtyczki OpenWebif na dekoderze, zapisz i odśwież stronę.
 ### Ustawienia
 
 Na dekoderze otwórz listę wtyczek i wybierz **DecoderControl**.
+
+## Obraz kamery (wersja 1.2)
+
+Aktualna wersja wtyczki to **1.2**. Tryby obrazu to: **Pełny strumień**,
+**Transkodowany** (zwykła karta kamery w Home Assistant, opóźnienie kilka
+sekund) oraz **Tylko zdjęcia**. Jakość transkodowania można ustawić na
+**HD 720p 2 Mb/s** albo **SD 576p 1 Mb/s**. Transkodowanie włącza się samo
+przy instalacji wtyczki. Obraz jest dostępny przez stabilny adres
+`/live.ts` — karta sama przełącza kanał, więc adres nie zmienia się przy
+zmianie kanału.
 Ustawisz tam pilotem:
 
 - **Włączone** — czy sterowanie z Home Assistant ma działać,
 - **Port HTTP** — zwykle zostaw `8089`,
-- **Obraz do Home Assistant** — pełny strumień, transkodowany albo
-  tylko zdjęcia.
+- **Obraz do Home Assistant** — Pełny strumień, Transkodowany albo
+  Tylko zdjęcia.
 
 Zapisz zielonym przyciskiem; usługa sama się zrestartuje. Możesz też
 edytować plik ustawień przez komputer: w terminalu dekodera (SSH albo
@@ -109,7 +119,7 @@ możesz usunąć ręcznie przez Sambę albo komendą
 
 ## Dane techniczne
 
-- Pakiet `decodercontrol-plugin_1.1_all.ipk`, bez zależności poza Pythonem 3
+- Pakiet `decodercontrol_1.2_all.ipk`, bez zależności poza Pythonem 3
   z obrazu.
 - `GET /status.json` podaje dostępne sloty, bieżący kanał i tryb
   obrazu; `POST /control?action=restart_gui`, `?action=reboot` albo
