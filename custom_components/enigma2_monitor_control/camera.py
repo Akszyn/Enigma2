@@ -55,7 +55,8 @@ class DecoderCamera(DecoderEntity, Camera):
         if self._control.get("stream_mode") == "snapshot":
             return None
         port = self._control.get("stream_port") or 8001
-        return f"http://{self.coordinator.host}:{port}/{sref}"
+        params = self._control.get("stream_params") or ""
+        return f"http://{self.coordinator.host}:{port}/{sref}{params}"
 
     async def async_camera_image(
         self, width: int | None = None, height: int | None = None
