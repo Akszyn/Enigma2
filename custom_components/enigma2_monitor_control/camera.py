@@ -6,7 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
+from .const import DEFAULT_CONTROL_PORT, DOMAIN
 from .coordinator import DecoderCoordinator
 from .entity import DecoderEntity
 
@@ -49,10 +49,22 @@ class DecoderCamera(DecoderEntity, Camera):
         return (((self.coordinator.data or {}).get("control") or {}).get("stream") or {}).get("service_ref")
 
     async def stream_source(self) -> str | None:
+        if self._control.get("stream_mode") == "snapshot":
+            return None
+        stream_path = self._control.get("stream_path")
+        if stream_path:
+            path = str(stream_path)
+            if not path.startswith("/"):
+                path = "/" + path
+            port = (
+                self._control.get("control_port")
+                or self._control.get("port")
+                or getattr(self.coordinator, "control_port", None)
+                or DEFAULT_CONTROL_PORT
+            )
+            return f"http://{self.coordinator.host}:{port}{path}"
         sref = self._service_ref
         if not sref:
-            return None
-        if self._control.get("stream_mode") == "snapshot":
             return None
         port = self._control.get("stream_port") or 8001
         params = self._control.get("stream_params") or ""
